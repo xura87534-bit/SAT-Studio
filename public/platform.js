@@ -279,7 +279,7 @@
     let ownerP = null;
     return {
       async id() { return u.id; },
-      async me() { return { id: u.id, name, email: u.email }; },
+      async me() { return { id: u.id, name, email: u.email, provider: (u.app_metadata && u.app_metadata.provider) || "email", created: u.created_at || "" }; },
       async isOwner() {
         if (!ownerP) ownerP = sb.rpc("is_admin").then(({ data }) => !!data, () => false);
         return ownerP;
@@ -412,7 +412,22 @@
     if (error) throw err(error.code || "db_error", error.message);
     return data;
   };
-  window.SAT_PLATFORM = { signOut, signIn, hasBackend, getSession, rpc, ai: !!CFG.ai, signedIn: false };
+  /* Account page helpers */
+  const updateName = async (name) => {
+    if (!sb) throw err("no_backend");
+    const { error } = await sb.auth.updateUser({ data: { full_name: name } });
+    if (error) throw err(error.code || "auth_error", error.message);
+  };
+  const updatePassword = async (password) => {
+    if (!sb) throw err("no_backend");
+    const { error } = await sb.auth.updateUser({ password });
+    if (error) throw err(error.code || "auth_error", error.message);
+  };
+  const deleteAccount = async () => {
+    await rpc("delete_my_account");
+    await signOut();
+  };
+  window.SAT_PLATFORM = { signOut, signIn, hasBackend, getSession, rpc, updateName, updatePassword, deleteAccount, ai: !!CFG.ai, signedIn: false };
   if (sb) sb.auth.getSession().then(({ data }) => { window.SAT_PLATFORM.signedIn = !!data.session; }, () => {});
 
   /* ---------- PWA ---------- */

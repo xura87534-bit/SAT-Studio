@@ -23,7 +23,7 @@ const D = {
   "Math": "Matematika", "Reading & Writing": "O‘qish va yozish", "Word bank": "Lug‘at", "Words": "Lug‘at", "Book Tests": "Kitob testlari", "Book": "Kitob",
   "Feedback": "Tahlil", "Progress": "Natijalar", "History": "Tarix", "Students": "O‘quvchilar", "Pricing": "Narxlar", "Go Pro": "Pro olish", "Pro plan": "Pro tarif",
   "Built-in questions": "Tayyor savollar", "AI connected": "AI ulangan", "Syncing your progress…": "Natijalaringiz yuklanmoqda…",
-  "Sign in or sign up free": "Kirish yoki bepul ro‘yxatdan o‘tish", "Sign out": "Chiqish", "Backup & sync": "Zaxira nusxa",
+  "Sign in or sign up free": "Kirish yoki bepul ro‘yxatdan o‘tish", "Sign out": "Chiqish", "Account": "Hisob", "Backup & sync": "Zaxira nusxa",
   // ----- home
   "Your level": "Darajangiz", "Take a full test to light up your level.": "Darajangizni bilish uchun to‘liq test ishlang.",
   "Find your starting scores.": "Boshlang‘ich ballingizni aniqlang.", "Keep the climb going.": "Shu zaylda davom eting.",
