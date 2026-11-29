@@ -7081,6 +7081,7 @@ function checkLevelUp(delay=0){
 }
 const GUARDN=["Silver Serpent","Ice Tiger","Royal Eagle","Black Panther","Phoenix","Golden Dragon"];
 function celebrateLevel(lv){
+  return; /* level-up animation switched off: levels still count, nothing pops up */
   if($("#lvup"))return;const L=LEVELS[lv],reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const prev=lv>0?LEVELS[lv-1].n:null;
   const ov=document.createElement("div");ov.id="lvup";ov.className="lvup";ov.style.setProperty("--lc",L.c);ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label",`Level up: ${L.n}`);
