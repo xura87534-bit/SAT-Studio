@@ -9,11 +9,11 @@
 (function () {
 "use strict";
 let lang = "uz";
-try { const s = localStorage.getItem("satstudio_lang"); if (s === "en" || s === "uz") lang = s; } catch (e) { }
+try { const s = localStorage.getItem("satstudio_lang"); if (s === "en" || s === "uz" || s === "ru") lang = s; } catch (e) { }
 window.SAT_LANG = lang;
-window.SAT_SETLANG = function (l) { try { localStorage.setItem("satstudio_lang", l === "en" ? "en" : "uz"); } catch (e) { } location.reload(); };
+window.SAT_SETLANG = function (l) { try { localStorage.setItem("satstudio_lang", l === "en" || l === "ru" ? l : "uz"); } catch (e) { } location.reload(); };
 /* UZ("o'zbekcha", "English") for text written in both languages at the source. */
-window.UZ = (uz, en) => (lang === "en" ? en : uz);
+window.UZ = (uz, en) => (lang === "en" ? en : lang === "ru" ? ((window.SAT_RUT && window.SAT_RUT(en)) || en) : uz);
 if (lang !== "uz") return;
 try { document.documentElement.lang = "uz"; } catch (e) { }
 

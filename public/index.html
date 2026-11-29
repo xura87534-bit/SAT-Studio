@@ -1244,6 +1244,7 @@ mark.hl{background:rgba(106,147,203,.28)}
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lqwarp" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".008 .012" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="app"></div>
 <script src="/uz.js"></script>
+<script src="/ru.js"></script>
 <script src="/config.js"></script>
 <script src="/track.js"></script>
 <script src="/vendor/supabase.js"></script>
@@ -6577,7 +6578,7 @@ function bindCommon(){
 
 /* ---------- Language switch + first page ---------- */
 const UZ=window.UZ||((uz,en)=>en);
-function langToggle(){const l=window.SAT_LANG||"en";return `<div class="langsw" role="group" aria-label="Til / Language" data-notr><button data-setlang="uz" aria-pressed="${l==="uz"}">O‘zbekcha</button><button data-setlang="en" aria-pressed="${l==="en"}">English</button></div>`}
+function langToggle(){const l=window.SAT_LANG||"en";return `<div class="langsw" role="group" aria-label="Til / Язык / Language" data-notr><button data-setlang="uz" aria-pressed="${l==="uz"}">O‘zbekcha</button><button data-setlang="ru" aria-pressed="${l==="ru"}">Русский</button><button data-setlang="en" aria-pressed="${l==="en"}">English</button></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-setlang]");if(b&&window.SAT_SETLANG&&b.dataset.setlang!==window.SAT_LANG)window.SAT_SETLANG(b.dataset.setlang)});
 /* The three questions from the "uchinchisi — tuzoq" reel. The reel withholds the third answer and says it is
    in the app, so visitors from Instagram get these first, then seven ordinary Quick Practice questions. */
