@@ -6604,7 +6604,7 @@ function renderHome(){
   const recent=sortedHist().reverse().slice(0,3);
   const ws=weakSkills(5);const wTarget=ws.length&&RW_DOM[ws[0][1].d]?"rwweak":"weak";
   shell(`<div class="stack">
-  <section class="mhead mhome" id="mhome"><div>${(h=>motiveHTML([h[0]],h[2],h[1]))(homeHeadline(lm,lr))}</div>${levelPanel(lm,lr)}</section>
+  <section class="mhead mhome" id="mhome"><div>${(h=>motiveHTML([h[0]],h[2],h[1]))(homeHeadline(lm,lr))}</div></section>
   <section class="hero two"${HISTORY.length||guestTried()?"":' style="order:-1"'}>
     <div class="duo">${gauge(lm?.score,"Math",false)}${gauge(lr?.score,"Reading & Writing",false)}</div>
     <div>
