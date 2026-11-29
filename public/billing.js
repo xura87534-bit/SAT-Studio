@@ -372,6 +372,7 @@ async function buy(code) {
     try {
       await PF.rpc("request_payment", { p_plan: p.code, p_amount: pr, p_note: $("#blNote").value.trim() });
       S.last = { plan: p.code, amount: pr, status: "pending", created_at: new Date().toISOString() };
+      try { window.SAT_TRACK && window.SAT_TRACK("pay_request", p.code); } catch (e2) { }
       closeSheet(); renderBilling(); window.scrollTo(0, 0);
     } catch (e) {
       b.disabled = false;
