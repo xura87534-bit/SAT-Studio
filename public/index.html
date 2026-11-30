@@ -10018,7 +10018,7 @@ async function use(n){try{return window.claude&&window.claude.use?await window.c
   ingest(await STORE.list());renderHome();
   const [sample,db,user]=await Promise.all([use("sample"),use("db"),use("user")]);
   AI=sample;
-  if(user){try{ME.owner=await user.isOwner();ME.user=user;ME.db=db;const mm=await user.me();ME.id=mm.id;ME.name=mm.name||""}catch(e){}}
+  if(user){try{ME.owner=await user.isOwner();try{if(ME.owner)localStorage.setItem("satstudio_owner","1")}catch(e){}ME.user=user;ME.db=db;const mm=await user.me();ME.id=mm.id;ME.name=mm.name||""}catch(e){}}
   if(ME.name){try{localStorage.setItem("satstudio_dname",ME.name)}catch(e){}}
   if(db&&user){
     try{

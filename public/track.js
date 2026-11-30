@@ -42,6 +42,7 @@ function campaign() {
 const CMP = campaign();
 function track(name, extra) {
   if (!on) return;
+  try { if (localStorage.getItem("satstudio_owner") === "1") return; } catch (e) { } /* the owner's own visits are not counted */
   const v = vid(); if (!v) return;
   let token = CFG.supabaseAnonKey;
   try { const k = Object.keys(localStorage).find(x => /^sb-.*-auth-token$/.test(x)); const s = k && JSON.parse(localStorage.getItem(k)); if (s && s.access_token && s.expires_at * 1000 > Date.now()) token = s.access_token; } catch (e) { }
