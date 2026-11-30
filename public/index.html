@@ -17,6 +17,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"></noscript>
+
+</head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lqwarp" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".008 .012" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div id="app"><div id="splash" role="status" aria-label="Loading">
+<style>
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:radial-gradient(90% 60% at 70% 0%,#FBF7F1 0%,transparent 60%),#F1E6DA;color:#1D1D1F;font:15px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#splash .sw{width:100%;max-width:520px;display:grid;gap:22px;justify-items:center;text-align:center}
+#splash .sl{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;color:#4E5A52}
+#splash .sl img{width:28px;height:28px;border-radius:8px}
+#splash h1{margin:0;font-weight:800;font-size:clamp(2.3rem,10vw,3.8rem);line-height:1.05;letter-spacing:-.03em;color:#0B3322;opacity:0;animation:spIn .45s ease .05s forwards}
+#splash .sb{width:100%;height:8px;border-radius:99px;background:rgba(11,51,34,.12);overflow:hidden}
+#splash .sb i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#14472F,#2E6B4C);animation:spFast .8s cubic-bezier(.2,.8,.3,1) forwards,spSlow 14s cubic-bezier(.1,.6,.3,1) .8s forwards}
+@keyframes spIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes spFast{from{width:0}to{width:80%}}
+@keyframes spSlow{from{width:80%}to{width:97%}}
+</style>
+<div class="sw">
+<div class="sl"><img src="/icons/icon-96.png" alt="">SAT Studio</div>
+<h1>Can siz читать this?</h1>
+<div class="sb"><i></i></div>
+</div>
+</div></div>
 <style>
 :root{
   --bg:#090C16;--surface:#111727;--surface2:#182036;--ink:#E9EDF8;--muted:#8D97B6;--line:rgba(148,163,255,.12);--line2:rgba(233,237,248,.30);
@@ -1284,30 +1306,6 @@ html.cc-open{overflow:hidden}
   .main .startpg,.main .startpg>*{min-width:0;max-width:100%}
 }
 </style>
-</head>
-<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lqwarp" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".008 .012" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
-<div id="app"><div id="splash" role="status" aria-label="Loading">
-<style>
-#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:radial-gradient(90% 60% at 70% 0%,#FBF7F1 0%,transparent 60%),#F1E6DA;color:#1D1D1F;font:15px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#splash .sw{width:100%;max-width:520px;display:grid;gap:22px;justify-items:center;text-align:center}
-#splash .sl{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;color:#4E5A52}
-#splash .sl img{width:28px;height:28px;border-radius:8px}
-#splash h1{margin:0;font-weight:800;font-size:clamp(2.3rem,10vw,3.8rem);line-height:1.05;letter-spacing:-.03em;color:#0B3322;opacity:0;animation:spIn .45s ease .05s forwards}
-#splash .sb{width:100%;height:8px;border-radius:99px;background:rgba(11,51,34,.12);overflow:hidden}
-#splash .sb i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#14472F,#2E6B4C);animation:spFast .8s cubic-bezier(.2,.8,.3,1) forwards,spSlow 14s cubic-bezier(.1,.6,.3,1) .8s forwards}
-@keyframes spIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes spFast{from{width:0}to{width:80%}}
-@keyframes spSlow{from{width:80%}to{width:97%}}
-</style>
-<div class="sw">
-<div class="sl"><img src="/icons/icon-96.png" alt="">SAT Studio</div>
-<h1>Can siz читать this?</h1>
-<div class="sb"><i></i></div>
-</div>
-</div></div>
-</div>
-<script>(function(){try{var l=localStorage.getItem("satstudio_lang");var T={en:{t1:"Getting your questions ready…",t2:"Your first full test is free",t3:"A worked solution after every answer",t4:"Real SAT format, 400–1600 score",q0:"Quick question",q1:"A price rises 25%, then falls 20%. Overall change?",q2:"Answer: 0%. 1.25 × 0.8 = 1. Most people say +5%."},ru:{t1:"Готовим вопросы…",t2:"Первый полный тест — бесплатно",t3:"Разбор после каждого ответа",t4:"Формат настоящего SAT, 400–1600 баллов",q0:"Быстрый вопрос",q1:"Цена выросла на 25%, потом упала на 20%. Итоговое изменение?",q2:"Ответ: 0%. 1,25 × 0,8 = 1. Многие говорят +5%."}}[l];if(T)[].forEach.call(document.querySelectorAll("#splash [data-t]"),function(e){if(T[e.dataset.t])e.textContent=T[e.dataset.t]})}catch(e){}})();</script>
-</div></div>
 <script src="/uz.js"></script>
 <script src="/ru.js"></script>
 <script src="/config.js"></script>
