@@ -6686,6 +6686,13 @@ function skillList(ws){
   return `<ul class="skills">${ws.map(([k,v])=>`<li><span class="dot" style="background:var(--d${v.d})"></span>${esc(k)}<span class="n">${v.c}/${v.t}</span></li>`).join("")}</ul>`;
 }
 
+/* Score gate: a guest who finishes a full test signs in to see the score. The result is already saved in this browser and moves into the account on sign-in; the boot code reopens it afterwards. */
+function scoreLocked(){const P=window.SAT_PLATFORM;return !!(P&&P.hasBackend&&!P.signedIn&&navigator.onLine)}
+function renderScoreLock(rec,run){
+  view="history";
+  shell(`<div class="stack"><section class="card" style="text-align:center;padding:40px 22px"><h1>${run?"Full SAT":esc(rec.title||UZ("To‘liq test","Full test"))} ${UZ("tugadi","finished")}</h1><p class="muted" style="margin:12px auto 0;max-width:34em">${UZ("Ballingiz, taxminiy oralig‘ingiz va zaif mavzularingiz tayyor. Ularni ko‘rish uchun bepul akkauntga kiring. Javoblaringiz saqlangan va sizni kutib turibdi.","Your score, your likely range and your weak skills are ready. Sign in with a free account to see them. Your answers are already saved and will be waiting for you.")}</p><div class="actions" style="margin-top:22px;justify-content:center"><button class="btn" id="scoreLogin">${UZ("Ballimni ko‘rish uchun kirish","Sign in to see my score")}</button></div><p class="fine" style="margin-top:12px;text-align:center">${UZ("Bepul, o‘n soniya vaqt oladi.","Free, and it takes ten seconds.")}</p></section></div>`);
+  const b=$("#scoreLogin");if(b)b.onclick=()=>{try{localStorage.setItem("satstudio_open_result",JSON.stringify({id:rec.id,run:run||null,t:Date.now()}))}catch(e){}window.SAT_PLATFORM.signIn()};
+}
 /* Guests practice without an account; once they have something to lose, offer to save it. */
 function guestTried(){try{return Object.values(qpLoad()||{}).some(x=>x&&x.n)}catch(e){return false}}
 function guestStrip(){
@@ -7397,7 +7404,7 @@ function finish(){
   if(WBW.length)setTimeout(()=>wbCommit(WBW,WBT),300);
   if(ch){if(rec.sub==="rw")renderBreak(ch,rec.timed);else renderSatResults(ch.run,true);return}
   renderResults(rec,true);
-  if(AI&&full)runReport(rec);
+  if(AI&&full&&!scoreLocked())runReport(rec);
 }
 const ansText=(it,v)=>v===null||v===undefined||v===""?"No answer":it.t==="mc"?`${"ABCD"[v]}) ${plain(it.c[v])}`:String(v);
 const correctText=it=>it.t==="mc"?`${"ABCD"[it.a]}) ${plain(it.c[it.a])}`:it.a.join(" or ");
@@ -7460,6 +7467,7 @@ function m1Verdict(rec){
 function renderResults(rec,fresh){
   setTimeout(askSync,0);
   view="history";
+  if((rec.kind||"full")==="full"&&scoreLocked()){renderScoreLock(rec);return}
   const full=(rec.kind||"full")==="full";const st=statsFrom(rec.items);const rw=subOf(rec)==="rw",nq=rw?27:22,cut=rw?RW_CUT:ROUTE_CUT;
   const srcTxt=s=>s==="ai"?"written by AI":s==="mixed"?"AI and built-in questions":"built-in questions";
   shell(`<div class="stack">
@@ -7538,6 +7546,7 @@ function renderBreak(ch,timed){
 function satRecs(run){const rs=HISTORY.filter(r=>r.satRun===run);return {rw:rs.find(r=>subOf(r)==="rw"),math:rs.find(r=>subOf(r)==="math")}}
 function renderSatResults(run,fresh){
   view="history";const {rw,math}=satRecs(run);if(!rw||!math){go("history");return}
+  if(scoreLocked()){renderScoreLock(math,run);return}
   const tot=adj(rw)+adj(math),rr=rangeOf(rw),rm=rangeOf(math),rg=rr&&rm?[rr[0]+rm[0],rr[1]+rm[1]]:null;
   const sec=r=>{const isRw=subOf(r)==="rw",n=isRw?27:22,g=rangeOf(r);return `<div class="card"><h2>${isRw?"Reading and Writing":"Math"}</h2>${gauge(adj(r),isRw?"Reading & Writing":"Math",fresh)}${g?`<p class="range">Likely range ${g[0]}–${g[1]}</p>`:""}
     <div class="facts" style="margin-top:14px"><div class="fact"><b>${r.m1}/${n}</b><span>Module 1</span></div><div class="fact"><b>${r.m2}/${n}</b><span>Module 2, ${r.route==="hard"?"harder":"lower"}</span></div></div><button class="btn sm" data-view="${esc(r.id)}">Review ${isRw?"Reading and Writing":"Math"} answers</button></div>`};
@@ -9988,6 +9997,22 @@ async function renderStudents(){
     ${rows.length?`<div class="tscroll"><table class="stud"><thead><tr><th>Student</th><th>Tests</th><th>Full tests</th><th>Questions</th><th>Accuracy</th><th>Best score</th><th>Last seen</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.name||(names[r.id]&&names[r.id].name)||"Unnamed")}</td><td class="n">${r.tests||0}</td><td class="n">${r.full||0}</td><td class="n">${r.q||0}</td><td class="n">${r.q?Math.round(100*(r.c||0)/r.q)+"%":"–"}</td><td class="n">${r.best||"–"}</td><td>${esc(ago(r.seen))}</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted">Nobody has logged in yet. Share the link first (Share menu on the page); students appear here after their first visit.</p>`}`;
   }catch(e){body.textContent="Couldn't load students: "+(e&&e.message||e)}
 }
+/* ---------- Owner's live bar: what is happening in the app right now (supabase/live-2026-11.sql) ---------- */
+function liveBar(){
+  const PF=window.SAT_PLATFORM;if(!ME.owner||!PF||!PF.rpc||$("#liveBar"))return;
+  const bar=document.createElement("div");bar.id="liveBar";bar.setAttribute("aria-live","off");
+  bar.style.cssText="position:fixed;left:10px;right:10px;bottom:10px;margin:0 auto;width:max-content;max-width:calc(100vw - 20px);z-index:90;display:flex;gap:16px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;align-items:center;padding:9px 16px;border-radius:14px;background:#1D1D1F;color:#fff;font:600 13px/1.2 Geist,ui-sans-serif,system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.25)";
+  bar.innerHTML=`<span style="opacity:.6">Connecting…</span>`;document.body.appendChild(bar);document.body.style.paddingBottom="56px";
+  const cell=(n,l,hot)=>`<span style="white-space:nowrap"><b style="font-size:15px;${hot&&n>0?"color:#6EE7A0":""}">${n}</b> <span style="opacity:.7;font-weight:500">${l}</span></span>`;
+  const tick=async()=>{
+    if(document.hidden)return;
+    try{const d=await PF.rpc("admin_live");
+      bar.innerHTML=`<span style="display:inline-flex;align-items:center;gap:6px"><i style="width:8px;height:8px;border-radius:50%;background:#6EE7A0;display:inline-block"></i><span style="opacity:.7;font-weight:500">Live</span></span>`
+        +cell(d.active_now,"online",1)+cell(d.testing_now,"testing",1)+cell(d.visitors_today,"visitors")+cell(d.test_starts_today,"started")+cell(d.tests_done_today,"done")+cell(d.signups_today,"signups")+cell(d.students_total,"students");
+    }catch(e){bar.innerHTML=`<span style="opacity:.7;font-weight:500">Live bar needs <b>supabase/live-2026-11.sql</b> run once</span>`}
+  };
+  tick();setInterval(tick,15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
+}
 /* ---------- Boot ---------- */
 async function use(n){try{return window.claude&&window.claude.use?await window.claude.use(n):null}catch(e){return null}}
 (async()=>{
@@ -10013,6 +10038,10 @@ async function use(n){try{return window.claude&&window.claude.use?await window.c
   try{if(/[?&]reel=/.test(location.search)){sessionStorage.setItem("satstudio_src","instagram");history.replaceState(null,"",location.pathname);startReel();}}catch(e){}
   BOOTED=true;pushStudentSoon();setTimeout(()=>{if(view==="home"&&!test)checkLevelUp(500)},300);
   if(!$("#ov")&&["home","tests","english","book","plan"].includes(screen))go(screen);
+  if(ME.owner)liveBar();
+  /* Back from the score gate: open the result the student signed in for. */
+  try{const raw=localStorage.getItem("satstudio_open_result");if(raw&&user){localStorage.removeItem("satstudio_open_result");const w=JSON.parse(raw);
+    if(w&&Date.now()-w.t<36e5){if(w.run){renderSatResults(w.run,true)}else{const r=HISTORY.find(x=>x.id===w.id);if(r){renderResults(r,true);if(AI&&(r.kind||"full")==="full")runReport(r)}}}}}catch(e){}
 })();
 </script>
 </body>
