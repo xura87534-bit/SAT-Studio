@@ -235,6 +235,27 @@ h1,h2,h3{font-weight:500}em{font-style:normal}
 .hero .stat{border:0;background:none;padding:12px}
 .hero .stat .v{font-size:clamp(2.4rem,5vw,4rem)}
 .cta .clouds i{background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,0))}
+
+/* Crystal buttons: faceted nephrite glass with a gloss and a light sweep */
+.btn.y,.btn.k,.btn.g{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(255,255,255,.6)}
+.btn.y::before,.btn.k::before,.btn.g::before{content:"";position:absolute;inset:0 0 48% 0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.06))}
+.btn.y::after,.btn.k::after,.btn.g::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.7) 50%,transparent 62%);background-size:260% 100%;background-position:130% 0;transition:background-position .9s var(--ease)}
+.btn.y:hover::after,.btn.k:hover::after,.btn.g:hover::after{background-position:-30% 0}
+.btn.y::after{animation:crystalShine 5s ease-in-out 1.2s infinite}
+@keyframes crystalShine{0%,70%{background-position:130% 0}100%{background-position:-30% 0}}
+.btn.y,.btn.k{color:#fff;text-shadow:0 1px 2px rgba(0,45,28,.5);
+  background:
+    linear-gradient(115deg,rgba(255,255,255,.22) 0 18%,transparent 18% 44%,rgba(255,255,255,.12) 44% 66%,transparent 66% 82%,rgba(255,255,255,.16) 82%),
+    linear-gradient(135deg,#7CC7A0 0%,#3A7D5C 40%,#2A6246 64%,#5FB08B 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -12px 20px rgba(14,56,36,.38),inset 0 0 0 1px rgba(255,255,255,.14),0 14px 30px -12px rgba(58,125,92,.75),0 0 0 4px rgba(111,191,152,.12)}
+.btn.y:hover,.btn.k:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -12px 20px rgba(14,56,36,.38),inset 0 0 0 1px rgba(255,255,255,.18),0 20px 38px -12px rgba(58,125,92,.85),0 0 0 6px rgba(111,191,152,.18)}
+.btn.g{color:#2F5E48;text-shadow:0 1px 0 rgba(255,255,255,.8);
+  background:
+    linear-gradient(115deg,rgba(255,255,255,.6) 0 18%,transparent 18% 44%,rgba(255,255,255,.35) 44% 66%,transparent 66%),
+    linear-gradient(135deg,#F4FAF7 0%,#DCEDE4 45%,#F1F8F4 100%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -10px 18px rgba(58,125,92,.12),0 10px 24px -14px rgba(58,125,92,.45)}
+.btn.g:hover{background:linear-gradient(115deg,rgba(255,255,255,.6) 0 18%,transparent 18% 44%,rgba(255,255,255,.35) 44% 66%,transparent 66%),linear-gradient(135deg,#F4FAF7 0%,#D2E8DC 45%,#F1F8F4 100%)}
+@media (prefers-reduced-motion:reduce){.btn.y::after{animation:none}}
 </style>
 
 <script>document.documentElement.classList.add('js')</script>
