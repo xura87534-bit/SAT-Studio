@@ -128,6 +128,40 @@
     return best && bd <= 2 ? email.slice(0, at + 1) + best : null;
   }
 
+  /* Optional step right after sign-up: leave a phone number so results and reminders can reach the student on Telegram/SMS. Skippable; stored only on the student's own account. */
+  function askPhone() {
+    if (document.getElementById("pfPhone")) return;
+    const UZ = window.UZ || ((uz, en) => en);
+    const p = document.createElement("div");
+    p.id = "pfPhone";
+    p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true");
+    p.style.cssText = "position:fixed;inset:0;z-index:410;display:grid;place-items:center;padding:16px;background:rgba(20,24,32,.45);font:15px/1.5 'Geist',ui-sans-serif,system-ui,-apple-system,sans-serif";
+    p.innerHTML = `<div style="width:100%;max-width:400px;background:#fff;border-radius:22px;padding:26px 24px 20px;box-shadow:0 40px 80px -40px rgba(20,30,50,.5);color:#1D1D1F">
+      <h3 style="margin:0 0 6px;font:600 1.15rem/1.25 inherit;font-family:inherit">${UZ("Natijalar va eslatmalar Telegramda?", "Get results and reminders on Telegram?")}</h3>
+      <p style="margin:0 0 14px;color:#677080;font-size:.88rem">${UZ("Telefon raqamingizni qoldiring. Faqat SAT Studio haqida xabar yuboramiz. Ixtiyoriy, o‘tkazib yuborishingiz mumkin.", "Leave your phone number. We only message you about SAT Studio. It is optional, you can skip.")}</p>
+      <input id="pfPhoneIn" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(20,22,26,.18);font:500 16px/1.2 inherit;font-family:inherit;outline:none">
+      <p id="pfPhoneMsg" role="status" style="margin:8px 0 0;min-height:1.1em;font-size:.82rem;color:#c2412f"></p>
+      <button id="pfPhoneSave" type="button" style="display:block;width:100%;margin-top:10px;padding:13px;border:0;border-radius:12px;background:#1D3F73;color:#fff;font:600 .95rem inherit;font-family:inherit;cursor:pointer">${UZ("Saqlash", "Save")}</button>
+      <button id="pfPhoneSkip" type="button" style="display:block;margin:12px auto 0;border:0;background:transparent;color:#677080;font:500 .85rem inherit;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer">${UZ("O‘tkazib yuborish", "Skip")}</button>
+    </div>`;
+    document.body.appendChild(p);
+    const close = () => p.remove();
+    p.querySelector("#pfPhoneSkip").onclick = close;
+    p.querySelector("#pfPhoneSave").onclick = async () => {
+      const raw = p.querySelector("#pfPhoneIn").value.trim();
+      const num = raw.replace(/[^\d+]/g, "");
+      const m = p.querySelector("#pfPhoneMsg");
+      if (!/^\+?\d{9,15}$/.test(num)) { m.textContent = UZ("Raqamni to‘g‘ri kiriting, masalan +998901234567.", "Enter a valid number, like +998901234567."); return; }
+      const btn = p.querySelector("#pfPhoneSave"); btn.disabled = true;
+      try {
+        const { error } = await sb.auth.updateUser({ data: { phone_contact: num } });
+        if (error) throw error;
+        close();
+      } catch (e) { btn.disabled = false; m.textContent = UZ("Saqlanmadi. Keyinroq urinib ko‘ring yoki o‘tkazib yuboring.", "Couldn't save. Try again or skip."); }
+    };
+    setTimeout(() => { try { p.querySelector("#pfPhoneIn").focus({ preventScroll: true }); } catch (e) {} }, 300);
+  }
+
   function showGate(done) {
     if (!document.getElementById("pfGateCss")) {
       const st = document.createElement("style"); st.id = "pfGateCss"; st.textContent = GATE_CSS; document.head.appendChild(st);
@@ -217,6 +251,7 @@
           }
           markKnown(); msg("Account created. Opening SAT Studio…", "ok");
           try { window.SAT_TRACK && window.SAT_TRACK("signup"); } catch (e) {}
+          setTimeout(askPhone, 600);
         } else {
           const { error } = await sb.auth.signInWithPassword({ email, password, options: { captchaToken: captchaToken || undefined } });
           if (error) throw error;
