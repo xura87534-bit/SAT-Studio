@@ -15,7 +15,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SAT Studio","alternateName":["SATStudio","SAT Studio Uzbekistan"],"url":"https://sat-studio-rust.vercel.app/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --bg:#090C16;--surface:#111727;--surface2:#182036;--ink:#E9EDF8;--muted:#8D97B6;--line:rgba(148,163,255,.12);--line2:rgba(233,237,248,.30);
@@ -1285,7 +1285,40 @@ html.cc-open{overflow:hidden}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lqwarp" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".008 .012" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
-<div id="app"></div>
+<div id="app"><div id="splash" role="status" aria-live="polite">
+<style>
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:radial-gradient(90% 60% at 70% 0%,#FBF7F1 0%,transparent 60%),#F1E6DA;color:#1D1D1F;font:15px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#splash .sw{width:100%;max-width:360px;display:grid;gap:18px;justify-items:center;text-align:center}
+#splash .sl{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;letter-spacing:-.01em}
+#splash .sl img{width:40px;height:40px;border-radius:11px;animation:spPulse 1.8s ease-in-out infinite}
+#splash .sb{width:100%;height:6px;border-radius:99px;background:rgba(11,51,34,.12);overflow:hidden}
+#splash .sb i{display:block;height:100%;width:8%;border-radius:inherit;background:linear-gradient(90deg,#14472F,#2E6B4C);animation:spFill 7s cubic-bezier(.2,.7,.3,1) forwards}
+#splash .st{position:relative;height:1.5em;width:100%;color:#4E5A52;font-size:.92rem}
+#splash .st span{position:absolute;inset:0;opacity:0;animation:spTip 8s infinite}
+#splash .st span:nth-child(2){animation-delay:2s}#splash .st span:nth-child(3){animation-delay:4s}#splash .st span:nth-child(4){animation-delay:6s}
+#splash .sq{width:100%;background:#fff;border:1px solid rgba(11,51,34,.12);border-radius:18px;padding:16px;text-align:left;box-shadow:0 12px 30px -18px rgba(11,51,34,.45);opacity:0;animation:spUp .5s ease .6s forwards}
+#splash .sq b{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#2E6B4C;margin-bottom:6px}
+#splash .sq p{margin:0 0 12px;font-weight:600}
+#splash .sc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#splash .sc span{padding:9px 0;text-align:center;border-radius:10px;border:1px solid rgba(20,22,26,.14);font-weight:600;font-size:.9rem}
+#splash .sc .ok{animation:spOk .4s ease 2.6s forwards}
+#splash .sa{margin-top:10px;font-size:.82rem;color:#4E5A52;opacity:0;animation:spIn .4s ease 2.8s forwards}
+@keyframes spPulse{50%{transform:scale(1.07)}}
+@keyframes spFill{0%{width:8%}100%{width:92%}}
+@keyframes spTip{0%{opacity:0;transform:translateY(6px)}4%,19%{opacity:1;transform:none}24%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes spUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes spOk{to{background:#14472F;color:#fff;border-color:#14472F}}
+@keyframes spIn{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-iteration-count:1!important}#splash .st span:first-child{opacity:1}}
+</style>
+<div class="sw">
+<div class="sl"><img src="/icons/icon-96.png" alt="">SAT Studio</div>
+<div class="sb"><i></i></div>
+<div class="st"><span data-t="t1">Savollar tayyorlanmoqda…</span><span data-t="t2">Birinchi to‘liq test — bepul</span><span data-t="t3">Har bir javobdan keyin yechim</span><span data-t="t4">Haqiqiy SAT formati, 400–1600 ball</span></div>
+<div class="sq"><b data-t="q0">Tez savol</b><p data-t="q1">Narx 25% oshdi, keyin 20% tushdi. Jami o‘zgarish?</p><div class="sc"><span>+5%</span><span>−5%</span><span class="ok">0%</span><span>+45%</span></div><div class="sa" data-t="q2">To‘g‘ri javob: 0%. 1,25 × 0,8 = 1. Ko‘pchilik +5% deydi.</div></div>
+</div>
+<script>(function(){try{var l=localStorage.getItem("satstudio_lang");var T={en:{t1:"Getting your questions ready…",t2:"Your first full test is free",t3:"A worked solution after every answer",t4:"Real SAT format, 400–1600 score",q0:"Quick question",q1:"A price rises 25%, then falls 20%. Overall change?",q2:"Answer: 0%. 1.25 × 0.8 = 1. Most people say +5%."},ru:{t1:"Готовим вопросы…",t2:"Первый полный тест — бесплатно",t3:"Разбор после каждого ответа",t4:"Формат настоящего SAT, 400–1600 баллов",q0:"Быстрый вопрос",q1:"Цена выросла на 25%, потом упала на 20%. Итоговое изменение?",q2:"Ответ: 0%. 1,25 × 0,8 = 1. Многие говорят +5%."}}[l];if(T)[].forEach.call(document.querySelectorAll("#splash [data-t]"),function(e){if(T[e.dataset.t])e.textContent=T[e.dataset.t]})}catch(e){}})();</script>
+</div></div>
 <script src="/uz.js"></script>
 <script src="/ru.js"></script>
 <script src="/config.js"></script>
