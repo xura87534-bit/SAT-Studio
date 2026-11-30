@@ -449,6 +449,8 @@ const D = {
  "Start with 10 questions": "Начать с 10 вопросов",
  "2 minutes · no timer": "2 минуты · без таймера",
  "Full Math test": "Полный тест по математике",
+ "1 full test — free": "1 полный тест — бесплатно",
+ "Math + Reading & Writing · real SAT format": "Математика + Чтение и письмо · формат настоящего SAT",
  "70 min": "70 мин",
  "Full Reading & Writing test": "Полный тест по чтению и письму",
  "64 min": "64 мин",
