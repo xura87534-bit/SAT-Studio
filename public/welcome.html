@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SAT Studio", "alternateName": ["SATStudio", "SAT Studio Uzbekistan"], "url": "https://sat-studio-rust.vercel.app/welcome", "applicationCategory": "EducationalApplication", "operatingSystem": "Web, Android, iOS, Windows, macOS", "description": "Free adaptive Digital SAT practice: full Math and Reading & Writing tests where Module 2 is built from your Module 1 answers, with a graphing calculator and instant 400–1600 score reports.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Person", "name": "Xurshid Jo’rayev"}, "inLanguage": ["en", "uz"]}</script>
 <meta name="author" content="Xurshid Jo’rayev">
-<meta name="theme-color" content="#F2E7D8">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icons/icon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
@@ -26,15 +26,15 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 /* Layout: "altitude". Misty sky hero where a 3D graduation cap flies in and lands; ghost 1600 behind; then light product sections on paper. Ink + one warm gold accent. */
 :root{
-  --sky1:#F2E7D8; --sky2:#E7D8C3; --mist:#F7F0E6; --paper:#FBF7F1; --white:#ffffff;
+  --sky1:#FBF1F2; --sky2:#F6E3E6; --mist:#F6F6F7; --paper:#ffffff; --white:#ffffff;
   --ink:#1D1D1F; --ink2:#2C2C2E; --dim:#677080; --dim2:#98a0ad; --line:rgba(20,22,26,.09); --line2:rgba(20,22,26,.16);
-  --gold:#1D3F73; --gold-d:#1D3F73; --red:#e0705f;
+  --gold:#9B2C3E; --gold-d:#9B2C3E; --red:#e0705f;
   --f-sans:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif;
-  --f-serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --f-serif:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif;
   --f-mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;
   --gl:max(16px, env(safe-area-inset-left,0px)); --gr:max(16px, env(safe-area-inset-right,0px));
   --ease:cubic-bezier(.16,1,.3,1);
@@ -50,9 +50,9 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 em.s{font-family:var(--f-serif);font-style:italic}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
 .btn{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:.88rem;padding:11px 18px;border-radius:999px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),background .3s}
-.btn.y{background:var(--gold);color:#fff;box-shadow:0 10px 30px -12px rgba(29,63,115,.55)}
-.btn.y:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(29,63,115,.6)}
-.btn.k{background:#1D3F73;color:var(--white)}
+.btn.y{background:var(--gold);color:#fff;box-shadow:0 10px 30px -12px rgba(155,44,62,.55)}
+.btn.y:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(155,44,62,.6)}
+.btn.k{background:#9B2C3E;color:var(--white)}
 .btn.k:hover{transform:translateY(-2px)}
 .btn.t{color:var(--ink2)}
 .btn.t span{transition:transform .4s var(--ease)}.btn.t:hover span{transform:translateX(4px)}
@@ -137,13 +137,13 @@ em.s{font-family:var(--f-serif);font-style:italic}
 @keyframes dash{to{stroke-dashoffset:-20}}
 .node{position:absolute;transform:translate(-50%,-50%);background:var(--white);border:1px solid var(--line2);border-radius:10px;padding:7px 11px;font-size:.76rem;white-space:nowrap;box-shadow:0 8px 20px -14px rgba(20,30,50,.4)}
 .node small{display:block;font-family:var(--f-mono);font-size:.58rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
-.node.hub{background:#1D3F73;color:#fff;border-color:#1D3F73}.node.hub small{color:#9aa2ae}
-.node.on{border-color:var(--gold-d);background:rgba(29,63,115,.06)}
+.node.hub{background:#9B2C3E;color:#fff;border-color:#9B2C3E}.node.hub small{color:#9aa2ae}
+.node.on{border-color:var(--gold-d);background:rgba(155,44,62,.06)}
 .node.off{opacity:.5;border-style:dashed}
 .rows{display:grid;gap:12px}
 .row{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 2.6rem;gap:12px;align-items:center;font-size:.82rem}
 .row .t{height:6px;border-radius:4px;background:var(--mist);overflow:hidden}
-.row .t i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#1D3F73,#6A93CB);width:0;transition:width 1.4s var(--ease)}
+.row .t i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#9B2C3E,#D98A97);width:0;transition:width 1.4s var(--ease)}
 .in .row .t i{width:var(--w)}
 .row em{font-style:normal;font-family:var(--f-mono);font-size:.72rem;color:var(--dim);text-align:right}
 .calc{height:200px;border-radius:14px;background:var(--mist);border:1px solid var(--line);position:relative;overflow:hidden}
@@ -184,7 +184,7 @@ em.s{font-family:var(--f-serif);font-style:italic}
 @media (max-width:860px){.faq{grid-template-columns:1fr}}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .pcard{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--white);border:1px solid var(--line);border-radius:22px;padding:26px 24px 24px}
-.pcard.best{border:2px solid var(--gold);box-shadow:0 24px 50px -30px rgba(29,63,115,.6)}
+.pcard.best{border:2px solid var(--gold);box-shadow:0 24px 50px -30px rgba(155,44,62,.6)}
 .pcard .tag{position:absolute;top:-11px;left:22px;background:var(--gold);color:#fff;border-radius:999px;padding:3px 10px;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase}
 .pcard h3{margin:0;font-size:1rem;font-weight:500;color:var(--ink2)}
 .pcard .amt{font-family:var(--f-serif);font-size:2.7rem;line-height:1;letter-spacing:-.02em;margin-top:8px}
@@ -211,39 +211,57 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 .js .sr.in{opacity:1;transform:none;filter:none}
 .js .sr.d1{transition-delay:.1s}.js .sr.d2{transition-delay:.2s}
 @media (prefers-reduced-motion:reduce){.clouds i{animation:none!important}.js .sr,.js .hero .rv{transition-duration:.01s!important}.edge.live{animation:none}}
+
+/* SATashkent-style layout: white page, burgundy accent, big centred headline */
+h1,h2,h3{font-weight:500}em{font-style:normal}
+.sh h2,.stat .v,.pcard .amt,.cta h2{font-weight:500;letter-spacing:-.035em}
+.nav{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{height:68px}
+.logo{font-family:var(--f-sans);font-size:1.18rem;letter-spacing:-.02em;font-weight:600;color:var(--gold);gap:9px}
+.logo svg{width:28px;height:28px}
+.nav ul{margin:0 0 0 auto;gap:34px;font-size:.98rem}
+.nav .btn{padding:11px 20px;font-size:.92rem}
+@media (max-width:780px){.nav .btn{margin-left:auto}}
+.btn.k{background:var(--gold);color:#fff}
+.btn.g{background:#F3F3F4;color:#6b6b72}.btn.g:hover{background:#ebebed;transform:translateY(-2px)}
+.btn.big{padding:17px 34px;font-size:1.05rem;font-weight:500}
+.hero{height:auto;min-height:0;max-height:none;overflow:visible;background:#fff;padding:clamp(56px,9vw,120px) 0 clamp(48px,7vw,96px);text-align:center}
+.hero .tag{position:static;display:inline-block;margin-bottom:22px;color:var(--gold);background:var(--sky1);border-radius:999px;padding:7px 14px}
+.hero h1{font-weight:500;font-size:clamp(2.6rem,6.6vw,5.4rem);line-height:1.08;letter-spacing:-.045em;max-width:15em;margin:0 auto}
+.hero .lede{color:#77777e;font-size:clamp(1.05rem,1.9vw,1.45rem);line-height:1.5;max-width:36em;margin:28px auto 0;letter-spacing:-.01em}
+.hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.hero .proof{color:#77777e;font-size:.92rem;margin:20px 0 0}
+.hero .stats{margin-top:clamp(52px,8vw,96px);gap:8px}
+.hero .stat{border:0;background:none;padding:12px}
+.hero .stat .v{font-size:clamp(2.4rem,5vw,4rem)}
+.cta .clouds i{background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,0))}
 </style>
 
-<script>document.documentElement.classList.add('js');setTimeout(function(){var h=document.querySelector('.hero');if(h)h.classList.add('landed')},6000);</script>
+<script>document.documentElement.classList.add('js')</script>
 
 </head>
 <body>
 <header class="nav">
   <div class="wrap">
-    <a href="#top" class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#14161a" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5Z"/><path d="M6.5 11.6V16c0 1.3 2.5 2.6 5.5 2.6s5.5-1.3 5.5-2.6v-4.4"/><path d="M21 10v5" stroke-linecap="round"/></svg>SAT STUDIO</a>
+    <a href="#top" class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5Z"/><path d="M6.5 11.6V16c0 1.3 2.5 2.6 5.5 2.6s5.5-1.3 5.5-2.6v-4.4"/><path d="M22 9.5V15"/></svg><span>SAT Studio</span></a>
     <ul><li><a href="#product">Product</a></li><li><a href="#how">How it works</a></li><li id="navPrice" hidden><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul>
-    <div class="right"><a href="/" class="btn t">Sign in</a><a href="/" class="btn k">Get access</a></div>
+    <a href="/" class="btn k">Open app</a>
   </div>
 </header>
 
 <main id="top">
   <section class="hero" id="hero">
-    <div class="clouds back" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="ghost" aria-hidden="true">1600</div>
-    <canvas id="stage" aria-label="A graduation cap flies in from the clouds and lands"></canvas>
-    <div class="clouds front" aria-hidden="true"><i></i><i></i></div>
-    <div class="hero-ui">
-      <div class="wrap">
-        <span class="tag mono rv">Adaptive Digital SAT practice · by Xurshid Jo’rayev</span>
-        <button class="replay rv" id="replay" type="button">↻ Replay</button>
-        <div class="hl">
-          <h1 class="rv d1">Aim for<br><em>the top.</em></h1>
-          <p class="rv d2">Full Math and Reading &amp; Writing tests where Module 2 is built from your Module 1 answers, just like the real exam.</p>
-          <div class="ctas rv d3"><a href="/" class="btn y">Start free</a><a href="#how" class="btn t">How it adapts <span>→</span></a></div>
-        </div>
-        <div class="stats-float">
-          <div class="sf rv d3"><span class="k">Module 1</span><div class="qm" id="qm"></div><span class="v">19/22</span></div>
-          <div class="sf rv d4"><span class="k">Projected</span><svg viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 L20 27 L40 24 L60 25 L80 16 L100 10 L120 4" fill="none" stroke="#1D3F73" stroke-width="2"/></svg><span class="v">1440</span></div>
-        </div>
+    <div class="wrap">
+      <span class="tag mono">Adaptive Digital SAT practice</span>
+      <h1>SAT practice, built for students chasing a top score.</h1>
+      <p class="lede">Full Math and Reading &amp; Writing tests where Module 2 is built from your Module 1 answers, just like the real exam. Instant score report, graphing calculator and an AI tutor when you get stuck.</p>
+      <div class="ctas"><a href="/" class="btn y big">Start practicing</a><a href="#how" class="btn g big">See how it works</a></div>
+      <p class="proof">Free to start. No sign-up needed for your first test.</p>
+      <div class="stats sr io">
+        <div class="stat"><div class="v count" data-to="98">98</div><div class="k">questions on the full test</div></div>
+        <div class="stat"><div class="v"><span class="count" data-to="134">134</span>m</div><div class="k">total testing time</div></div>
+        <div class="stat"><div class="v count" data-to="4">4</div><div class="k">modules, two adaptive</div></div>
+        <div class="stat"><div class="v count" data-to="1600">1600</div><div class="k">top score on the scale</div></div>
       </div>
     </div>
   </section>
@@ -307,12 +325,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
           <div class="step"><span class="prog"></span><span class="when">35:01</span><h3>Module 2 built</h3><p>Harder or easier, routed by how you did.</p></div>
           <div class="step"><span class="prog"></span><span class="when">70:00</span><h3>Score report</h3><p>400–1600 estimate with a topic breakdown.</p></div>
         </div>
-        <div class="stats">
-          <div class="stat"><div class="v count" data-to="98">98</div><div class="k">questions on the full test</div></div>
-          <div class="stat"><div class="v"><span class="count" data-to="134">134</span>m</div><div class="k">total testing time</div></div>
-          <div class="stat"><div class="v count" data-to="4">4</div><div class="k">modules, two adaptive</div></div>
-          <div class="stat"><div class="v count" data-to="1600">1600</div><div class="k">top of the scale</div></div>
-        </div>
       </div>
     </div>
   </section>
@@ -356,7 +368,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 (function(){
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
-  const qm = document.getElementById('qm'); [...Array(22)].forEach((_, i) => { const e = document.createElement('i'); if ([6,14,19].includes(i)) e.className = 'x'; qm.appendChild(e); });
   function count(el, to, dur){ const st = performance.now(); (function f(n){ const k = clamp((n - st) / dur, 0, 1), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(f); })(st); }
   const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
     if (!reduce) e.target.querySelectorAll('.count').forEach(c => count(c, +c.dataset.to, 1600)); }), { threshold:.15 });
@@ -374,7 +385,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
     for (let y = -4; y <= 36; y += 4){ g.beginPath(); g.moveTo(0,Y(y)); g.lineTo(w,Y(y)); g.stroke(); }
     g.strokeStyle = 'rgba(20,22,26,.3)'; g.beginPath(); g.moveTo(X(0),0); g.lineTo(X(0),h); g.moveTo(0,Y(0)); g.lineTo(w,Y(0)); g.stroke();
     g.strokeStyle = 'rgba(20,22,26,.45)'; g.setLineDash([4,5]); g.beginPath(); g.moveTo(0,Y(25)); g.lineTo(X(xe),Y(25)); g.stroke(); g.setLineDash([]);
-    g.strokeStyle = '#1D3F73'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(X(-2),Y(1)); g.lineTo(X(xe),Y(3*xe+7)); g.stroke();
+    g.strokeStyle = '#9B2C3E'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(X(-2),Y(1)); g.lineTo(X(xe),Y(3*xe+7)); g.stroke();
     if (xe >= 6){ const p = 5 + Math.sin(now / 300) * 2; g.fillStyle = 'rgba(242,211,75,.35)'; g.beginPath(); g.arc(X(6),Y(25),p + 6,0,7); g.fill();
       g.fillStyle = '#14161a'; g.beginPath(); g.arc(X(6),Y(25),4,0,7); g.fill(); g.font = '11px "Geist Mono", monospace'; g.fillText('(6, 25)', X(6) + 10, Y(25) + 18); }
     requestAnimationFrame(calc);
@@ -391,122 +402,5 @@ document.getElementById("pgrid").innerHTML='<div class="pcard"><h3>Free</h3><div
 return '<div class="pcard'+(p.best?" best":"")+'">'+(p.best?'<span class="tag">Most popular</span>':"")+'<h3>'+p.name+'</h3><div class="amt">'+m(pr)+' <small>'+P.currency+'</small></div><div class="was">'+(off?'<s>'+m(p.list)+'</s><b>Save '+off+'%</b>':"")+'</div><p>'+(p.blurb||"")+'</p><a href="/" class="btn '+(p.best?"y":"t")+'">Get '+p.name+'</a></div>'}).join("");
 document.getElementById("pnote").textContent=(C.billing?"":"Free during launch: everything is open to everyone right now. These are the prices for when Pro opens. ")+(P.founding?P.foundingNote+". ":"")+"Pay from Payme, Click, Uzum or any bank app."+(P.guaranteeDays?" "+P.guaranteeDays+"-day money-back promise.":"");
 document.getElementById("pricing").hidden=false;document.getElementById("navPrice").hidden=false})();</script>
-<script type="importmap">{"imports":{"three":"/lib/three/three.module.js","three/addons/":"/lib/three/addons/"}}</script>
-<script type="module">
-import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const hero = document.getElementById('hero'), cv = document.getElementById('stage');
-const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-const scene = new THREE.Scene();
-const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
-const cam = new THREE.PerspectiveCamera(30, 1, .1, 200);
-
-scene.add(new THREE.HemisphereLight(0xeef3fa, 0x6f7784, 1.1));
-const key = new THREE.DirectionalLight(0xfff1dc, 2.6); key.position.set(-4, 6, 5); scene.add(key);
-const rim = new THREE.DirectionalLight(0xcfe0ff, 2.2); rim.position.set(3, 2, -6); scene.add(rim);
-
-/* fabric texture (fine weave) */
-const tc = document.createElement('canvas'); tc.width = tc.height = 256; const tx = tc.getContext('2d');
-tx.fillStyle = '#808080'; tx.fillRect(0,0,256,256);
-for (let y = 0; y < 256; y += 2) for (let x = 0; x < 256; x += 2){ const v = 110 + ((x + y) % 4 ? 40 : 0) + Math.random() * 30; tx.fillStyle = `rgb(${v},${v},${v})`; tx.fillRect(x, y, 2, 2); }
-const weave = new THREE.CanvasTexture(tc); weave.wrapS = weave.wrapT = THREE.RepeatWrapping; weave.repeat.set(6, 6);
-
-const fabric = new THREE.MeshPhysicalMaterial({ color: 0x15171b, roughness: .72, roughnessMap: weave, bumpMap: weave, bumpScale: .004, sheen: 1, sheenColor: new THREE.Color(0x5a6070), sheenRoughness: .5 });
-const fabricIn = new THREE.MeshStandardMaterial({ color: 0x0c0d10, roughness: .9, side: THREE.DoubleSide });
-const gold = new THREE.MeshStandardMaterial({ color: 0xd8b24a, metalness: .85, roughness: .32 });
-const goldThread = new THREE.MeshStandardMaterial({ color: 0xe3bf55, metalness: .55, roughness: .45 });
-
-const cap = new THREE.Group(); scene.add(cap);
-const board = new THREE.Mesh(new RoundedBoxGeometry(2.5, .07, 2.5, 4, .03), fabric); cap.add(board);
-const prof = []; for (let i = 0; i <= 12; i++){ const k = i / 12; prof.push(new THREE.Vector2(.86 + .06 * Math.sin(k * Math.PI * .5) + .02 * k, -k * .62)); }
-const skull = new THREE.Mesh(new THREE.LatheGeometry(prof, 96), fabric); skull.position.y = -.03; cap.add(skull);
-const skullIn = new THREE.Mesh(new THREE.LatheGeometry(prof.map(p => new THREE.Vector2(p.x - .015, p.y)), 96), fabricIn); skullIn.position.y = -.03; cap.add(skullIn);
-const band = new THREE.Mesh(new THREE.TorusGeometry(.94, .018, 12, 96), fabric); band.rotation.x = Math.PI / 2; band.position.y = -.65; cap.add(band);
-const button = new THREE.Mesh(new THREE.CylinderGeometry(.1, .11, .05, 40), gold); button.position.y = .06; cap.add(button);
-
-/* tassel: spring-driven cord + fringe */
-const EDGE = new THREE.Vector3(1.25, .045, .25);
-const tEnd = new THREE.Vector3(1.32, -.9, .25), tVel = new THREE.Vector3();
-let cord = new THREE.Mesh(new THREE.BufferGeometry(), goldThread); cap.add(cord);
-const knot = new THREE.Mesh(new THREE.SphereGeometry(.06, 24, 16), gold); cap.add(knot);
-const fringe = new THREE.Group(); cap.add(fringe);
-const fr = new THREE.Mesh(new THREE.CylinderGeometry(.05, .12, .42, 36, 6, true), goldThread); fr.position.y = -.24; fringe.add(fr);
-for (let i = 0; i < 36; i++){ const a = i / 36 * Math.PI * 2; const s = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, .44, 4), goldThread); s.position.set(Math.cos(a) * .095, -.25, Math.sin(a) * .095); s.rotation.z = Math.cos(a) * .14; s.rotation.x = -Math.sin(a) * .14; fringe.add(s); }
-const tmpQ = new THREE.Quaternion(), gLocal = new THREE.Vector3(), desired = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-function updateTassel(dt){
-  tmpQ.copy(cap.quaternion).invert(); gLocal.set(0, -1, 0).applyQuaternion(tmpQ);
-  desired.copy(EDGE).addScaledVector(gLocal, .95);
-  if (desired.y > EDGE.y - .2) desired.y = EDGE.y - .2;
-  const k = 70, damp = Math.exp(-4.2 * dt);
-  tVel.addScaledVector(desired.clone().sub(tEnd), k * dt); tVel.multiplyScalar(damp); tEnd.addScaledVector(tVel, dt);
-  const pts = [new THREE.Vector3(0, .075, 0), new THREE.Vector3(.5, .085, .1), new THREE.Vector3(1.05, .07, .22), EDGE.clone().add(new THREE.Vector3(.06, -.02, 0)),
-    EDGE.clone().lerp(tEnd, .5).add(new THREE.Vector3(.04, 0, 0)), tEnd.clone()];
-  const curve = new THREE.CatmullRomCurve3(pts);
-  cord.geometry.dispose(); cord.geometry = new THREE.TubeGeometry(curve, 48, .016, 8, false);
-  knot.position.copy(tEnd); fringe.position.copy(tEnd);
-  const dir = curve.getTangent(1).normalize(); fringe.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir);
-}
-
-/* soft contact shadow under landing spot */
-const sc = document.createElement('canvas'); sc.width = sc.height = 128; const sx = sc.getContext('2d');
-const gr = sx.createRadialGradient(64,64,0,64,64,64); gr.addColorStop(0,'rgba(40,50,70,.35)'); gr.addColorStop(1,'rgba(40,50,70,0)'); sx.fillStyle = gr; sx.fillRect(0,0,128,128);
-const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
-shadow.rotation.x = -Math.PI / 2; scene.add(shadow);
-
-/* layout */
-let finalPos = new THREE.Vector3(), narrow = false;
-function layout(){
-  const w = cv.clientWidth, h = cv.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h;
-  narrow = w < 820;
-  cam.fov = narrow ? 42 : 30; cam.updateProjectionMatrix();
-  cam.position.set(0, .7, 10); cam.lookAt(0, .2, 0);
-  finalPos.set(narrow ? 0 : 1.35, narrow ? 1.25 : .15, 0);
-  shadow.position.set(finalPos.x, finalPos.y - 1.6, finalPos.z);
-}
-layout(); addEventListener('resize', layout);
-
-/* flight: cubic bezier path + eased rotation, plays once then idles */
-const bez = (a, b, c, d, t) => { const u = 1 - t; return a.clone().multiplyScalar(u*u*u).add(b.clone().multiplyScalar(3*u*u*t)).add(c.clone().multiplyScalar(3*u*t*t)).add(d.clone().multiplyScalar(t*t*t)); };
-const easeOut = t => t >= 1 ? 1 : 1 - Math.pow(2, -9 * t) * (1 - t * .02);
-const smooth = t => t * t * t * (t * (t * 6 - 15) + 10);
-const FLY = 3.0;
-let start = performance.now(), landed = false, last = start;
-const ptr = { x: 0, y: 0, sx: 0, sy: 0 };
-addEventListener('pointermove', e => { ptr.x = e.clientX / innerWidth - .5; ptr.y = e.clientY / innerHeight - .5; }, { passive: true });
-document.getElementById('replay').addEventListener('click', () => { start = performance.now(); landed = false; hero.classList.remove('landed'); tEnd.set(1.32, -.9, .25); tVel.set(0,0,0); });
-
-function frame(now){
-  const dt = Math.min(.05, (now - last) / 1000); last = now;
-  const t = reduce ? 99 : (now - start) / 1000;
-  const k = Math.min(1, t / FLY), e = easeOut(k), er = smooth(Math.min(1, t / (FLY * .92)));
-  const P0 = new THREE.Vector3(finalPos.x - 7, finalPos.y + 6, -46), P1 = new THREE.Vector3(finalPos.x - 3, finalPos.y + 4.5, -18), P2 = new THREE.Vector3(finalPos.x + 2.6, finalPos.y + 1.4, -3);
-  const p = bez(P0, P1, P2, finalPos, e);
-  // landing settle: tiny damped bounce after arrival
-  const after = Math.max(0, t - FLY * .78);
-  const settle = Math.exp(-after * 3.2) * Math.sin(after * 7) * .045 * (t > FLY * .78 ? 1 : 0);
-  ptr.sx += (ptr.x - ptr.sx) * .04; ptr.sy += (ptr.y - ptr.sy) * .04;
-  const idle = Math.max(0, t - FLY);
-  const fl = Math.min(1, idle / 1.5);
-  cap.position.set(p.x, p.y + settle + Math.sin(idle * 1.1) * .06 * fl, p.z);
-  const rx = THREE.MathUtils.lerp(1.25, .44, er) + settle * 1.4 + ptr.sy * .18 * fl;
-  const ry = THREE.MathUtils.lerp(-.5 - Math.PI * 4, -.5, er) + Math.sin(idle * .5) * .08 * fl + ptr.sx * .4 * fl;
-  const rz = THREE.MathUtils.lerp(.7, -.1, er) + Math.sin(idle * .8) * .025 * fl;
-  cap.rotation.set(rx, ry, rz);
-  updateTassel(dt);
-  shadow.material.opacity = Math.min(1, e * e) * (1 - Math.min(.35, Math.abs(cap.position.y - finalPos.y) * .2));
-  cam.position.x = ptr.sx * .35 * fl; cam.position.y = .7 - ptr.sy * .25 * fl; cam.lookAt(0, .2, 0);
-  if (!landed && t > FLY * .82){ landed = true; hero.classList.add('landed'); }
-  const r = hero.getBoundingClientRect(); if (r.bottom > 0) renderer.render(scene, cam);
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
-</script>
-
 </body>
 </html>
