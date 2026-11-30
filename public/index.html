@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>window.__t0=Date.now()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAT Studio</title>
@@ -10125,6 +10126,11 @@ function liveBar(){
 /* ---------- Boot ---------- */
 async function use(n){try{return window.claude&&window.claude.use?await window.claude.use(n):null}catch(e){return null}}
 (async()=>{
+  /* The loading screen is deliberate: it always shows for at least MIN_SPLASH_MS, even on a fast
+     connection, so every visitor sees it rather than only visitors on slow networks. */
+  const MIN_SPLASH_MS=1900;
+  const wait=MIN_SPLASH_MS-(Date.now()-(window.__t0||Date.now()));
+  if(wait>0)await new Promise(r=>setTimeout(r,wait));
   ingest(await STORE.list());renderHome();
   const [sample,db,user]=await Promise.all([use("sample"),use("db"),use("user")]);
   AI=sample;
