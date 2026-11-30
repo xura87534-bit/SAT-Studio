@@ -1212,10 +1212,9 @@ mark.hl{background:rgba(106,147,203,.28)}
 .menubtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round}
 .menuscrim{display:none}
 @media (min-width:821px){
-  html[data-menu="open"] .menubtn{left:calc(232px - 56px);top:16px;width:40px;height:40px}
-  html[data-menu="closed"] .shell{grid-template-columns:0 minmax(0,1fr)}
-  html[data-menu="closed"] .side{display:none}
-  html[data-menu="closed"] .main{padding-top:68px}
+  .menubtn{display:none!important}
+  .side .langsw{display:flex;width:100%;box-sizing:border-box;gap:2px}
+  .side .langsw button{flex:1 1 0;min-width:0;padding:6px 4px;font-size:.72rem;white-space:nowrap}
 }
 /* Phone menu: a clearly outlined rail on the left instead of a bar across the bottom. The page content is pushed right by the rail's width, so nothing sits underneath it. */
 @media (max-width:820px){
@@ -6544,7 +6543,7 @@ function chart(h){
 }
 /* Menu that can be tucked away: closed by default on phones so it never distracts, open by default on computers. The choice is remembered per device size. */
 const menuMobile=()=>matchMedia("(max-width:820px)").matches;
-function menuState(){let v=null;try{v=localStorage.getItem("satstudio_menu_"+(menuMobile()?"m":"d"))}catch(e){}return v==="open"||v==="closed"?v:(menuMobile()?"closed":"open")}
+function menuState(){if(!menuMobile())return "open";let v=null;try{v=localStorage.getItem("satstudio_menu_"+(menuMobile()?"m":"d"))}catch(e){}return v==="open"||v==="closed"?v:(menuMobile()?"closed":"open")}
 function menuApply(){const st=menuState();document.documentElement.dataset.menu=st;document.querySelectorAll(".menubtn").forEach(b=>b.setAttribute("aria-expanded",st==="open"?"true":"false"))}
 function menuToggle(){const n=menuState()==="open"?"closed":"open";try{localStorage.setItem("satstudio_menu_"+(menuMobile()?"m":"d"),n)}catch(e){}menuApply()}
 function menuAutoClose(){if(menuMobile()){try{localStorage.setItem("satstudio_menu_m","closed")}catch(e){}menuApply()}}
