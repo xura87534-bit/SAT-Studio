@@ -6698,7 +6698,7 @@ function renderHome(){
     </div>
   </section>
   ${(()=>{const mm=mistakePool("math").length,mr=mistakePool("rw").length;return mm||mr?`<section class="resume redo"><div class="info"><b>Mistakes to redo</b><div class="muted" style="font-size:.9rem">Math ${mm}, Reading &amp; Writing ${mr}. Each one leaves the list when you answer it correctly.</div></div><div class="actions">${mm?`<button class="btn sm" data-open="redo">Redo Math</button>`:""}${mr?`<button class="btn sm" data-open="rwredo">Redo R&amp;W</button>`:""}</div></section>`:""})()}
-  ${fromReel()?`<section class="resume"><div class="info"><b>${UZ("Reeldagi tuzoq savol","The trap question from the reel")}</b><div class="muted" style="font-size:.9rem">${UZ("3 ta savol va uchinchisining javobi, keyin 7 ta yangi savol.","3 questions and the answer to the third, then 7 new ones.")}</div></div><div class="actions"><button class="btn sm" id="reelGo">${UZ("Boshlash","Start")}</button></div></section>`:""}
+  ${fromReel()&&!fm.length&&!fr.length?`<section class="resume" style="order:-1"><div class="info"><b>${UZ("1 ta to‘liq test — bepul","1 full test — free")}</b><div class="muted" style="font-size:.9rem">${UZ("Matematika + O‘qish va yozish · haqiqiy SAT formati","Math + Reading & Writing · real SAT format")}</div></div><div class="actions"><button class="btn sun sm" id="reelGo">${UZ("Boshlash","Start")}</button></div></section>`:""}
   ${guestStrip()}
   ${window.courseHomeStrip?window.courseHomeStrip():""}
   ${window.BILL?BILL.homeStrip():""}
@@ -6717,7 +6717,7 @@ function renderHome(){
       ${skillList(ws)}
       ${AI&&ws.length?`<div class="actions" style="margin-top:16px"><button class="btn sm ghost" data-open="${wTarget}">Drill ${wTarget==="rwweak"?"Reading &amp; Writing":"Math"} weak skills</button></div>`:""}</div>
   </section><div style="text-align:center">${langToggle()}</div></div>`);
-  const reelB=$("#reelGo");if(reelB)reelB.onclick=startReel;
+  const reelB=$("#reelGo");if(reelB)reelB.onclick=()=>openSheet(LIBID.sat1?"sat1":"pt1");
   bindCommon();bindHist();
 }
 function vidQ(k){return encodeURIComponent(k+" SAT math")}
