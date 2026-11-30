@@ -1211,55 +1211,43 @@ mark.hl{background:rgba(106,147,203,.28)}
 .menubtn{position:fixed;z-index:30;left:calc(12px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:13px;border:2px solid #6D1A36;background:#FFFFFF;color:#6D1A36;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 2px 10px rgba(109,26,54,.2)}
 .menubtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round}
 .menuscrim{display:none}
-/* ---------- Owner console: violet graffiti + neon, textless ---------- */
+/* ---------- Owner console: modern nephrite, labelled ---------- */
 html.cc-open{overflow:hidden}
-#crystalCon{position:fixed;inset:0;z-index:100;overflow-y:auto;background:#09050f;color:#f3e9ff;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 46px),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 92px)}
-#crystalCon .cc-sp{position:fixed;pointer-events:none;border-radius:50%;filter:blur(70px);opacity:.55}
-#crystalCon .a{width:520px;height:520px;left:-160px;top:-120px;background:#7A1FFF}#crystalCon .b{width:420px;height:420px;right:-120px;top:35%;background:#FF2BD6;opacity:.3}#crystalCon .c{width:480px;height:480px;left:25%;bottom:-220px;background:#6A00F4}
-.cc-gr{position:fixed;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.cc-w{position:relative;max-width:1040px;margin:0 auto;padding:16px 16px 80px;display:flex;flex-direction:column;gap:22px}
-.cc-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.cc-tag{flex:1;max-width:260px;height:56px;overflow:visible}.cc-tag path{stroke-dasharray:900;stroke-dashoffset:900;animation:cctag 2.4s .2s ease-out forwards}@keyframes cctag{to{stroke-dashoffset:0}}
-.cc-b{width:54px;height:54px;border-radius:50%;border:2px solid #C77DFF;background:rgba(155,48,255,.12);color:#E9CFFF;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 18px #9B30FF,inset 0 0 14px rgba(155,48,255,.5);transition:transform .2s}
-.cc-b.p{border-color:#FF2BD6;color:#FFC2F3;box-shadow:0 0 18px #FF2BD6,inset 0 0 14px rgba(255,43,214,.45);background:rgba(255,43,214,.1)}.cc-b:active{transform:scale(.92)}
-.cc-bx,.cc-live,.cc-sc,.cc-pay{position:relative;border-radius:22px;background:rgba(20,10,34,.75);border:2px solid #9B30FF;box-shadow:0 0 22px rgba(155,48,255,.55),inset 0 0 26px rgba(155,48,255,.18)}
-.cc-bx{padding:20px}
-.cc-n{font-weight:900;font-style:italic;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-family:Impact,"Arial Black",Inter,sans-serif}
-.cc-a{display:grid;grid-template-columns:5fr 7fr;gap:22px}
-.cc-live{min-height:280px;display:flex;flex-direction:column;justify-content:space-between;padding:22px;border-color:#FF2BD6;box-shadow:0 0 30px rgba(255,43,214,.6),inset 0 0 40px rgba(155,48,255,.35);background:linear-gradient(160deg,rgba(122,31,255,.55),rgba(20,10,34,.8))}
-.cc-lv{display:flex;align-items:flex-end;gap:12px;color:#FFC2F3}
-.cc-n.big{font-size:10rem;line-height:.8;color:#fff;text-shadow:0 0 8px #fff,0 0 22px #FF2BD6,0 0 50px #FF2BD6,0 0 90px #9B30FF;animation:ccf 4s infinite;filter:url(#ccr)}
-@keyframes ccf{0%,92%,96%,100%{opacity:1}94%{opacity:.55}98%{opacity:.8}}
-.cc-chips{display:flex;gap:10px}.cc-chips span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;border:2px solid #B6FF3B;color:#B6FF3B;box-shadow:0 0 14px rgba(182,255,59,.6);background:rgba(0,0,0,.35)}.cc-chips span.l{border-color:#2BE3FF;color:#2BE3FF;box-shadow:0 0 14px rgba(43,227,255,.6)}.cc-chips .cc-n{font-size:1.5rem;color:#fff}
-.cc-dr{position:absolute;left:0;right:0;bottom:-2px;height:0}.cc-dr u,.cc-fr u{position:absolute;top:100%;width:9px;border-radius:0 0 6px 6px;box-shadow:0 0 10px currentColor}.cc-dr u{margin-top:0}
-#ccToday{min-height:280px;display:flex}.cc-st{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end}
-.cc-st div{height:100%;min-height:240px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
-.cc-bk{display:block;width:100%;border-radius:12px;filter:url(#ccr);box-shadow:0 0 24px var(--c);opacity:.9;transition:height .9s}
-.cc-st em{position:absolute;left:0;right:0;bottom:10px;display:flex;flex-direction:column;align-items:center;gap:4px;font-style:normal;color:#fff}.cc-st .cc-n{font-size:2.8rem;line-height:1;text-shadow:0 0 14px #000}
-.cc-fr{display:grid;grid-template-columns:48px 1fr 84px;align-items:center;gap:14px;padding:8px 0;color:var(--c)}
-.cc-sq{width:46px;height:46px;border:2px solid currentColor;border-radius:12px;display:grid;place-items:center;box-shadow:0 0 14px currentColor,inset 0 0 10px rgba(255,255,255,.08)}
-.cc-tr{position:relative;height:26px}.cc-tr i{position:relative;display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--c,#9B30FF),#fff0);background:var(--c,#9B30FF);filter:url(#ccr);box-shadow:0 0 18px var(--c,#9B30FF);transition:width .9s}.cc-tr i u{position:absolute;top:70%;width:7px;border-radius:0 0 5px 5px;background:var(--c)}
-.cc-fr .cc-n{font-size:2.2rem;color:#fff;text-align:right;text-shadow:0 0 14px var(--c)}
-.cc-bb{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;min-height:170px}
-.cc-bb div{border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--c);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.16),rgba(0,0,0,.3));border:2px solid var(--c);box-shadow:0 0 26px var(--c),inset 0 0 22px rgba(0,0,0,.4);animation:ccfl 5s ease-in-out infinite}.cc-bb div:nth-child(2n){animation-delay:1.2s}
-@keyframes ccfl{50%{transform:translateY(-6px)}}.cc-bb b{font-family:Impact,"Arial Black",sans-serif;font-style:italic;font-size:1.7rem;color:#fff}
-#ccDays{height:250px;padding:0}
-.cc-ar{position:absolute;left:18px;right:18px;top:48px;bottom:36px;width:calc(100% - 36px);height:calc(100% - 84px)}
-.cc-dots{position:absolute;left:18px;right:18px;top:48px;bottom:36px}.cc-dots span{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:#09050f;border:2px solid #E0B3FF;box-shadow:0 0 8px #9B30FF}.cc-dots .last{width:18px;height:18px;margin:-9px;background:#FF2BD6;border-color:#fff;box-shadow:0 0 22px #FF2BD6,0 0 44px #FF2BD6}
-.cc-dl{position:absolute;left:18px;right:18px;bottom:10px;display:flex;justify-content:space-between;font-size:.72rem;opacity:.55}
-.cc-pk{position:absolute;left:20px;top:12px;display:flex;align-items:center;gap:8px;color:#C77DFF}.cc-pk .cc-n{font-size:1.8rem;color:#fff;text-shadow:0 0 12px #9B30FF}
-.cc-cmp{display:flex;flex-direction:column;gap:10px}.cc-cmp[hidden]{display:none}
-.cc-c{display:grid;grid-template-columns:46px 1fr 46px 54px 54px;align-items:center;gap:12px;color:#C77DFF}.cc-c b{color:#fff;font-size:1.3rem;text-align:right}.cc-c em{font-style:normal;color:#f3e9ff;display:inline-flex;gap:4px;align-items:center;justify-content:flex-end}
-.cc-stu{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
-.cc-sc{display:grid;grid-template-columns:50px 1fr auto;gap:10px 12px;align-items:center;padding:18px 16px 14px;transform:rotate(var(--r))}.cc-sc.on{border-color:#B6FF3B;box-shadow:0 0 22px rgba(182,255,59,.55),inset 0 0 20px rgba(182,255,59,.12)}
-.cc-tp{position:absolute;left:50%;top:-12px;width:64px;height:20px;margin-left:-32px;background:rgba(255,255,255,.18);transform:rotate(-3deg);backdrop-filter:blur(2px)}
-.cc-av{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(150deg,#9B30FF,#FF2BD6);color:#fff;font-family:Impact,"Arial Black",sans-serif;font-size:1.5rem;font-style:italic;box-shadow:0 0 16px #9B30FF}
-.cc-sc strong{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cc-sc em{font-style:normal;font-size:.78rem;opacity:.6}
-.cc-sc .cc-tr{grid-column:1/-1;height:16px}.cc-sc .cc-tr i{filter:none;border-radius:8px;background:linear-gradient(90deg,#7A1FFF,#FF2BD6)}
-.cc-sm{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:700;font-size:.9rem}.cc-sm span{display:inline-flex;align-items:center;gap:5px}.cc-sm svg{color:#C77DFF}.cc-sm .gd,.cc-sm .gd svg{color:#B6FF3B}
-.cc-pay{background:#fff;color:#1D1D1F;overflow:hidden;padding:0;border-color:#C77DFF}.cc-pay:empty{display:none}.cc-pay .card{margin:0!important;border:0;box-shadow:none}
-@media(max-width:700px){.cc-a{grid-template-columns:1fr}.cc-n.big{font-size:8rem}.cc-st .cc-n{font-size:2rem}.cc-c{grid-template-columns:42px 1fr 38px 46px 46px}}
-@media(prefers-reduced-motion:reduce){.cc-n.big,.cc-bb div,.cc-tag path{animation:none!important;stroke-dashoffset:0}}
+#crystalCon{position:fixed;inset:0;z-index:100;overflow-y:auto;background:radial-gradient(80% 50% at 80% -10%,#DCEBE2 0%,transparent 70%),#F4F8F5;color:#12261D;font-family:inherit}
+.cc-w{max-width:1040px;margin:0 auto;padding:16px 16px 80px;display:flex;flex-direction:column;gap:16px}
+.cc-top{display:flex;align-items:center;justify-content:space-between}
+.cc-b{width:46px;height:46px;border-radius:50%;border:1px solid #CFE0D5;background:#fff;color:#2E6B4D;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 2px rgba(18,38,29,.06);transition:transform .2s,box-shadow .2s}.cc-b:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(46,107,77,.18)}
+.cc-ti{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.02em;color:#2E6B4D}.cc-ti i{width:9px;height:9px;border-radius:50%;background:#3A7D5C;box-shadow:0 0 0 4px rgba(58,125,92,.18)}
+.cc-card,.cc-hero,.cc-sc,.cc-pay{border-radius:24px;background:#fff;border:1px solid #D9E7DE;box-shadow:0 1px 2px rgba(18,38,29,.04),0 12px 30px rgba(46,107,77,.07)}
+.cc-card{padding:20px}
+.cc-n{font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cc-h{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#5E7A6B;margin-bottom:16px}.cc-h span{width:30px;height:30px;border-radius:10px;background:#EAF3EE;color:#2E6B4D;display:grid;place-items:center}.cc-h b{margin-left:auto;font-size:1rem;color:#12261D}.cc-h.wide{grid-column:1/-1;margin:6px 0 0}.cc-h.wide .ccsv{color:#2E6B4D}
+.cc-a{display:grid;grid-template-columns:5fr 7fr;gap:16px}.cc-a.r{grid-template-columns:7fr 5fr}
+.cc-hero{position:relative;overflow:hidden;min-height:260px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;color:#EAF7F0;background:radial-gradient(120% 90% at 100% 0%,#3A7D5C 0%,transparent 60%),linear-gradient(160deg,#134B37,#0B2E22);border:0;box-shadow:0 24px 50px rgba(15,61,46,.35)}
+.cc-hero::after{content:"";position:absolute;right:-60px;bottom:-70px;width:240px;height:240px;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,0));clip-path:polygon(50% 0,100% 40%,80% 100%,10% 85%,0 30%);pointer-events:none}
+.cc-hl{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:#A8E6C5}.cc-pulse{width:10px;height:10px;border-radius:50%;background:#7BEAAE;box-shadow:0 0 0 0 rgba(123,234,174,.7);animation:ccp 1.8s infinite}@keyframes ccp{to{box-shadow:0 0 0 14px rgba(123,234,174,0)}}
+.cc-n.big{font-size:8.5rem;line-height:.9;color:#fff}
+.cc-chips{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}.cc-chips span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);color:#BFEBD3}.cc-chips em{font-style:normal;font-size:.78rem}.cc-chips .cc-n{font-size:1.25rem;color:#fff}
+.cc-g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.cc-g4>div{display:flex;flex-direction:column;gap:4px}
+.cc-ic{width:36px;height:36px;border-radius:12px;background:#EAF3EE;color:#2E6B4D;display:grid;place-items:center;flex:none}
+.cc-g4 .cc-n{font-size:2.6rem;line-height:1;margin-top:8px}.cc-g4 em{font-style:normal;font-size:.8rem;color:#5E7A6B;font-weight:600}
+.cc-g4 i{display:block;height:6px;border-radius:4px;background:#E6F0EA;margin-top:8px;overflow:hidden}.cc-g4 u{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#3A7D5C,#7BD3A5);transition:width 1s}
+.cc-fr{display:grid;grid-template-columns:36px 118px 1fr 70px;align-items:center;gap:12px;padding:6px 0}.cc-fr em{font-style:normal;font-weight:600;font-size:.9rem;color:#2A4739;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-tr{height:10px;border-radius:6px;background:#E6F0EA;overflow:hidden}.cc-tr i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#3A7D5C,#7BD3A5);transition:width 1s}
+.cc-fr .cc-n{font-size:1.4rem;text-align:right}
+.cc-sr{display:grid;grid-template-columns:36px 1fr auto auto;grid-template-rows:auto auto;align-items:center;gap:4px 12px;padding:8px 0}.cc-sr .cc-ic{grid-row:span 2}.cc-sr em{font-style:normal;font-weight:600;text-transform:capitalize}.cc-sr b{font-size:1.1rem}.cc-pc{font-size:.78rem;color:#5E7A6B;min-width:34px;text-align:right}.cc-sr .cc-tr{grid-column:2/-1;height:6px}
+.cc-chart{position:relative;height:150px}.cc-chart svg{position:absolute;inset:0;width:100%;height:100%}
+.cc-pt{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#fff;border:2px solid #3A7D5C}.cc-pt b{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-size:.8rem;color:#12261D}.cc-pt.last{width:15px;height:15px;margin:-7.5px;background:#3A7D5C;border-color:#fff;box-shadow:0 0 0 4px rgba(58,125,92,.2)}
+.cc-dl{display:flex;justify-content:space-between;font-size:.72rem;color:#7C968A;margin-top:10px}
+.cc-c{grid-template-columns:36px 118px 1fr 44px 48px 48px}.cc-c b{text-align:right}.cc-mi{display:inline-flex;gap:4px;align-items:center;justify-content:flex-end;color:#5E7A6B;font-size:.85rem}
+.cc-stu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.cc-sc{display:grid;grid-template-columns:44px 1fr auto;gap:10px 12px;align-items:center;padding:16px;transition:transform .25s,box-shadow .25s}.cc-sc:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(46,107,77,.15)}.cc-sc.on{border-color:#3A7D5C;box-shadow:0 0 0 3px rgba(58,125,92,.15)}
+.cc-av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(150deg,#3A7D5C,#1F5C42);color:#fff;font-weight:800}
+.cc-sc strong{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cc-sc em{font-style:normal;font-size:.76rem;color:#7C968A}
+.cc-sc .cc-tr{grid-column:1/-1}.cc-sm{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cc-sm div{display:flex;flex-direction:column}.cc-sm b{font-size:1.05rem}.cc-sm span{font-size:.68rem;color:#7C968A}
+.cc-pay{overflow:hidden;padding:0}.cc-pay:empty{display:none}.cc-pay .card{margin:0!important;border:0;box-shadow:none}
+@media(max-width:760px){.cc-a,.cc-a.r{grid-template-columns:1fr}.cc-n.big{font-size:7rem}.cc-g4{grid-template-columns:repeat(2,1fr)}.cc-fr{grid-template-columns:34px 96px 1fr 56px}.cc-c{grid-template-columns:34px 80px 1fr 38px 42px 42px}}
+@media(prefers-reduced-motion:reduce){.cc-pulse{animation:none}}
 @media (min-width:821px){
   .menubtn{display:none!important}
   .side .langsw{display:flex;width:100%;box-sizing:border-box;gap:2px}
@@ -10034,8 +10022,8 @@ async function renderStudents(){
   document.querySelectorAll("#liveBar").forEach(x=>x.remove());
   let con=$("#crystalCon");if(con)con.remove();
   con=document.createElement("div");con.id="crystalCon";
-  const I=(d,z)=>`<svg viewBox="0 0 24 24" width="${z||28}" height="${z||28}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-  const IC={
+  const I=(d,z)=>`<svg viewBox="0 0 24 24" width="${z||22}" height="${z||22}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const IC={chart:'<path d="M5 20V11M12 20V4M19 20v-6"/>',
     back:'<path d="M15 5l-7 7 7 7"/>',refresh:'<path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/>',
     online:'<circle cx="12" cy="12" r="2.2"/><path d="M7.5 7.5a6.4 6.4 0 000 9M16.5 7.5a6.4 6.4 0 010 9M4.5 4.5a10.6 10.6 0 000 15M19.5 4.5a10.6 10.6 0 010 15"/>',
     testing:'<path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/>',
@@ -10054,35 +10042,32 @@ async function renderStudents(){
     tg:'<path d="M21 4L3 11l6 2.2L11 20l3-4.5 4.5 3.3z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
     link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>'
   };
-  const COL=["#9B30FF","#FF2BD6","#C77DFF","#B6FF3B","#2BE3FF","#7A1FFF"];
-  const srcIc=x=>/insta|^ig$/.test(x)?"ig":/telegram|^t\.me/.test(x)?"tg":/google|direct/.test(x)?"globe":"link";
+  const L={on:UZ("Hozir onlayn","Online now"),test:UZ("Test yechmoqda","Testing"),stu:UZ("O‘quvchilar","Students"),vis:UZ("Tashrif","Visitors"),st:UZ("Boshladi","Started"),fin:UZ("Tugatdi","Finished"),su:UZ("Ro‘yxatdan o‘tdi","Sign-ups"),app:UZ("Ilovada","In app"),full:UZ("To‘liq test","Full test"),ret:UZ("Qaytdi","Returned"),paid:UZ("To‘ladim","Paid"),today:UZ("Bugun","Today"),d14:UZ("Oxirgi 14 kun","Last 14 days"),srcs:UZ("Manbalar","Sources"),perday:UZ("Kunlik tashrif","Visitors per day"),reels:UZ("Reellar","Reels"),tests:UZ("test","tests"),qs:UZ("savol","questions"),acc:UZ("aniqlik","accuracy"),best:UZ("eng yaxshi","best"),title:UZ("Boshqaruv","Console")};
   const cnt=(n,c)=>`<b class="cc-n ${c||""}" data-n="${n}">0</b>`;
   const run=()=>con.querySelectorAll("[data-n]").forEach(el=>{const to=+el.dataset.n||0,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)});
-  const drip=(c,n)=>Array.from({length:n||3},(_,i)=>`<u style="left:${12+i*(70/(n||3))+((i*37)%11)}%;height:${10+((i*53)%26)}px;background:${c}"></u>`).join("");
-  con.innerHTML=`<svg width="0" height="0" style="position:absolute"><defs><filter id="ccr" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/></filter><filter id="ccg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-  <i class="cc-sp a"></i><i class="cc-sp b"></i><i class="cc-sp c"></i><div class="cc-gr"></div>
-  <div class="cc-w"><div class="cc-top"><button class="cc-b" id="ccBack" title="Back" aria-label="Back">${I(IC.back,26)}</button>
-   <svg class="cc-tag" viewBox="0 0 260 70" aria-hidden="true"><path d="M10 52 C30 8 52 8 56 34 S40 62 70 30 S96 8 110 36 S120 60 140 24 S170 6 176 40 S196 56 214 20 L250 14 M20 60 C90 66 170 64 244 54" fill="none" stroke="#C77DFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#ccg)"/></svg>
-   <button class="cc-b p" id="ccRef" title="Refresh" aria-label="Refresh">${I(IC.refresh,26)}</button></div>
-  <div class="cc-a"><div class="cc-live" id="ccLive"></div><div class="cc-bx" id="ccToday"></div></div>
-  <div class="cc-bx" id="ccFun"></div><div class="cc-bx" id="ccSrc"></div><div class="cc-bx" id="ccDays"></div><div class="cc-bx cc-cmp" id="ccCmp" hidden></div><div class="cc-stu" id="ccStu"></div><div class="cc-pay" id="payAdmin"></div></div>`;
+  const srcIc=x=>/insta|^ig$/.test(x)?"ig":/telegram|^t\.me/.test(x)?"tg":/google|direct/.test(x)?"globe":"link";
+  const head=(ic,t)=>`<div class="cc-h"><span>${I(IC[ic],18)}</span>${t}</div>`;
+  con.innerHTML=`<div class="cc-w"><div class="cc-top"><button class="cc-b" id="ccBack" aria-label="Back">${I(IC.back,20)}</button><div class="cc-ti"><i></i>${L.title}</div><button class="cc-b" id="ccRef" aria-label="Refresh">${I(IC.refresh,20)}</button></div>
+  <div class="cc-a"><div class="cc-hero" id="ccLive"></div><div class="cc-card" id="ccToday"></div></div>
+  <div class="cc-a r"><div class="cc-card" id="ccFun"></div><div class="cc-card" id="ccSrc"></div></div>
+  <div class="cc-card" id="ccDays"></div><div class="cc-card" id="ccCmp" hidden></div><div class="cc-stu" id="ccStu"></div><div class="cc-pay" id="payAdmin"></div></div>`;
   document.body.appendChild(con);document.documentElement.classList.add("cc-open");
   $("#ccBack").onclick=()=>{con.remove();document.documentElement.classList.remove("cc-open");go("home")};$("#ccRef").onclick=renderStudents;
   const loadStats=async()=>{
     try{const d=await PF.rpc("admin_live");
-      $("#ccLive").innerHTML=`<span class="cc-dr">${drip("#9B30FF",4)}</span><div class="cc-lv" title="online now">${I(IC.online,50)}${cnt(d.active_now,"big")}</div><div class="cc-chips"><span title="testing now" class="k">${I(IC.testing,22)}${cnt(d.testing_now)}</span><span title="students" class="l">${I(IC.cap,22)}${cnt(d.students_total)}</span></div>`;
-      const v=[["eye",d.visitors_today,"visitors today"],["play",d.test_starts_today,"started today"],["check",d.tests_done_today,"finished today"],["userplus",d.signups_today,"sign-ups today"]],mx=Math.max(1,...v.map(x=>x[1]||0));
-      $("#ccToday").innerHTML=`<div class="cc-st">${v.map((x,i)=>`<div title="${x[2]}" style="--c:${COL[i]}"><span class="cc-bk" style="height:${Math.max(26,Math.round(100*Math.sqrt((x[1]||0)/mx)))}%;background:${COL[i]}"></span><em>${I(IC[x[0]],26)}${cnt(x[1]||0)}</em></div>`).join("")}</div>`}catch(e){}
+      $("#ccLive").innerHTML=`<div class="cc-hl"><i class="cc-pulse"></i>${L.on}</div>${cnt(d.active_now,"big")}<div class="cc-chips"><span>${I(IC.testing,18)}<em>${L.test}</em>${cnt(d.testing_now)}</span><span>${I(IC.cap,18)}<em>${L.stu}</em>${cnt(d.students_total)}</span></div>`;
+      const v=[["eye",d.visitors_today,L.vis],["play",d.test_starts_today,L.st],["check",d.tests_done_today,L.fin],["userplus",d.signups_today,L.su]],mx=Math.max(1,...v.map(x=>x[1]||0));
+      $("#ccToday").innerHTML=head("eye",L.today)+`<div class="cc-g4">${v.map(x=>`<div><span class="cc-ic">${I(IC[x[0]],20)}</span>${cnt(x[1]||0)}<em>${x[2]}</em><i><u style="width:${Math.round(100*(x[1]||0)/mx)}%"></u></i></div>`).join("")}</div>`}catch(e){}
     try{const d=await PF.rpc("admin_stats",{p_days:14}),t=d.total||{},days=(d.days||[]).slice().reverse(),src=d.sources||[],cmp=d.campaigns||[];
-      const rows=[["eye",t.visitors],["door",t.opened_app],["play",t.started],["check",t.finished],["doc",t.finished_test],["loop",t.returned],["userplus",t.signups],["card",t.pay_requests]],mx=Math.max(1,t.visitors||0);
-      $("#ccFun").innerHTML=rows.map((r,i)=>`<div class="cc-fr" style="--c:${COL[i%6]}"><span class="cc-sq">${I(IC[r[0]],24)}</span><div class="cc-tr"><i style="width:${Math.max(6,Math.round(100*Math.sqrt((r[1]||0)/mx)))}%">${drip(COL[i%6],2)}</i></div>${cnt(r[1]||0)}</div>`).join("");
-      const mxs=Math.max(1,...src.map(x=>x.visitors||0));
-      $("#ccSrc").innerHTML=`<div class="cc-bb">${src.map((x,i)=>{const z=Math.round(70+90*Math.sqrt((x.visitors||0)/mxs));return `<div title="${esc(x.src)}" style="--c:${COL[i%6]};width:${z}px;height:${z}px">${I(IC[srcIc(x.src)],Math.round(z/4))}<b>${x.visitors}</b></div>`}).join("")}</div>`;
+      const rows=[["eye",L.vis,t.visitors],["door",L.app,t.opened_app],["play",L.st,t.started],["check",L.fin,t.finished],["doc",L.full,t.finished_test],["loop",L.ret,t.returned],["userplus",L.su,t.signups],["card",L.paid,t.pay_requests]],mx=Math.max(1,t.visitors||0);
+      $("#ccFun").innerHTML=head("chart",L.d14)+rows.map(r=>`<div class="cc-fr"><span class="cc-ic">${I(IC[r[0]],18)}</span><em>${r[1]}</em><div class="cc-tr"><i style="width:${Math.max(2,Math.round(100*(r[2]||0)/mx))}%"></i></div>${cnt(r[2]||0)}</div>`).join("");
+      const tot=src.reduce((a,x)=>a+(+x.visitors||0),0)||1;
+      $("#ccSrc").innerHTML=head("globe",L.srcs)+src.map(x=>`<div class="cc-sr"><span class="cc-ic">${I(IC[srcIc(x.src)],18)}</span><em>${esc(x.src)}</em><b>${x.visitors}</b><span class="cc-pc">${Math.round(100*(x.visitors||0)/tot)}%</span><div class="cc-tr"><i style="width:${Math.max(2,Math.round(100*(x.visitors||0)/tot))}%"></i></div></div>`).join("");
       const vs=days.map(x=>x.visitors||0),m=Math.max(1,...vs),dn=x=>{try{return new Date(x+"T00:00:00").getDate()}catch(e){return ""}};
       const W=600,H=150,n=Math.max(1,vs.length-1),X=i=>10+i*(W-20)/n,Y=v=>H-10-(v/m)*(H-26);let path="";vs.forEach((v,i)=>{if(!i)path=`M${X(0)},${Y(v)}`;else{const cx=(X(i-1)+X(i))/2;path+=` C${cx},${Y(vs[i-1])} ${cx},${Y(v)} ${X(i)},${Y(v)}`}});
-      $("#ccDays").innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="cc-ar"><defs><linearGradient id="ccf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9B30FF" stop-opacity=".6"/><stop offset="1" stop-color="#9B30FF" stop-opacity="0"/></linearGradient></defs><path d="${path} L${X(vs.length-1)},${H} L${X(0)},${H} Z" fill="url(#ccf)"/><path d="${path}" fill="none" stroke="#E0B3FF" stroke-width="4" vector-effect="non-scaling-stroke" filter="url(#ccg)"/></svg><div class="cc-dots">${vs.map((v,i)=>`<span title="${days[i].day}: ${v}" style="left:${100*X(i)/W}%;top:${100*Y(v)/H}%"${i===vs.length-1?' class="last"':""}></span>`).join("")}</div><div class="cc-dl">${days.map(x=>`<span>${dn(x.day)}</span>`).join("")}</div><div class="cc-pk">${I(IC.eye,22)}${cnt(m)}</div>`;
+      $("#ccDays").innerHTML=head("eye",L.perday)+`<div class="cc-chart"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="ccf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A7D5C" stop-opacity=".35"/><stop offset="1" stop-color="#3A7D5C" stop-opacity="0"/></linearGradient></defs><path d="${path} L${X(vs.length-1)},${H} L${X(0)},${H} Z" fill="url(#ccf)"/><path d="${path}" fill="none" stroke="#2E6B4D" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>${vs.map((v,i)=>`<span class="cc-pt${i===vs.length-1?" last":""}" title="${days[i].day}: ${v}" style="left:${100*X(i)/W}%;top:${100*Y(v)/H}%">${v===m||i===vs.length-1?`<b>${v}</b>`:""}</span>`).join("")}</div><div class="cc-dl">${days.map(x=>`<span>${dn(x.day)}</span>`).join("")}</div>`;
       const cm=Math.max(1,...cmp.map(x=>x.visitors||0));$("#ccCmp").hidden=!cmp.length;
-      $("#ccCmp").innerHTML=cmp.map(x=>`<div class="cc-c" title="${esc(x.campaign)}"><span class="cc-sq">${I(IC.link,22)}</span><div class="cc-tr"><i style="width:${Math.max(6,Math.round(100*(x.visitors||0)/cm))}%"></i></div><b>${x.visitors}</b><em>${I(IC.play,14)}${x.started}</em><em>${I(IC.check,14)}${x.finished}</em></div>`).join("")}catch(e){$("#ccFun").innerHTML=`<div class="cc-fr">${I(IC.q)}</div>`}
+      $("#ccCmp").innerHTML=head("link",L.reels)+cmp.map(x=>`<div class="cc-fr cc-c"><span class="cc-ic">${I(IC.link,18)}</span><em>${esc(String(x.campaign).slice(0,16))}</em><div class="cc-tr"><i style="width:${Math.max(3,Math.round(100*(x.visitors||0)/cm))}%"></i></div><b>${x.visitors}</b><span class="cc-mi">${I(IC.play,13)}${x.started}</span><span class="cc-mi">${I(IC.check,13)}${x.finished}</span></div>`).join("")}catch(e){$("#ccFun").innerHTML=`<div class="cc-fr">${I(IC.q)}</div>`}
     run()};
   loadStats();if(window.BILL)BILL.adminPanel($("#payAdmin"));
   try{
@@ -10091,8 +10076,8 @@ async function renderStudents(){
     let names={};try{names=await ME.user.profiles(rows.map(r=>r.id))}catch(e){}
     rows.sort((a,b)=>(b.seen||"")<(a.seen||"")?-1:1);
     const ago=d=>{if(!d)return"–";const m=(Date.now()-Date.parse(d))/6e4;return m<2?"●":m<60?Math.round(m)+"m":m<1440?Math.round(m/60)+"h":Math.round(m/1440)+"d"};
-    $("#ccStu").innerHTML=rows.map((r,i)=>{const nm=r.name||(names[r.id]&&names[r.id].name)||"Unnamed",acc=r.q?Math.round(100*(r.c||0)/r.q):0,fresh=r.seen&&Date.now()-Date.parse(r.seen)<36e5;
-      return `<div class="cc-sc${fresh?" on":""}" style="--r:${i%2?.9:-.9}deg"><span class="cc-tp"></span><span class="cc-av">${esc(nm.trim().charAt(0).toUpperCase())}</span><strong>${esc(nm)}</strong><em>${ago(r.seen)}</em><div class="cc-tr"><i style="width:${acc}%"></i></div><div class="cc-sm"><span title="tests">${I(IC.doc,16)}${r.tests||0}</span><span title="questions">${I(IC.q,16)}${r.q||0}</span><span title="accuracy">${I(IC.target,16)}${r.q?acc+"%":"–"}</span><span title="best score" class="gd">${I(IC.star,16)}${r.best||"–"}</span></div></div>`}).join("")
+    $("#ccStu").innerHTML=`<div class="cc-h wide">${I(IC.cap,18).replace("<svg","<svg class=ccsv")}${L.stu}<b>${rows.length}</b></div>`+rows.map(r=>{const nm=r.name||(names[r.id]&&names[r.id].name)||"Unnamed",acc=r.q?Math.round(100*(r.c||0)/r.q):0,fresh=r.seen&&Date.now()-Date.parse(r.seen)<36e5;
+      return `<div class="cc-sc${fresh?" on":""}"><span class="cc-av">${esc(nm.trim().charAt(0).toUpperCase())}</span><strong>${esc(nm)}</strong><em>${ago(r.seen)}</em><div class="cc-tr"><i style="width:${acc}%"></i></div><div class="cc-sm"><div><b>${r.tests||0}</b><span>${L.tests}</span></div><div><b>${r.q||0}</b><span>${L.qs}</span></div><div><b>${r.q?acc+"%":"–"}</b><span>${L.acc}</span></div><div><b>${r.best||"–"}</b><span>${L.best}</span></div></div></div>`}).join("")
   }catch(e){}
   clearInterval(window._ccT);window._ccT=setInterval(()=>{if(!$("#crystalCon")){clearInterval(window._ccT);return}if(!document.hidden)loadStats()},15000);
 }
