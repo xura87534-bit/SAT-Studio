@@ -1081,14 +1081,14 @@ mark.hl{background:rgba(255,213,79,.55);box-shadow:none}
 .startpg h1{font-size:clamp(2.1rem,7vw,3.2rem);line-height:1.05;margin:0;letter-spacing:-.03em}
 .startpg .lede{font-size:1.08rem;color:var(--muted);margin:0;max-width:34ch}
 .startpg .btn small{display:block;font:500 .8rem var(--ui);opacity:.78;margin-top:3px}
-.startpg .startbig{width:100%;display:block;text-align:center;padding:20px 22px;border-radius:22px;font-size:1.2rem;margin-top:6px}
-.startpg .startbig{position:relative;isolation:isolate;overflow:hidden;color:#fff!important;border:1px solid rgba(255,255,255,.6)!important;text-shadow:0 1px 2px rgba(0,45,28,.5);background:linear-gradient(115deg,rgba(255,255,255,.10) 0 18%,transparent 18% 44%,rgba(255,255,255,.06) 44% 66%,transparent 66% 82%,rgba(255,255,255,.08) 82%),linear-gradient(135deg,#2E6B4C 0%,#14472F 40%,#0B3322 64%,#1E5A3E 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -12px 20px rgba(14,56,36,.38),0 14px 30px -12px rgba(11,51,34,.8),0 0 0 4px rgba(20,71,47,.15)!important}
-.startpg .startbig small{color:rgba(255,255,255,.9)}
-.startpg .startbig::before{content:"";position:absolute;inset:0 0 50% 0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.02))}
-.startpg .startbig::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%);background-size:260% 100%;background-position:130% 0;animation:stShine 5s ease-in-out 1.2s infinite}
-.startpg .startbig:hover{filter:brightness(1.05)}
+.btn.startbig{width:100%;display:block;text-align:center;padding:20px 22px;border-radius:22px;font-size:1.2rem;margin-top:6px}
+.btn.startbig{position:relative;isolation:isolate;overflow:hidden;color:#fff!important;border:1px solid rgba(255,255,255,.6)!important;text-shadow:0 1px 2px rgba(0,45,28,.5);background:linear-gradient(115deg,rgba(255,255,255,.10) 0 18%,transparent 18% 44%,rgba(255,255,255,.06) 44% 66%,transparent 66% 82%,rgba(255,255,255,.08) 82%),linear-gradient(135deg,#2E6B4C 0%,#14472F 40%,#0B3322 64%,#1E5A3E 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -12px 20px rgba(14,56,36,.38),0 14px 30px -12px rgba(11,51,34,.8),0 0 0 4px rgba(20,71,47,.15)!important}
+.btn.startbig small{display:block;font:500 .8rem var(--ui);opacity:1;margin-top:3px;color:rgba(255,255,255,.9)}
+.btn.startbig::before{content:"";position:absolute;inset:0 0 50% 0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.02))}
+.btn.startbig::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%);background-size:260% 100%;background-position:130% 0;animation:stShine 5s ease-in-out 1.2s infinite}
+.btn.startbig:hover{filter:brightness(1.05)}
 @keyframes stShine{0%,70%{background-position:130% 0}100%{background-position:-30% 0}}
-@media (prefers-reduced-motion:reduce){.startpg .startbig::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.btn.startbig::after{animation:none}}
 .startalt{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
 .startalt .btn{display:block;text-align:left;padding:14px 16px;border-radius:16px;white-space:normal;line-height:1.25}
 .reelnote{width:100%;background:#FFF6D6;border:1px solid #F0D98A;color:#5A4500;border-radius:14px;padding:12px 14px;font-weight:600;font-size:.95rem}
@@ -6698,7 +6698,7 @@ function renderHome(){
     </div>
   </section>
   ${(()=>{const mm=mistakePool("math").length,mr=mistakePool("rw").length;return mm||mr?`<section class="resume redo"><div class="info"><b>Mistakes to redo</b><div class="muted" style="font-size:.9rem">Math ${mm}, Reading &amp; Writing ${mr}. Each one leaves the list when you answer it correctly.</div></div><div class="actions">${mm?`<button class="btn sm" data-open="redo">Redo Math</button>`:""}${mr?`<button class="btn sm" data-open="rwredo">Redo R&amp;W</button>`:""}</div></section>`:""})()}
-  ${fromReel()&&!fm.length&&!fr.length?`<section class="resume" style="order:-1"><div class="info"><b>${UZ("1 ta to‘liq test — bepul","1 full test — free")}</b><div class="muted" style="font-size:.9rem">${UZ("Matematika + O‘qish va yozish · haqiqiy SAT formati","Math + Reading & Writing · real SAT format")}</div></div><div class="actions"><button class="btn sun sm" id="reelGo">${UZ("Boshlash","Start")}</button></div></section>`:""}
+  ${fromReel()&&!fm.length&&!fr.length?`<button class="btn startbig" id="reelGo" style="order:-1"><span>${UZ("1 ta to‘liq test — bepul","1 full test — free")}</span><small>${UZ("Matematika + O‘qish va yozish · haqiqiy SAT formati","Math + Reading & Writing · real SAT format")}</small></button>`:""}
   ${guestStrip()}
   ${window.courseHomeStrip?window.courseHomeStrip():""}
   ${window.BILL?BILL.homeStrip():""}
