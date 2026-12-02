@@ -17,13 +17,20 @@ function vid() {
 /* Where this visit came from: a ?utm_source= tag wins, then the referring site, then the in-app browser. */
 function source() {
   try {
-    const sp = new URLSearchParams(location.search), q = sp.get("utm_source"); if (q) return q;
+    const sp = new URLSearchParams(location.search), q = sp.get("utm_source") || sp.get("src") || sp.get("ref"); if (q) return q.toLowerCase().slice(0, 40);
     if (sp.has("reel")) return "instagram";
-    const ua = navigator.userAgent || "", ref = document.referrer ? new URL(document.referrer).hostname : "";
-    if (/instagram/i.test(ref) || /Instagram/.test(ua)) return "instagram";
-    if (/(^|\.)t\.me$|telegram/i.test(ref) || /Telegram/i.test(ua)) return "telegram";
-    if (/google\./i.test(ref)) return "google";
-    if (/youtube|youtu\.be/i.test(ref)) return "youtube";
+    const ua = navigator.userAgent || "";
+    let ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ""; } catch (e) {}
+    /* In-app browsers name themselves in the user agent even when they send no referring site. */
+    if (/Instagram/i.test(ua)) return "instagram";
+    if (/FBAN|FBAV|FB_IAB|FBIOS/.test(ua)) return "facebook";
+    if (/TikTok|musical_ly|BytedanceWebview|trill/i.test(ua)) return "tiktok";
+    if (/Telegram/i.test(ua)) return "telegram";
+    if (/Snapchat/i.test(ua)) return "snapchat";
+    if (/\bLine\//.test(ua)) return "line";
+    /* Referring sites; an Android app arrives as android-app://<package>, whose host is the package name. */
+    const map = [[/instagram/, "instagram"], [/(^|\.)t\.me$|telegram/, "telegram"], [/facebook|^fb\.|\.fb\.|^m\.me$/, "facebook"], [/tiktok/, "tiktok"], [/google\./, "google"], [/youtube|youtu\.be/, "youtube"], [/yandex/, "yandex"], [/bing\./, "bing"], [/duckduckgo/, "duckduckgo"], [/whatsapp|wa\.me/, "whatsapp"], [/(^|\.)(twitter|x)\.com$|^t\.co$/, "twitter"], [/(^|\.)vk\.com$/, "vk"], [/snapchat/, "snapchat"]];
+    for (const [re, name] of map) if (re.test(ref)) return name;
     if (!ref || ref === location.hostname) return "direct";
     return ref.replace(/^www\./, "");
   } catch (e) { return "direct"; }
