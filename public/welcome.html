@@ -423,5 +423,17 @@ document.getElementById("pgrid").innerHTML='<div class="pcard"><h3>Free</h3><div
 return '<div class="pcard'+(p.best?" best":"")+'">'+(p.best?'<span class="tag">Most popular</span>':"")+'<h3>'+p.name+'</h3><div class="amt">'+m(pr)+' <small>'+P.currency+'</small></div><div class="was">'+(off?'<s>'+m(p.list)+'</s><b>Save '+off+'%</b>':"")+'</div><p>'+(p.blurb||"")+'</p><a href="/" class="btn '+(p.best?"y":"t")+'">Get '+p.name+'</a></div>'}).join("");
 document.getElementById("pnote").textContent=(C.billing?"":"Free during launch: everything is open to everyone right now. These are the prices for when Pro opens. ")+(P.founding?P.foundingNote+". ":"")+"Pay from Payme, Click, Uzum or any bank app."+(P.guaranteeDays?" "+P.guaranteeDays+"-day money-back promise.":"");
 document.getElementById("pricing").hidden=false;document.getElementById("navPrice").hidden=false})();</script>
+<script>/* Seasonal snowfall: decoration only. Off for reduced-motion, hidden during tests. */
+(function(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var c=document.createElement("canvas");c.setAttribute("aria-hidden","true");c.style.cssText="position:fixed;inset:0;width:100%;height:100%;z-index:80;pointer-events:none";document.body.appendChild(c);
+var x=c.getContext("2d"),W,H,d=Math.min(devicePixelRatio||1,2),F=[],t=0,last=0;
+function mk(a){return{x:Math.random()*W,y:a?Math.random()*H:-10,r:.7+Math.random()*1.9,v:.35+Math.random()*.9,p:Math.random()*6.28,s:.4+Math.random()*.8}}
+function size(){W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);var n=Math.round(Math.min(120,W*H/13000));while(F.length<n)F.push(mk(1));F.length=n}
+var dark=function(){return getComputedStyle(document.body).backgroundColor.replace(/[^\d,]/g,"").split(",").slice(0,3).reduce(function(a,b){return a+ +b},0)<384};
+var col="255,255,255",inTest=false;
+setInterval(function(){inTest=!!document.querySelector(".tbar");c.style.display=inTest?"none":"block";col=dark()?"255,255,255":"120,150,190"},700);
+function tick(ts){var dt=Math.min(40,ts-last||16);last=ts;t+=dt/1e3;if(!inTest){x.clearRect(0,0,W,H);for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v*dt*.096;f.x+=Math.sin(t*f.s+f.p)*.35;if(f.y>H+6){F[i]=mk(0);continue}x.fillStyle="rgba("+col+","+(.35+f.r/4)+")";x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}}requestAnimationFrame(tick)}
+addEventListener("resize",size);size();requestAnimationFrame(tick)}catch(e){}})();
+</script>
 </body>
 </html>
