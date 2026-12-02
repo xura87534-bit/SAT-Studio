@@ -185,7 +185,7 @@ em.s{font-family:var(--f-serif);font-style:italic}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}@media (min-width:1000px){.pgrid{grid-template-columns:repeat(4,1fr)}}
 .pseg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(0,0,0,.06);margin:0 0 24px}.pseg button{border:0;background:none;font:600 .92rem inherit;font-family:inherit;color:var(--dim);padding:9px 18px;border-radius:999px;cursor:pointer}.pseg button[aria-selected=true]{background:#14201a;color:#fff}.pseg em{font-style:normal;font-size:.78rem;opacity:.85;margin-left:4px}
 .pfeat{list-style:none;margin:8px 0 16px;padding:0;flex:1;display:grid;align-content:start;gap:7px;font-size:.92rem;color:var(--dim)}.pfeat li{padding-left:22px;position:relative}.pfeat li::before{content:"\2713";position:absolute;left:0;color:#2f7a3d;font-weight:700}
-.pgift{margin-top:18px}.pcard .amt{font-size:clamp(2rem,2.6vw,2.7rem);white-space:nowrap}.pcard .amt small{font-size:.9rem}
+.pgift{margin:6px 0 28px}.pcard .amt{font-size:clamp(2rem,2.6vw,2.7rem);white-space:nowrap}.pcard .amt small{font-size:.9rem}
 .pcard{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--white);border:1px solid var(--line);border-radius:22px;padding:26px 24px 24px}
 .pcard.best{border:2px solid var(--gold);box-shadow:0 24px 50px -30px rgba(58,125,92,.6)}
 .pcard .tag{position:absolute;top:-11px;left:22px;background:var(--gold);color:#fff;border-radius:999px;padding:3px 10px;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase}
@@ -434,7 +434,7 @@ var top=Math.max.apply(null,P.plans.filter(function(p){return p.vs}).map(functio
 var g=P.plans.filter(function(p){return p.gift})[0],grid=document.getElementById("pgrid");
 var seg=document.createElement("div");seg.className="pseg";seg.setAttribute("role","tablist");seg.innerHTML='<button role="tab" data-per="month" aria-selected="true">Monthly</button><button role="tab" data-per="year" aria-selected="false">Annual'+(top?' <em>Save up to '+top+'%</em>':"")+'</button>';
 grid.parentNode.insertBefore(seg,grid);
-var gw=document.createElement("div");gw.className="pgift";gw.innerHTML=g?card(g):"";grid.parentNode.insertBefore(gw,grid.nextSibling);
+var gw=document.createElement("div");gw.className="pgift";gw.innerHTML=g?card(g):"";seg.parentNode.insertBefore(gw,seg);
 function draw(){grid.innerHTML=free+P.plans.filter(function(p){return p.period===per}).map(card).join("");[].forEach.call(seg.querySelectorAll("button"),function(b){b.setAttribute("aria-selected",String(b.dataset.per===per))})}
 seg.onclick=function(e){var b=e.target.closest("button");if(!b)return;per=b.dataset.per;draw()};draw();
 document.getElementById("pnote").textContent=(C.billing?"":"Free during launch: everything is open to everyone right now. These are the prices for when Pro opens. ")+(P.founding?P.foundingNote+". ":"")+"Pay from Payme, Click, Uzum or any bank app."+(P.guaranteeDays?" "+P.guaranteeDays+"-day money-back promise.":"");

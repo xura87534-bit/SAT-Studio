@@ -109,7 +109,7 @@ function css() {
 .blplans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;align-items:stretch}@media (min-width:900px){.blplans{grid-template-columns:repeat(3,1fr)}}
 .blseg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#fff;border:2px solid #c9a24a;margin:0 0 22px}.blseg button{border:0;background:none;font:700 .95rem var(--ui);color:#111;padding:10px 20px;border-radius:999px;cursor:pointer}.blseg button[aria-selected=true]{background:#c9a24a;color:#10382c}.blseg em{font-style:normal;font-size:.78rem;opacity:.85;margin-left:4px}
 .blfeat{list-style:none;margin:8px 0 16px;padding:12px 0 0;border-top:1px solid #111;flex:1;display:grid;align-content:start;gap:7px;font-size:.92rem;color:var(--muted)}.blfeat li{padding-left:22px;position:relative}.blfeat li::before{content:"\\2713";position:absolute;left:0;color:var(--ok);font-weight:700}
-.blgiftrow{margin-top:18px}.blgiftrow .blplan{max-width:none}
+.blgiftrow{margin:6px 0 26px}.blgiftrow .blplan{max-width:none}
 .blplan{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 22px 22px}
 .blplan.best{border:2px solid var(--primary);box-shadow:0 18px 44px -26px rgba(29,63,115,.55)}
 .blplan .tag{position:absolute;top:-12px;left:20px;background:var(--primary);color:var(--primary-ink,#fff);font:700 11.5px var(--ui);letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
@@ -221,13 +221,13 @@ function css() {
 .blplan .btn,.blplan.best button.btn[data-buy]{border-radius:10px;font-weight:600;box-shadow:none;letter-spacing:0;text-transform:none;font-size:.95rem}
 .blplan.best button.btn[data-buy]{background:#111!important;color:#fff!important;border:0!important}
 /* New Year gift plan: the only plan with a seasonal look */
-.blplan.gift{background:#10382c;border:1px solid #c9a24a;color:#f6efdc}
-.blplan.gift h3{color:#e8d9ae}.blplan.gift h3::before{content:"\\2744\\00a0";color:#c9a24a}
-.blplan.gift .pr,.blplan.gift .pr small{color:#f6efdc;-webkit-text-fill-color:#f6efdc}
-.blplan.gift .pr small,.blplan.gift .was,.blplan.gift .per,.blplan.gift .blurb{color:rgba(246,239,220,.78);-webkit-text-fill-color:rgba(246,239,220,.78)}
-.blplan.gift .blurb{border-top-color:rgba(201,162,74,.55)}
-.blplan.gift .tag{background:#c9a24a;color:#10382c}
-.blplan.gift button.btn[data-buy]{background:#c9a24a!important;color:#10382c!important;border:0!important}
+.blplan.gift{background:#fff4d6;border:2px solid #f4c95d;color:#10382c;box-shadow:0 0 0 4px rgba(244,201,93,.35),0 18px 40px -18px rgba(0,0,0,.6)}
+.blplan.gift h3{color:#10382c}.blplan.gift h3::before{content:"\\2744\\00a0";color:#b8860b}
+.blplan.gift .pr,.blplan.gift .pr small{color:#10382c;-webkit-text-fill-color:#10382c}
+.blplan.gift .pr small,.blplan.gift .was,.blplan.gift .per,.blplan.gift .blurb{color:#3d4f43;-webkit-text-fill-color:#3d4f43}
+.blplan.gift .blurb{border-top-color:#10382c}
+.blplan.gift .tag{background:#10382c;color:#fff4d6}
+.blplan.gift button.btn[data-buy]{background:#10382c!important;color:#fff4d6!important;border:0!important}
 .blplan button.btn.ghost{background:#fff!important;color:#111!important;border:2px solid #111!important;font-weight:700}
 .blstage{display:block;border-radius:14px;padding:clamp(18px,3.5vw,40px);color:var(--ink);background:#fff;border:1px solid #111;box-shadow:none}
 .bls-blob,.bls-grain{display:none}
@@ -320,7 +320,7 @@ function renderBilling() {
     <h1>Every test, every drill, a tutor on every question.</h1>
     <p class="muted">Sitting the SAT costs about $111 each time. Pro is the practice that makes one sitting enough: ${n} full adaptive section tests, unlimited drills, and AI explaining every question you miss.</p></section>
   ${ownerCard()}${enabled() ? statusCard() : `<section class="card blstat ok"><div class="grow"><b>Free during launch</b><span class="muted">Right now everything in SAT Studio is open to everyone at no cost. These are the prices for when Pro opens; the free plan below stays free after that.</span></div></section>`}
-  <section>${planTabs()}<div id="blGrid">${planGrid()}</div>${giftCard()}
+  <section>${giftCard()}${planTabs()}<div id="blGrid">${planGrid()}</div>
     <p class="blnote">${PAY.telegram ? `${L2("To‘lov karta o‘tkazmasi orqali, odatda shu kuni tasdiqlanadi. Savollar uchun: ", "Pay by card transfer; we usually confirm it the same day. Questions: ")}<a href="${esc(tgUrl(""))}" target="_blank" rel="noopener">Telegram @${esc(PAY.telegram)}</a><br>` : ""}${P.founding ? esc(P.foundingNote) + ". " : ""}One payment, no auto-renewal, nothing to cancel.${g ? ` Not for you? Tell us within ${g} days and we send the money back.` : ""}</p></section>
   <section class="blstage"><div class="bls-blob a" aria-hidden="true"></div><div class="bls-blob b" aria-hidden="true"></div><div class="bls-grain" aria-hidden="true"></div>
     <div class="bls-head"><span class="bls-eyebrow">SAT Studio Pro</span><h2>Free and Pro, side by side</h2></div>
