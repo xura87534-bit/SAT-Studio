@@ -8,10 +8,10 @@ window.SAT_PLANS = {
   founding: true,
   foundingNote: "Founding price for our first 100 students",
   plans: [
-    { code: "m1", months: 1, name: "1 month", price: 49000, list: 99000, blurb: "Try Pro before a test date." },
-    { code: "m3", months: 3, name: "90-Day Pass", price: 99000, list: 149000, best: true, blurb: "Covers the whole 90-Day Course." },
-    { code: "m6", months: 6, name: "6 months", price: 179000, list: 249000, blurb: "For two test dates and a retake." },
-    { code: "gift", months: 12, name: "Sovg'a paketi", price: 199000, list: 199000, gift: true, blurb: "A full year of Pro: the New Year gift for a student." },
+    { code: "m1", months: 1, name: "1 month", price: 49000, list: 99000, blurb: "30 days of full Pro: all tests, drills and the AI tutor." },
+    { code: "m3", months: 3, name: "90-Day Pass", price: 99000, list: 149000, best: true, blurb: "90 days of full Pro, built around the 90-Day Course." },
+    { code: "m6", months: 6, name: "6 months", price: 179000, list: 249000, blurb: "180 days of full Pro for two test dates and a retake." },
+    { code: "gift", months: 12, name: "Sovg'a paketi", price: 199000, list: 199000, gift: true, blurb: "365 days of full Pro, as a New Year gift for a student." },
   ],
   /* Money-back promise shown on the Billing page. Set to 0 to remove it. */
   guaranteeDays: 7,
