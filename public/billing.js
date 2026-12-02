@@ -320,7 +320,7 @@ function renderBilling() {
     <h1>Every test, every drill, a tutor on every question.</h1>
     <p class="muted">Sitting the SAT costs about $111 each time. Pro is the practice that makes one sitting enough: ${n} full adaptive section tests, unlimited drills, and AI explaining every question you miss.</p></section>
   ${ownerCard()}${enabled() ? statusCard() : `<section class="card blstat ok"><div class="grow"><b>Free during launch</b><span class="muted">Right now everything in SAT Studio is open to everyone at no cost. These are the prices for when Pro opens; the free plan below stays free after that.</span></div></section>`}
-  <section>${giftCard()}${planTabs()}<div id="blGrid">${planGrid()}</div>
+  <section>${planTabs()}${giftCard()}<div id="blGrid">${planGrid()}</div>
     <p class="blnote">${PAY.telegram ? `${L2("To‘lov karta o‘tkazmasi orqali, odatda shu kuni tasdiqlanadi. Savollar uchun: ", "Pay by card transfer; we usually confirm it the same day. Questions: ")}<a href="${esc(tgUrl(""))}" target="_blank" rel="noopener">Telegram @${esc(PAY.telegram)}</a><br>` : ""}${P.founding ? esc(P.foundingNote) + ". " : ""}One payment, no auto-renewal, nothing to cancel.${g ? ` Not for you? Tell us within ${g} days and we send the money back.` : ""}</p></section>
   <section class="blstage"><div class="bls-blob a" aria-hidden="true"></div><div class="bls-blob b" aria-hidden="true"></div><div class="bls-grain" aria-hidden="true"></div>
     <div class="bls-head"><span class="bls-eyebrow">SAT Studio Pro</span><h2>Free and Pro, side by side</h2></div>
