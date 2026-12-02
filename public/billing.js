@@ -106,7 +106,10 @@ function css() {
 .blstat{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-left:4px solid var(--primary)}
 .blstat.ok{border-left-color:var(--ok)}.blstat.wait{border-left-color:var(--dG,#E0861A)}.blstat.bad{border-left-color:var(--bad)}
 .blstat b{display:block}.blstat .grow{flex:1;min-width:220px}
-.blplans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;align-items:stretch}
+.blplans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;align-items:stretch}@media (min-width:900px){.blplans{grid-template-columns:repeat(3,1fr)}}
+.blseg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--sel);margin:0 0 22px}.blseg button{border:0;background:none;font:600 .92rem var(--ui);color:var(--muted);padding:9px 18px;border-radius:999px;cursor:pointer}.blseg button[aria-selected=true]{background:#111;color:#fff}.blseg em{font-style:normal;font-size:.78rem;opacity:.85;margin-left:4px}
+.blfeat{list-style:none;margin:8px 0 16px;padding:12px 0 0;border-top:1px solid #111;flex:1;display:grid;align-content:start;gap:7px;font-size:.92rem;color:var(--muted)}.blfeat li{padding-left:22px;position:relative}.blfeat li::before{content:"\\2713";position:absolute;left:0;color:var(--ok);font-weight:700}
+.blgiftrow{margin-top:18px}.blgiftrow .blplan{max-width:none}
 .blplan{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 22px 22px}
 .blplan.best{border:2px solid var(--primary);box-shadow:0 18px 44px -26px rgba(29,63,115,.55)}
 .blplan .tag{position:absolute;top:-12px;left:20px;background:var(--primary);color:var(--primary-ink,#fff);font:700 11.5px var(--ui);letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
@@ -275,17 +278,24 @@ function statusCard() {
 const tgUrl = text => PAY.telegram ? `https://t.me/${encodeURIComponent(PAY.telegram)}${text ? "?text=" + encodeURIComponent(text) : ""}` : "";
 const tgBtn = (label, cls, text) => PAY.telegram ? `<a class="btn ${cls || ""}" href="${esc(tgUrl(text))}" target="_blank" rel="noopener">${esc(label)}</a>` : "";
 
+const feats = p => (p.features || []).map(f => `<li>${esc(f)}</li>`).join("");
 function planCard(p) {
-  const pr = priceOf(p), off = P.founding && p.list > p.price ? Math.round(100 * (1 - p.price / p.list)) : 0;
+  const pr = priceOf(p), off = p.vs ? Math.round(100 * (1 - p.price / p.vs)) : P.founding && p.list > p.price ? Math.round(100 * (1 - p.price / p.list)) : 0;
+  const was = p.vs ? `<s>${money(p.vs)}</s><em>Save ${off}%</em>` : off ? L2(`Maxsus narx · oddiy narx ${money(p.list)}`, `Founding price · normal price ${money(p.list)}`) : "";
   const perMonth = Math.round(pr / p.months / 1000) * 1000;
   return `<article class="blplan${p.best ? " best" : ""}${p.gift ? " gift" : ""}">${p.best ? `<span class="tag">Most popular</span>` : p.gift ? `<span class="tag">New Year gift</span>` : ""}
   <h3>${esc(p.name)}</h3>
   <div class="pr">${money(pr).replace(" " + P.currency, "")} <small>${esc(P.currency)}</small></div>
-  <div class="was">${off ? L2(`Maxsus narx · oddiy narx ${money(p.list)}`, `Founding price · normal price ${money(p.list)}`) : ""}</div>
-  <div class="per">${p.months > 1 ? `${money(perMonth)} a month · ` : ""}${p.months * 30} days of Pro</div>
-  <p class="blurb">${esc(p.blurb || "")}</p>
+  <div class="was">${was}</div>
+  <div class="per">${p.months > 1 ? `${money(perMonth)} a month · ` : ""}${daysOf(p)} days of Pro</div>
+  ${p.features ? `<ul class="blfeat">${feats(p)}</ul>` : `<p class="blurb">${esc(p.blurb || "")}</p>`}
   <button class="btn${p.best ? "" : " ghost"}" data-buy="${p.code}">${!enabled() ? "Opens soon" : isPro() && !isOwner() ? "Add " + esc(p.name.toLowerCase()) : "Get " + esc(p.name)}</button></article>`;
 }
+let planPer = "month";
+const planGrid = () => `<div class="blplans">${P.plans.filter(p => p.period === planPer).map(planCard).join("")}</div>`;
+const planTabs = () => { const top = Math.max(0, ...P.plans.filter(p => p.vs).map(p => Math.round(100 * (1 - p.price / p.vs))));
+  return `<div class="blseg" role="tablist" aria-label="Billing period"><button role="tab" data-per="month" aria-selected="${planPer === "month"}">Monthly</button><button role="tab" data-per="year" aria-selected="${planPer === "year"}">Annual${top ? ` <em>Save up to ${top}%</em>` : ""}</button></div>`; };
+const giftCard = () => { const g = P.plans.find(p => p.gift); return g ? `<div class="blgiftrow">${planCard(g)}</div>` : ""; };
 function ownerCard() {
   if (!isOwner()) return "";
   const ok = [[S.dbOk === true, "Database: run supabase/billing-2026-11.sql in the Supabase SQL editor"], [CARDS.length > 0 || !!PAY.link, "Vercel: set PAY_CARD and PAY_NAME (or PAY_LINK) so students know where to pay"], [!!PAY.telegram, "Vercel: set PAY_TELEGRAM so students can send receipts"], [enabled(), "Vercel: set BILLING=on and redeploy to switch limits and payments on for students"]];
@@ -310,7 +320,7 @@ function renderBilling() {
     <h1>Every test, every drill, a tutor on every question.</h1>
     <p class="muted">Sitting the SAT costs about $111 each time. Pro is the practice that makes one sitting enough: ${n} full adaptive section tests, unlimited drills, and AI explaining every question you miss.</p></section>
   ${ownerCard()}${enabled() ? statusCard() : `<section class="card blstat ok"><div class="grow"><b>Free during launch</b><span class="muted">Right now everything in SAT Studio is open to everyone at no cost. These are the prices for when Pro opens; the free plan below stays free after that.</span></div></section>`}
-  <section><div class="blplans">${P.plans.map(planCard).join("")}</div>
+  <section>${planTabs()}<div id="blGrid">${planGrid()}</div>${giftCard()}
     <p class="blnote">${PAY.telegram ? `${L2("To‘lov karta o‘tkazmasi orqali, odatda shu kuni tasdiqlanadi. Savollar uchun: ", "Pay by card transfer; we usually confirm it the same day. Questions: ")}<a href="${esc(tgUrl(""))}" target="_blank" rel="noopener">Telegram @${esc(PAY.telegram)}</a><br>` : ""}${P.founding ? esc(P.foundingNote) + ". " : ""}One payment, no auto-renewal, nothing to cancel.${g ? ` Not for you? Tell us within ${g} days and we send the money back.` : ""}</p></section>
   <section class="blstage"><div class="bls-blob a" aria-hidden="true"></div><div class="bls-blob b" aria-hidden="true"></div><div class="bls-grain" aria-hidden="true"></div>
     <div class="bls-head"><span class="bls-eyebrow">SAT Studio Pro</span><h2>Free and Pro, side by side</h2></div>
@@ -331,7 +341,8 @@ function renderBilling() {
     ${g ? `<details><summary>Can I get my money back?</summary><p>Yes. If Pro isn't what you expected, message us within ${g} days of paying and we return the full amount to your card.</p></details>` : ""}
     <details><summary>Is the free plan really free?</summary><p>${F.m2Free ? `Yes, with no time limit. Your first full test is free to the end, score included. After that you can take Module 1 of the free tests as often as you like, plus ${F.drillsPerDay ? F.drillsPerDay + " drills a day and " : ""}all of Quick Practice, without paying.` : `Yes, with no time limit. You can take Module 1 of the free tests as often as you like, plus ${F.drillsPerDay ? F.drillsPerDay + " drills a day and " : ""}all of Quick Practice, without paying. Module 2 and your score are Pro.`}</p></details>
   </section></div>`);
-  $$("[data-buy]").forEach(b => b.onclick = () => buy(b.dataset.buy));
+  const bind = () => $$("[data-buy]").forEach(b => b.onclick = () => buy(b.dataset.buy)); bind();
+  $$("[data-per]").forEach(b => b.onclick = () => { planPer = b.dataset.per; $$("[data-per]").forEach(x => x.setAttribute("aria-selected", String(x.dataset.per === planPer))); $("#blGrid").innerHTML = planGrid(); bind(); });
   const stg = $(".blstage");   // the comparison fades in row by row when it scrolls into view
   if (stg) { if (!("IntersectionObserver" in window)) stg.classList.add("in"); else { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { stg.classList.add("in"); io.disconnect(); } }, { threshold: .15 }); io.observe(stg); } }
   const re = $("#blRe"); if (re) re.onclick = async () => { re.disabled = true; await refresh(); const b = $("#blRe"); if (b) { b.disabled = false; b.textContent = "Still checking"; } };
@@ -360,7 +371,7 @@ async function buy(code) {
   }
   let email = ""; try { const ses = await PF.getSession(); email = (ses && ses.user && ses.user.email) || ""; } catch (e) { }
   const receipt = `SAT Studio Pro: ${p.name}, ${money(pr)}.${email ? " Account: " + email : ""}`;
-  sheet(`<span class="chip">${esc(p.name)} · ${p.months * 30} days</span><h2 id="shT" style="margin-top:12px">Pay ${money(pr)}</h2>
+  sheet(`<span class="chip">${esc(p.name)} · ${daysOf(p)} days</span><h2 id="shT" style="margin-top:12px">Pay ${money(pr)}</h2>
   <ol class="blsteps">
     <li><div><b>Send ${money(pr)}</b><span>From Payme, Click, Uzum or any bank app.</span>
       ${CARDS.map((c, i) => `<div class="blcard"><code>${esc(c.card)}</code><button class="btn sm ghost" data-copy="${i}">Copy</button></div>${c.name ? `<span>Card holder: <b style="display:inline;color:var(--ink)">${esc(c.name)}</b>. Check the name before you confirm.</span>` : ""}`).join("")}
@@ -410,7 +421,7 @@ const bestPlan = () => P.plans.find(p => p.best) || P.plans[0];
 const L2 = (uz, en) => (window.UZ ? window.UZ(uz, en) : en);
 /* A ready-to-send Telegram message for a parent: what it is, what it costs, where to send it, and which account it is for. */
 function parentText(p, email) {
-  const pr = money(priceOf(p)), days = p.months * 30;
+  const pr = money(priceOf(p)), days = daysOf(p);
   const list = sep => CARDS.map(c => c.card + (c.name ? " (" + c.name + ")" : "")).join(sep);
   const pay = CARDS.length ? L2(`To‘lov: ${list(" yoki ")}, Payme, Click yoki Uzum orqali.`, `Pay to card ${list(" or ")} with Payme, Click or Uzum.`) : "";
   const ref = email ? L2(`Izohga yoki chekka ${email} ni yozing.`, `Put ${email} in the note or on the receipt.`) : "";
@@ -467,6 +478,7 @@ function resultStrip(rec) {
   return `<section class="resume"><div class="info"><b>You missed ${missed.length} questions across ${skills} skill${skills === 1 ? "" : "s"}</b><div class="muted" style="font-size:.9rem">Pro turns that list into practice: unlimited drills on each skill, AI-written questions on your weakest ones, and ${P.pro.aiPerDay} AI explanations a day.</div></div><div class="actions"><button class="btn sm" data-bill>See Pro</button></div></section>`;
 }
 const lockBadge = l => { const w = lockOf(l); return w === "drills" ? `<span class="lockb">Back tomorrow</span>` : w ? `<span class="lockb">Pro</span>` : ""; };
+const daysOf = p => (p.months === 12 ? 365 : p.months * 30);
 const navItem = () => { const pro = enabled() && isPro() && !isOwner(), l = !enabled() ? "Pricing" : pro ? "Pro plan" : "Go Pro"; return [["billing", l, ICON_PRO, pro ? "Pro" : l]]; };
 const ICON_PRO = '<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.8z"/></svg>';
 

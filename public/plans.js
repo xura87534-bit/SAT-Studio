@@ -7,11 +7,16 @@ window.SAT_PLANS = {
      When the first 100 students have paid, set founding to false and the app charges `list`. */
   founding: true,
   foundingNote: "Founding price for our first 100 students",
+  /* Three tiers, each sold monthly (30 days) or annually (365 days). `period` picks the tab, `tier` ties the two together.
+     `features` is the capability list shown on the card. `vs` is the 12 x monthly price an annual plan is compared with (display only). */
   plans: [
-    { code: "m1", months: 1, name: "1 month", price: 49000, list: 99000, blurb: "30 days of full Pro: all tests, drills and the AI tutor." },
-    { code: "m3", months: 3, name: "90-Day Pass", price: 99000, list: 149000, best: true, blurb: "90 days of full Pro, built around the 90-Day Course." },
-    { code: "m6", months: 6, name: "6 months", price: 179000, list: 249000, blurb: "180 days of full Pro for two test dates and a retake." },
-    { code: "gift", months: 12, name: "Sovg'a paketi", price: 199000, list: 199000, gift: true, blurb: "365 days of full Pro, as a New Year gift for a student." },
+    { code: "m1", tier: 1, period: "month", months: 1, name: "Start", price: 49000, list: 99000, features: ["All full tests and Full SATs", "Unlimited drills", "AI tutor: 50 answers a day"] },
+    { code: "m3", tier: 2, period: "month", months: 1, name: "Course Pass", price: 99000, list: 149000, best: true, features: ["Everything in Start", "The full 90-Day Course", "AI-written tests and weak-skill drills", "AI tutor: 150 answers a day"] },
+    { code: "m6", tier: 3, period: "month", months: 1, name: "Plus", price: 179000, list: 249000, features: ["Everything in Course Pass", "AI tutor: 300 answers a day", "Challenge Test and Fresh mix"] },
+    { code: "year", tier: 1, period: "year", months: 12, name: "Start", price: 349000, list: 349000, vs: 588000, features: ["All full tests and Full SATs", "Unlimited drills", "AI tutor: 50 answers a day"] },
+    { code: "year3", tier: 2, period: "year", months: 12, name: "Course Pass", price: 699000, list: 699000, vs: 1188000, best: true, features: ["Everything in Start", "The full 90-Day Course", "AI-written tests and weak-skill drills", "AI tutor: 150 answers a day"] },
+    { code: "year6", tier: 3, period: "year", months: 12, name: "Plus", price: 1249000, list: 1249000, vs: 2148000, features: ["Everything in Course Pass", "AI tutor: 300 answers a day", "Challenge Test and Fresh mix"] },
+    { code: "gift", period: "gift", months: 3, name: "Sovg'a paketi", price: 149000, list: 149000, gift: true, blurb: "90 days of full Pro, as a New Year gift for a student." },
   ],
   /* Money-back promise shown on the Billing page. Set to 0 to remove it. */
   guaranteeDays: 7,
