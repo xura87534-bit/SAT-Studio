@@ -219,7 +219,7 @@ function css() {
 .blplan.best button.btn[data-buy]{background:#111!important;color:#fff!important;border:0!important}
 /* New Year gift plan: the only plan with a seasonal look */
 .blplan.gift{background:#10382c;border:1px solid #c9a24a;color:#f6efdc}
-.blplan.gift h3{color:#e8d9ae}.blplan.gift h3::before{content:"\2744\00a0";color:#c9a24a}
+.blplan.gift h3{color:#e8d9ae}.blplan.gift h3::before{content:"\\2744\\00a0";color:#c9a24a}
 .blplan.gift .pr,.blplan.gift .pr small{color:#f6efdc;-webkit-text-fill-color:#f6efdc}
 .blplan.gift .pr small,.blplan.gift .was,.blplan.gift .per,.blplan.gift .blurb{color:rgba(246,239,220,.78);-webkit-text-fill-color:rgba(246,239,220,.78)}
 .blplan.gift .blurb{border-top-color:rgba(201,162,74,.55)}
