@@ -299,6 +299,7 @@ const D = {
  "Get 1 month": "Взять 1 месяц",
  "Get 90-Day Pass": "Взять пакет на 90 дней",
  "Get 6 months": "Взять 6 месяцев",
+ "Sovg'a paketi": "Подарочный пакет", "Get Sovg'a paketi": "Взять подарочный пакет", "Add sovg'a paketi": "Добавить подарочный пакет", "New Year gift": "Новогодний подарок", "A full year of Pro: the New Year gift for a student.": "Целый год Pro: новогодний подарок ученику.",
  "Try Pro before a test date.": "Попробуйте Pro перед датой экзамена.",
  "Covers the whole 90-Day Course.": "Покрывает весь курс на 90 дней.",
  "For two test dates and a retake.": "Для двух экзаменов и пересдачи.",

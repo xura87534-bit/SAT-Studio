@@ -155,6 +155,7 @@ const D = {
   "Free during launch": "Hozircha bepul", "Right now everything in SAT Studio is open to everyone at no cost. These are the prices for when Pro opens; the free plan below stays free after that.": "Hozir SAT Studio’dagi hamma narsa hamma uchun bepul. Bular Pro ochilgandagi narxlar; quyidagi bepul tarif undan keyin ham bepul qoladi.",
   "1 month": "1 oy", "90-Day Pass": "90 kunlik tarif", "6 months": "6 oy", "Most popular": "Eng ommabop", "Opens soon": "Tez orada",
   "Get 1 month": "1 oyni olish", "Get 90-Day Pass": "90 kunlik tarifni olish", "Get 6 months": "6 oyni olish",
+  "Sovg'a paketi": "Sovg‘a paketi", "Get Sovg'a paketi": "Sovg‘a paketini olish", "Add sovg'a paketi": "Sovg‘a paketini qo‘shish", "New Year gift": "Yangi yil sovg‘asi", "A full year of Pro: the New Year gift for a student.": "Pro’ning butun bir yili: o‘quvchiga Yangi yil sovg‘asi.",
   "Try Pro before a test date.": "Imtihon oldidan Pro’ni sinab ko‘ring.", "Covers the whole 90-Day Course.": "90 kunlik kursning hammasini qamrab oladi.", "For two test dates and a retake.": "Ikki imtihon sanasi va qayta topshirish uchun.",
   "Free and Pro, side by side": "Bepul va Pro: taqqoslash", "Free": "Bepul", "Full adaptive tests": "To‘liq moslashuvchan testlar", "Unlimited": "Cheksiz",
   "AI-written tests and weak-skill drills": "AI yozgan testlar va zaif mavzular mashqi", "Not included": "Kirmaydi", "Included": "Kiradi",

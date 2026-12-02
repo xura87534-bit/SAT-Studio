@@ -217,6 +217,14 @@ function css() {
 .blplan .tag,.blplan.best .tag{background:#111;color:#fff;border-radius:999px;letter-spacing:.06em;font-size:.68rem;box-shadow:none}
 .blplan .btn,.blplan.best button.btn[data-buy]{border-radius:10px;font-weight:600;box-shadow:none;letter-spacing:0;text-transform:none;font-size:.95rem}
 .blplan.best button.btn[data-buy]{background:#111!important;color:#fff!important;border:0!important}
+/* New Year gift plan: the only plan with a seasonal look */
+.blplan.gift{background:#10382c;border:1px solid #c9a24a;color:#f6efdc}
+.blplan.gift h3{color:#e8d9ae}.blplan.gift h3::before{content:"\2744\00a0";color:#c9a24a}
+.blplan.gift .pr,.blplan.gift .pr small{color:#f6efdc;-webkit-text-fill-color:#f6efdc}
+.blplan.gift .pr small,.blplan.gift .was,.blplan.gift .per,.blplan.gift .blurb{color:rgba(246,239,220,.78);-webkit-text-fill-color:rgba(246,239,220,.78)}
+.blplan.gift .blurb{border-top-color:rgba(201,162,74,.55)}
+.blplan.gift .tag{background:#c9a24a;color:#10382c}
+.blplan.gift button.btn[data-buy]{background:#c9a24a!important;color:#10382c!important;border:0!important}
 .blplan button.btn.ghost{background:#fff!important;color:#111!important;border:1px solid #111!important}
 .blstage{display:block;border-radius:14px;padding:clamp(18px,3.5vw,40px);color:var(--ink);background:#fff;border:1px solid #111;box-shadow:none}
 .bls-blob,.bls-grain{display:none}
@@ -270,7 +278,7 @@ const tgBtn = (label, cls, text) => PAY.telegram ? `<a class="btn ${cls || ""}" 
 function planCard(p) {
   const pr = priceOf(p), off = P.founding && p.list > p.price ? Math.round(100 * (1 - p.price / p.list)) : 0;
   const perMonth = Math.round(pr / p.months / 1000) * 1000;
-  return `<article class="blplan${p.best ? " best" : ""}">${p.best ? `<span class="tag">Most popular</span>` : ""}
+  return `<article class="blplan${p.best ? " best" : ""}${p.gift ? " gift" : ""}">${p.best ? `<span class="tag">Most popular</span>` : p.gift ? `<span class="tag">New Year gift</span>` : ""}
   <h3>${esc(p.name)}</h3>
   <div class="pr">${money(pr).replace(" " + P.currency, "")} <small>${esc(P.currency)}</small></div>
   <div class="was">${off ? L2(`Maxsus narx · oddiy narx ${money(p.list)}`, `Founding price · normal price ${money(p.list)}`) : ""}</div>
