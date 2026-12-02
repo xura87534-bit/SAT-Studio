@@ -107,7 +107,7 @@ function css() {
 .blstat.ok{border-left-color:var(--ok)}.blstat.wait{border-left-color:var(--dG,#E0861A)}.blstat.bad{border-left-color:var(--bad)}
 .blstat b{display:block}.blstat .grow{flex:1;min-width:220px}
 .blplans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;align-items:stretch}@media (min-width:900px){.blplans{grid-template-columns:repeat(3,1fr)}}
-.blseg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--sel);margin:0 0 22px}.blseg button{border:0;background:none;font:600 .92rem var(--ui);color:var(--muted);padding:9px 18px;border-radius:999px;cursor:pointer}.blseg button[aria-selected=true]{background:#111;color:#fff}.blseg em{font-style:normal;font-size:.78rem;opacity:.85;margin-left:4px}
+.blseg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#fff;border:2px solid #c9a24a;margin:0 0 22px}.blseg button{border:0;background:none;font:700 .95rem var(--ui);color:#111;padding:10px 20px;border-radius:999px;cursor:pointer}.blseg button[aria-selected=true]{background:#c9a24a;color:#10382c}.blseg em{font-style:normal;font-size:.78rem;opacity:.85;margin-left:4px}
 .blfeat{list-style:none;margin:8px 0 16px;padding:12px 0 0;border-top:1px solid #111;flex:1;display:grid;align-content:start;gap:7px;font-size:.92rem;color:var(--muted)}.blfeat li{padding-left:22px;position:relative}.blfeat li::before{content:"\\2713";position:absolute;left:0;color:var(--ok);font-weight:700}
 .blgiftrow{margin-top:18px}.blgiftrow .blplan{max-width:none}
 .blplan{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 22px 22px}
@@ -228,7 +228,7 @@ function css() {
 .blplan.gift .blurb{border-top-color:rgba(201,162,74,.55)}
 .blplan.gift .tag{background:#c9a24a;color:#10382c}
 .blplan.gift button.btn[data-buy]{background:#c9a24a!important;color:#10382c!important;border:0!important}
-.blplan button.btn.ghost{background:#fff!important;color:#111!important;border:1px solid #111!important}
+.blplan button.btn.ghost{background:#fff!important;color:#111!important;border:2px solid #111!important;font-weight:700}
 .blstage{display:block;border-radius:14px;padding:clamp(18px,3.5vw,40px);color:var(--ink);background:#fff;border:1px solid #111;box-shadow:none}
 .bls-blob,.bls-grain{display:none}
 .bls-eyebrow{color:var(--muted);font:600 .75rem "Inter Tight",var(--ui);letter-spacing:.14em}
