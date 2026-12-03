@@ -6,6 +6,8 @@ if (window.SAT_LANG !== "ru") return;
 try { document.documentElement.lang = "ru"; } catch (e) { }
 function pl(n, a, b, c) { n = Math.abs(+n) | 0; const x = n % 100, y = n % 10; return x >= 11 && x <= 19 ? c : y === 1 ? a : y >= 2 && y <= 4 ? b : c; }
 const D = {
+  // design pass 2026-12
+  "4 modules and a 10-minute break": "4 модуля и перерыв 10 минут", "2 modules of 27": "2 модуля по 27", "1 module of 22": "1 модуль из 22", "2 modules of 22": "2 модуля по 22", "Reading": "Чтение", "30 days": "30 дней", "1 year": "1 год", "Other plans: longer access, the 90-Day Course, more AI": "Другие тарифы: дольше доступ, 90-дневный курс, больше AI", "Free and Course Pass, side by side": "Бесплатный и пакет курса: сравнение", "Get Start": "Взять Start", "Add start": "Добавить Start",
  "Home": "Главная",
  "90-Day Course": "Курс на 90 дней",
  "Course": "Курс",
@@ -488,6 +490,7 @@ const D = {
  "Welcome <em>back.</em>": "С <em>возвращением.</em>"
 };
 const P = [
+  [/^Save up to (\d+)%$/, "Экономия до $1%"],
   [/^(\d+) questions?, (\d+) min$/, (m,a,b)=>`${a} ${pl(a,"вопрос","вопроса","вопросов")}, ${b} мин`],
   [/^Start (R&W )?Practice Test (\d+)$/, (m,rw,n)=>`Начать тренировочный тест ${n}${rw?" (чтение и письмо)":""}`],
   [/^(R&W )?Practice Test (\d+)$/, (m,rw,n)=>`Тренировочный тест ${n}${rw?" (чтение и письмо)":""}`],

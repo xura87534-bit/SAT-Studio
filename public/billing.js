@@ -257,7 +257,26 @@ function css() {
 .blvs-h{border-radius:0}.blstage{border-radius:12px}}
 .navpro{margin-left:auto;font:700 10.5px var(--ui);padding:2px 7px;border-radius:999px;background:var(--sel);color:var(--primary)}
 .lockb{margin-left:auto;font:700 11px var(--ui);padding:3px 8px;border-radius:999px;background:var(--sel);color:var(--primary);white-space:nowrap}
-@media (max-width:560px){.blcmp th,.blcmp td{padding:10px 6px;font-size:.9rem}.blplan{padding:22px 18px 18px}}`;
+@media (max-width:560px){.blcmp th,.blcmp td{padding:10px 6px;font-size:.9rem}.blplan{padding:22px 18px 18px}}
+/* design pass 2026-12: two plans up front, the rest folded, comparison always visible and stacked on phones */
+.blfront{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:stretch;margin:4px 0 18px}
+.blfront .blplan{max-width:none}
+.blmore{margin:0 0 18px;border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:0 18px}
+.blmore>summary{cursor:pointer;list-style:none;padding:16px 0;font:600 1rem var(--ui);color:#F1EEE6;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.blmore>summary::-webkit-details-marker{display:none}
+.blmore>summary::after{content:"+";font-size:1.4rem;line-height:1;color:#C9A24A}
+.blmore[open]>summary::after{content:"\\2212"}
+.blmore[open]{padding-bottom:18px}
+.blmore .blseg{margin-bottom:18px}
+.blnote{color:#D9E2DB}
+.blnote a{color:#F4D98B}
+.blstage .rv{opacity:1;transform:none}
+.blseg button:focus-visible,.blmore>summary:focus-visible{outline:2px solid #F4D98B;outline-offset:2px}
+@media (max-width:700px){
+.blvs{grid-template-columns:1fr 1fr!important}
+.blvs-l{grid-column:1/-1}
+.blvs-h.gap,.blvs-f.gap{display:none}
+.bls-head{grid-column:1/-1}}`;
   document.head.appendChild(st);
   const fl = document.createElement("link"); fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap"; document.head.appendChild(fl);
 }
@@ -294,8 +313,11 @@ function planCard(p) {
 let planPer = "month";
 const planGrid = () => `<div class="blplans">${P.plans.filter(p => p.period === planPer).map(planCard).join("")}</div>`;
 const planTabs = () => { const top = Math.max(0, ...P.plans.filter(p => p.vs).map(p => Math.round(100 * (1 - p.price / p.vs))));
-  return `<div class="blseg" role="tablist" aria-label="Billing period"><button role="tab" data-per="month" aria-selected="${planPer === "month"}">Monthly</button><button role="tab" data-per="year" aria-selected="${planPer === "year"}">Annual${top ? ` <em>Save up to ${top}%</em>` : ""}</button></div>`; };
+  return `<div class="blseg" role="tablist" aria-label="Billing period"><button role="tab" data-per="month" aria-selected="${planPer === "month"}">30 days</button><button role="tab" data-per="year" aria-selected="${planPer === "year"}">1 year${top ? ` <em>Save up to ${top}%</em>` : ""}</button></div>`; };
 const giftCard = () => { const g = P.plans.find(p => p.gift); return g ? `<div class="blgiftrow">${planCard(g)}</div>` : ""; };
+/* Two plans up front (the gift, if on sale, and the cheapest monthly plan); everything else waits behind "Other plans". */
+const frontPlans = () => { const g = P.plans.find(p => p.gift), s = P.plans.filter(p => p.period === "month").sort((a, b) => a.price - b.price)[0]; return [g, s].filter(Boolean); };
+const frontGrid = () => `<div class="blfront">${frontPlans().map(planCard).join("")}</div>`;
 function ownerCard() {
   if (!isOwner()) return "";
   const ok = [[S.dbOk === true, "Database: run supabase/billing-2026-11.sql in the Supabase SQL editor"], [CARDS.length > 0 || !!PAY.link, "Vercel: set PAY_CARD and PAY_NAME (or PAY_LINK) so students know where to pay"], [!!PAY.telegram, "Vercel: set PAY_TELEGRAM so students can send receipts"], [enabled(), "Vercel: set BILLING=on and redeploy to switch limits and payments on for students"]];
@@ -320,15 +342,16 @@ function renderBilling() {
     <h1>Every test, every drill, a tutor on every question.</h1>
     <p class="muted">Sitting the SAT costs about $111 each time. Pro is the practice that makes one sitting enough: ${n} full adaptive section tests, unlimited drills, and AI explaining every question you miss.</p></section>
   ${ownerCard()}${enabled() ? statusCard() : `<section class="card blstat ok"><div class="grow"><b>Free during launch</b><span class="muted">Right now everything in SAT Studio is open to everyone at no cost. These are the prices for when Pro opens; the free plan below stays free after that.</span></div></section>`}
-  <section>${planTabs()}${giftCard()}<div id="blGrid">${planGrid()}</div>
+  <section>${frontGrid()}
+    <details class="blmore"><summary>Other plans: longer access, the 90-Day Course, more AI</summary>${planTabs()}<div id="blGrid">${planGrid()}</div></details>
     <p class="blnote">${PAY.telegram ? `${L2("To‘lov karta o‘tkazmasi orqali, odatda shu kuni tasdiqlanadi. Savollar uchun: ", "Pay by card transfer; we usually confirm it the same day. Questions: ")}<a href="${esc(tgUrl(""))}" target="_blank" rel="noopener">Telegram @${esc(PAY.telegram)}</a><br>` : ""}${P.founding ? esc(P.foundingNote) + ". " : ""}One payment, no auto-renewal, nothing to cancel.${g ? ` Not for you? Tell us within ${g} days and we send the money back.` : ""}</p></section>
   <section class="blstage"><div class="bls-blob a" aria-hidden="true"></div><div class="bls-blob b" aria-hidden="true"></div><div class="bls-grain" aria-hidden="true"></div>
-    <div class="bls-head"><span class="bls-eyebrow">SAT Studio Pro</span><h2>Free and Pro, side by side</h2></div>
-    <div class="blvs" role="table" style="grid-template-rows:repeat(${rows.length + 2},auto)" aria-label="Free and Pro, side by side">
+    <div class="bls-head"><h2>Free and Course Pass, side by side</h2></div>
+    <div class="blvs" role="table" style="grid-template-rows:repeat(${rows.length + 2},auto)" aria-label="Free and Course Pass, side by side">
       <div class="blvs-dull" aria-hidden="true"></div><div class="blvs-glow" aria-hidden="true"></div>
       <div class="blvs-h gap" role="presentation"></div>
       <div class="blvs-h free" role="columnheader">Free</div>
-      <div class="blvs-h pro" role="columnheader"><span class="blvs-badge">${CROWN}Pro</span><small>Everything unlocked</small></div>
+      <div class="blvs-h pro" role="columnheader"><span class="blvs-badge">${CROWN}${esc(bestPlan().name)}</span><small>Everything unlocked</small></div>
       ${rows.map((r, n) => `<div class="blvs-l rv" style="--d:${n * 80}ms" role="rowheader">${esc(r[0])}</div><div class="blvs-c free rv" style="--d:${n * 80 + 40}ms" role="cell"><i aria-hidden="true">${r[1] === "Not included" ? NO : DOT}</i><span>${esc(r[1])}</span></div><div class="blvs-c pro rv" style="--d:${n * 80 + 80}ms" role="cell"><i aria-hidden="true">${TICK}</i><span>${esc(r[2])}</span></div>`).join("")}
       <div class="blvs-f gap" role="presentation"></div>
       <div class="blvs-f free" role="cell">Free, no time limit</div>

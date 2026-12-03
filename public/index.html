@@ -6615,7 +6615,7 @@ try{matchMedia("(max-width:820px)").addEventListener("change",menuApply)}catch(e
 function shell(content){
   if(calcOpen())toggleCalc(false);toggleRef(false);toggleDir(false);
   screen=view;
-  const nav=[["home","Home",ICON.home],["course","90-Day Course",window.CR_ICON||ICON.book,"Course"],["tests","Math",ICON.tests,"Math"],["english","Reading & Writing",ICON.book,"R&W"],["words","Word bank",ICON.wb,"Words"],["history","History",ICON.clock]].concat(window.BILL?BILL.navItem():[]).concat(window.ACCT?[["account","Account",ACCT.icon]]:[]).concat(ME.owner?[["students","Students",ICON.chart]]:[]);
+  const nav=[["home","Home",ICON.home],["course","90-Day Course",window.CR_ICON||ICON.book,"Course"],["tests","Math",ICON.tests,"Math"],["english","Reading & Writing",ICON.book,"Reading"],["words","Word bank",ICON.wb,"Words"],["history","History",ICON.clock]].concat(window.BILL?BILL.navItem():[]).concat(window.ACCT?[["account","Account",ACCT.icon]]:[]).concat(ME.owner?[["students","Students",ICON.chart]]:[]);
   const ns=Object.keys(SESSIONS).length;
   app.innerHTML=`<div class="shell"><button class="menubtn" data-mtoggle type="button" aria-label="${UZ("Menyu","Menu")}" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="menuscrim" data-mtoggle></div><nav class="side" aria-label="Main">
     <div class="brand"><img class="logo" src="/icons/logo-sm.png" alt="" width="34" height="34" style="background:none;object-fit:cover">SAT Studio</div>
@@ -6667,8 +6667,9 @@ function renderStart(){
   <h1>${UZ("SAT’ga bugundan tayyorlaning","Start preparing for the SAT today")}</h1>
   <p class="lede">${UZ("Haqiqiy imtihondagidek savollar. Har bir javobdan keyin yechim.","Questions like the real exam. A worked solution after every answer.")}</p>
   <button class="btn startbig" id="stFull"><span>${UZ("1 ta to‘liq test — bepul","1 full test — free")}</span><small>${UZ("Matematika + O‘qish va yozish · haqiqiy SAT formati","Math + Reading & Writing · real SAT format")}</small></button>
+  <p class="ststatus">${UZ("Bepul: birinchi to‘liq test ball bilan, ro‘yxatdan o‘tmasdan. Keyingi testlarda 1-modul bepul.","Free: your first full test with its score, no sign-up. After that, Module 1 of every test stays free.")}</p>
   <div class="startalt"><button class="btn ghost" data-open="pt1"><span>${UZ("Matematikadan to‘liq test","Full Math test")}</span><small>${UZ("70 daqiqa","70 min")}</small></button><button class="btn ghost" data-open="rw1"><span>${UZ("O‘qish va yozishdan to‘liq test","Full Reading & Writing test")}</span><small>${UZ("64 daqiqa","64 min")}</small></button></div>
-  <ul class="startpts">${pt(UZ("Moslashuvchan testlar","Adaptive tests"),UZ("2-modul natijangizga qarab o‘zgaradi, xuddi haqiqiy SAT’dagidek.","Module 2 changes with how you do in Module 1, like the real SAT."))}${pt(UZ("Ball va tahlil darhol","Score and analysis at once"),UZ("Test tugashi bilan 400–1600 shkaladagi ballingiz va zaif mavzularingizni ko‘rasiz.","The moment you finish you see your 400–1600 score and your weak skills."))}${pt(UZ("90 kunlik kurs","90-Day Course"),UZ("Asoslardan boshlab, kuniga bitta dars va test.","From the basics, one lesson and quiz a day."))}</ul>
+  <ul class="startpts">${pt(UZ("Moslashuvchan testlar","Adaptive tests"),UZ("2-modul natijangizga qarab o‘zgaradi, xuddi haqiqiy SAT’dagidek.","Module 2 changes with how you do in Module 1, like the real SAT."))}${pt(UZ("Ball va tahlil darhol","Score and analysis at once"),UZ("Test tugashi bilan 400–1600 shkaladagi ballingiz va zaif mavzularingizni ko‘rasiz.","The moment you finish you see your 400–1600 score and your weak skills."))}<li><b>${UZ("90 kunlik kurs","90-Day Course")}</b><span>${UZ("Asoslardan boshlab, kuniga bitta dars va test.","From the basics, one lesson and quiz a day.")}</span><button class="stlink" data-go="course">${UZ("Kursni ko‘rish","See the course")} →</button></li></ul>
   <p class="fine">${UZ("SAT Studio — o‘zbekcha interfeysli sanoqli SAT ilovalaridan biri. Savollar ingliz tilida, chunki SAT ingliz tilida topshiriladi.","SAT Studio is one of the few SAT apps with an Uzbek interface. Questions are in English, because the SAT is taken in English.")}</p></section>`);
   $("#stFull").onclick=()=>openSheet(LIBID.sat1?"sat1":"pt1");
   bindCommon();
@@ -10006,14 +10007,14 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 async function connectAI(){
   const say=t=>{if(typeof wbToast==="function")wbToast(t);else alert(t)};
   if(window.SAT_PLATFORM){if(!window.SAT_PLATFORM.hasBackend){say("Sign-in and sync need the online version of SAT Studio.");return}window.SAT_PLATFORM.signIn();return}
-  if(!window.claude){say("AI features only work when the app is open in claude.ai, not in a downloaded copy.");return}
+  if(!window.claude){say("AI only works in the online version of SAT Studio.");return}
   const perm=await use("permissions");let st=null;
   try{if(perm){st=await perm.state("sample");
     if(st==="prompt")st=(await perm.request(["sample"])).sample;
-    else if(st==="denied"){say("Turn on “Use AI” in the panel that opens, then close it.");try{await perm.manage()}catch(e){say("Open this app's Permissions menu in claude.ai and turn AI access on, then reload.");return}st=await perm.state("sample")}}}catch(e){}
+    else if(st==="denied"){say("Turn on “Use AI” in the panel that opens, then close it.");try{await perm.manage()}catch(e){say("AI isn't available right now. Reload the page and try again.");return}st=await perm.state("sample")}}}catch(e){}
   let s2=null;try{s2=await window.claude.use("sample")}catch(e){}
   if(s2){AI=s2;say("AI connected.");go(view==="test"?"home":view||"home");return}
-  say(st==="granted"?"Permission is on. Reload the app to finish connecting.":st==="unavailable"?"AI isn't available in this view. Open the app from claude.ai on the web or desktop and try again.":"AI is still off. Open this app's Permissions menu in claude.ai, allow AI, then reload.");
+  say(st==="granted"?"Permission is on. Reload the app to finish connecting.":st==="unavailable"?"AI isn't available right now. Reload the page and try again.":"AI isn't available right now. Reload the page and try again.");
 }
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-connai]");if(b)connectAI()});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-signout]");if(b&&window.SAT_PLATFORM)window.SAT_PLATFORM.signOut()});
@@ -10157,16 +10158,17 @@ async function use(n){try{return window.claude&&window.claude.use?await window.c
     if(w&&Date.now()-w.t<36e5){if(w.run){renderSatResults(w.run,true)}else{const r=HISTORY.find(x=>x.id===w.id);if(r){renderResults(r,true);if(AI&&(r.kind||"full")==="full")runReport(r)}}}}}catch(e){}
 })();
 </script>
-<script>/* Seasonal snowfall: decoration only. Off for reduced-motion, hidden during tests. */
+<script>/* Seasonal snowfall: decoration only, painted behind every card, sheet and popup. Off for reduced-motion, during tests and when the tab is hidden. */
 (function(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-var c=document.createElement("canvas");c.setAttribute("aria-hidden","true");c.style.cssText="position:fixed;inset:0;width:100%;height:100%;z-index:80;pointer-events:none";document.body.appendChild(c);
-var x=c.getContext("2d"),W,H,d=Math.min(devicePixelRatio||1,2),F=[],t=0,last=0;
-function mk(a){return{x:Math.random()*W,y:a?Math.random()*H:-10,r:.7+Math.random()*1.9,v:.35+Math.random()*.9,p:Math.random()*6.28,s:.4+Math.random()*.8}}
-function size(){W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);var n=Math.round(Math.min(120,W*H/13000));while(F.length<n)F.push(mk(1));F.length=n}
-var dark=function(){return getComputedStyle(document.body).backgroundColor.replace(/[^\d,]/g,"").split(",").slice(0,3).reduce(function(a,b){return a+ +b},0)<384};
-var col="255,255,255",inTest=false;
-setInterval(function(){inTest=!!document.querySelector(".tbar");c.style.display=inTest?"none":"block";col=dark()?"255,255,255":"120,150,190"},700);
-function tick(ts){var dt=Math.min(40,ts-last||16);last=ts;t+=dt/1e3;if(!inTest){x.clearRect(0,0,W,H);for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v*dt*.096;f.x+=Math.sin(t*f.s+f.p)*.35;if(f.y>H+6){F[i]=mk(0);continue}x.fillStyle="rgba("+col+","+(.35+f.r/4)+")";x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}}requestAnimationFrame(tick)}
+var c=document.createElement("canvas");c.setAttribute("aria-hidden","true");c.style.cssText="position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none";document.body.insertBefore(c,document.body.firstChild);
+var st=document.createElement("style");st.textContent="html{background:#0F2A20!important}body{background:transparent!important}";var putSt=function(){document.body.appendChild(st)};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",putSt);else putSt();
+var x=c.getContext("2d"),W,H,d=Math.min(devicePixelRatio||1,2),F=[],t=0,last=0,on=true,inTest=false;
+function mk(a){return{x:Math.random()*W,y:a?Math.random()*H:-10,r:.7+Math.random()*1.7,v:.3+Math.random()*.8,p:Math.random()*6.28,s:.4+Math.random()*.8}}
+function size(){W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);var n=Math.round(Math.min(W<700?40:90,W*H/16000));while(F.length<n)F.push(mk(1));F.length=n}
+function tick(ts){if(!on||inTest){last=0;return}var dt=Math.min(40,ts-last||16);last=ts;t+=dt/1e3;x.clearRect(0,0,W,H);for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v*dt*.09;f.x+=Math.sin(t*f.s+f.p)*.3;if(f.y>H+6){F[i]=mk(0);continue}x.fillStyle="rgba(255,255,255,"+(.25+f.r/5)+")";x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}requestAnimationFrame(tick)}
+function check(){var was=inTest;inTest=!!document.querySelector(".tbar");c.style.display=inTest?"none":"block";st.disabled=inTest;if(was&&!inTest&&on)requestAnimationFrame(tick)}
+setInterval(check,1500);
+document.addEventListener("visibilitychange",function(){on=!document.hidden;if(on&&!inTest)requestAnimationFrame(tick)});
 addEventListener("resize",size);size();requestAnimationFrame(tick)}catch(e){}})();
 </script>
 <style id="greenbg">
@@ -10193,6 +10195,20 @@ html,body{background:#0F2A20!important}
 .main .chipbtn{color:#1D1D1F}
 .main .chipbtn[aria-pressed="true"]{color:#fff!important}
 .blhero .chip{background:rgba(232,197,106,.16)!important;color:#E8C56A!important}
+</style>
+<style id="designpass">
+/* design pass 2026-12: quiet first-visit points, plan status line, readable phone menu, one focus ring, spec rows that never collide */
+.ststatus{margin:12px 0 0;color:#D9E2DB;font-size:.95rem;max-width:34rem}
+.startpts li,.startpts li *{color:#F3EEDD}
+.startpts li{background:none!important;border:0!important;border-top:1px solid rgba(243,238,221,.16)!important;border-radius:0!important;padding:14px 0 2px!important}
+.startpts li span,.startpts li small{color:#B5C7BC!important;display:block}
+.stlink{margin-top:8px;background:none;border:0;padding:6px 0;font:600 .95rem inherit;font-family:inherit;color:#E8C56A!important;cursor:pointer}
+.stlink:hover{text-decoration:underline;text-underline-offset:3px}
+.specs li{gap:16px}.specs li span:first-child{flex:none}.specs li span:last-child{text-align:right}
+:focus-visible{outline:2px solid #E8C56A;outline-offset:2px}
+.card :focus-visible,.sheet :focus-visible,.blplan :focus-visible,.tbar :focus-visible,.tfoot :focus-visible,.side :focus-visible{outline-color:#1D4F3A}
+@media (max-width:820px){.nav[data-nav="words"]{display:flex!important}.nav{font-size:11px!important;padding-left:3px!important;padding-right:3px!important}.nav .sm{font-size:11px;white-space:nowrap}
+.tbar{padding-right:max(10px,env(safe-area-inset-right))!important}}
 </style>
 </body>
 </html>

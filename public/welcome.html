@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="uz">
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="AyxG8A6gBo9LXyRlD-iJIE8p6glpSrZ8EBw_n9-ACJY" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SAT Studio · Adaptive Digital SAT practice</title>
-<meta name="description" content="Free adaptive Digital SAT practice. Full Math and Reading & Writing tests where Module 2 is built from your Module 1 answers, with a graphing calculator and instant score reports.">
-<meta property="og:title" content="SAT Studio · Aim for the top">
-<meta property="og:description" content="Free adaptive Digital SAT practice tests, scored instantly.">
+<title>SAT Studio · Digital SAT uchun moslashuvchan testlar</title>
+<meta name="description" content="Haqiqiy Digital SAT kabi moslashuvchan testlar: 2-modul 1-moduldagi javoblaringizdan tuziladi. Birinchi to‘liq test ball bilan bepul, ro‘yxatdan o‘tmasdan.">
+<meta property="og:title" content="SAT Studio · Digital SAT tayyorgarlik">
+<meta property="og:description" content="Birinchi to‘liq SAT test ball bilan bepul. Bluebook formatida, moslashuvchan 2-modul bilan.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://sat-studio-rust.vercel.app/welcome">
 <meta name="keywords" content="SAT Studio, Digital SAT practice, adaptive SAT test, Bluebook practice, SAT Math, SAT Reading and Writing, SAT Uzbekistan, SAT tayyorgarlik">
@@ -16,440 +16,432 @@
 <meta name="application-name" content="SAT Studio">
 <meta property="og:image" content="https://sat-studio-rust.vercel.app/icons/icon-512.png">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SAT Studio", "alternateName": ["SATStudio", "SAT Studio Uzbekistan"], "url": "https://sat-studio-rust.vercel.app/welcome", "applicationCategory": "EducationalApplication", "operatingSystem": "Web, Android, iOS, Windows, macOS", "description": "Free adaptive Digital SAT practice: full Math and Reading & Writing tests where Module 2 is built from your Module 1 answers, with a graphing calculator and instant 400–1600 score reports.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Person", "name": "Xurshid Jo’rayev"}, "inLanguage": ["en", "uz"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SAT Studio", "alternateName": ["SATStudio", "SAT Studio Uzbekistan"], "url": "https://sat-studio-rust.vercel.app/welcome", "applicationCategory": "EducationalApplication", "operatingSystem": "Web, Android, iOS, Windows, macOS", "description": "Adaptive Digital SAT practice: full Math and Reading & Writing tests where Module 2 is built from your Module 1 answers, with a graphing calculator and instant 400–1600 score reports. The first full test is free.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UZS"}, "creator": {"@type": "Person", "name": "Xurshid Jo’rayev"}, "inLanguage": ["uz", "ru", "en"]}</script>
 <meta name="author" content="Xurshid Jo’rayev">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0F2A20">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icons/icon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
-<style>html,body{margin:0}img{max-width:100%}:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}[hidden]{display:none!important}</style>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: "altitude". Misty sky hero where a 3D graduation cap flies in and lands; ghost 1600 behind; then light product sections on paper. Ink + one warm gold accent. */
+/* SAT Studio /welcome — the app's own world: deep winter green, cream type, one gold action colour, white working surfaces. */
 :root{
-  --sky1:#EEF6F1; --sky2:#DCEBE2; --mist:#F6F6F7; --paper:#ffffff; --white:#ffffff;
-  --ink:#1D1D1F; --ink2:#2C2C2E; --dim:#677080; --dim2:#98a0ad; --line:rgba(20,22,26,.09); --line2:rgba(20,22,26,.16);
-  --gold:#3A7D5C; --gold-d:#3A7D5C; --red:#e0705f;
-  --f-sans:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif;
-  --f-serif:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif;
-  --f-mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;
-  --gl:max(16px, env(safe-area-inset-left,0px)); --gr:max(16px, env(safe-area-inset-right,0px));
+  --bg:#0F2A20; --bg2:#133426; --bg3:#1A4331;
+  --cream:#F3EEDD; --cream2:#D9E2DB; --muted:#B5C7BC;
+  --gold:#E8C56A; --gold2:#F4D98B; --gold-ink:#0F2A20;
+  --paper:#ffffff; --ink:#1D1D1F; --ink2:#3A3A3E; --dim:#5F6368; --line:rgba(29,29,31,.10); --line2:rgba(29,29,31,.18);
+  --jade:#2E7A55; --jade-soft:#E6F2EB;
+  --rule:rgba(243,238,221,.16);
+  --f:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --gl:max(18px, env(safe-area-inset-left,0px)); --gr:max(18px, env(safe-area-inset-right,0px));
   --ease:cubic-bezier(.16,1,.3,1);
-  color-scheme:light;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font-family:var(--f-sans);font-size:15px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sky1)}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--cream);font-family:var(--f);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+::selection{background:var(--gold);color:var(--gold-ink)}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
-.wrap{max-width:1200px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
-.mono{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
-em.s{font-family:var(--f-serif);font-style:italic}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:.88rem;padding:11px 18px;border-radius:999px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),background .3s}
-.btn.y{background:var(--gold);color:#fff;box-shadow:0 10px 30px -12px rgba(58,125,92,.55)}
-.btn.y:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(58,125,92,.6)}
-.btn.k{background:#3A7D5C;color:var(--white)}
-.btn.k:hover{transform:translateY(-2px)}
-.btn.t{color:var(--ink2)}
-.btn.t span{transition:transform .4s var(--ease)}.btn.t:hover span{transform:translateX(4px)}
+h1,h2,h3{margin:0;font-weight:600;text-wrap:balance;letter-spacing:-.025em}
+p{text-wrap:pretty}
+.wrap{max-width:1160px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+main,header,footer{position:relative;z-index:1}
+section[id]{scroll-margin-top:76px}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:8px}
+
+/* buttons: one action colour */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 1rem var(--f);padding:14px 22px;border-radius:12px;border:0;cursor:pointer;transition:transform .35s var(--ease),background .25s,box-shadow .35s var(--ease);min-height:48px}
+.btn.pri{background:var(--gold);color:var(--gold-ink);box-shadow:0 10px 26px -14px rgba(232,197,106,.8)}
+.btn.pri:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(243,238,221,.4)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--cream)}
+.btn.sm{padding:10px 16px;font-size:.92rem;min-height:42px}
+.btn.dark{background:var(--bg);color:var(--cream)}
+.btn.dark:hover{background:var(--bg3)}
+.btn .ar{transition:transform .35s var(--ease)}.btn:hover .ar{transform:translateX(3px)}
 
 /* nav */
-.nav{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:40}
-.nav .wrap{display:flex;align-items:center;gap:24px;height:72px}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:.82rem;letter-spacing:.22em;font-weight:500}
-.logo svg{width:22px;height:22px}
-.nav ul{display:flex;gap:26px;list-style:none;margin:0 auto;padding:0;font-size:.86rem;color:var(--ink2)}
-.nav ul a{opacity:.75;transition:opacity .2s}.nav ul a:hover{opacity:1}
-.nav .right{display:flex;gap:8px}
-.nav .btn{padding:9px 15px;font-size:.8rem}
-@media (max-width:780px){.nav ul{display:none}.nav .right{margin-left:auto}.nav .right .t{display:none}}
+.nav{position:sticky;top:0;z-index:30;background:rgba(15,42,32,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:66px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.12rem;letter-spacing:-.02em;color:var(--cream)}
+.logo svg{width:26px;height:26px;color:var(--gold)}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0;font-size:.95rem}
+.nav ul a{color:var(--muted);transition:color .2s}.nav ul a:hover{color:var(--cream)}
+.lang{display:flex;gap:2px;padding:3px;border-radius:10px;background:rgba(243,238,221,.08)}
+.lang button{border:0;background:none;color:var(--muted);font:600 .8rem var(--f);padding:7px 9px;border-radius:7px;cursor:pointer;min-width:36px;min-height:32px}
+.lang button[aria-pressed="true"]{background:var(--cream);color:var(--bg)}
+@media (max-width:820px){.nav ul{display:none}.lang{margin-left:auto}.nav .btn{display:none}}
 
 /* hero */
-.hero{position:relative;height:100svh;min-height:640px;max-height:1100px;overflow:hidden;background:
-  radial-gradient(120% 70% at 70% 0%,#f4f6f9 0%,transparent 60%),
-  radial-gradient(90% 60% at 20% 100%,#E2D0B6 0%,transparent 70%),
-  linear-gradient(180deg,var(--sky1) 0%,#EDE0CD 55%,var(--sky2) 100%)}
-.clouds{position:absolute;inset:0;pointer-events:none}
-.clouds i{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));filter:blur(8px);will-change:transform}
-.back i:nth-child(1){width:70vw;height:30vh;left:-10vw;top:12vh;animation:drift 38s linear infinite}
-.back i:nth-child(2){width:60vw;height:24vh;right:-15vw;top:30vh;opacity:.8;animation:drift 46s linear infinite reverse}
-.back i:nth-child(3){width:90vw;height:40vh;left:10vw;bottom:-14vh;animation:drift 52s linear infinite}
-.front{z-index:4}
-.front i:nth-child(1){width:110vw;height:34vh;left:-30vw;bottom:-18vh;opacity:.95;animation:drift 30s linear infinite}
-.front i:nth-child(2){width:80vw;height:26vh;right:-30vw;bottom:-12vh;opacity:.8;animation:drift 40s linear infinite reverse}
-@keyframes drift{from{transform:translateX(-6vw)}to{transform:translateX(6vw)}}
-.ghost{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:1;font-family:var(--f-serif);font-size:clamp(9rem,34vw,30rem);line-height:.8;color:rgba(255,255,255,.55);letter-spacing:-.02em;white-space:nowrap;pointer-events:none;text-shadow:0 0 60px rgba(255,255,255,.5)}
-#stage{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block}
-.hero-ui{position:absolute;inset:0;z-index:5;pointer-events:none}
-.hero-ui .wrap{height:100%;position:relative}
-.hl{position:absolute;left:var(--gl);top:50%;transform:translateY(-38%);max-width:30rem;pointer-events:auto}
-.hl h1{font-family:var(--f-serif);font-size:clamp(3.2rem,6.4vw,5.8rem);line-height:.92;letter-spacing:-.02em;color:var(--ink)}
-.hl h1 em{color:#5d6675}
-.hl p{color:var(--ink2);opacity:.8;max-width:22rem;margin:18px 0 26px;font-size:1rem}
-.hl .ctas{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.tag{position:absolute;left:var(--gl);top:118px;pointer-events:auto}
-.stats-float{position:absolute;right:var(--gr);bottom:7%;display:flex;gap:12px;pointer-events:auto}
-.sf{width:150px;border-radius:16px;background:rgba(18,20,24,.86);color:#f2f3f5;padding:12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 30px 50px -20px rgba(20,30,50,.55);display:grid;gap:8px}
-.sf .k{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.06em;opacity:.6;text-transform:uppercase}
-.sf .v{font-size:1.7rem;letter-spacing:-.04em;font-weight:500;font-variant-numeric:tabular-nums;line-height:1}
-.sf .qm{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;min-width:0}
-.sf .qm i{aspect-ratio:1;border-radius:2px;background:#e6c645}.sf .qm i.x{background:var(--red)}
-.sf svg{width:100%;height:34px;display:block}
-.replay{position:absolute;right:var(--gr);top:118px;pointer-events:auto;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:7px 12px;font:inherit;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.replay:hover{background:#fff}
-@media (max-width:820px){
-  .tag{right:calc(var(--gr) + 110px);line-height:1.7}
-  .hl{top:auto;bottom:calc(36px + env(safe-area-inset-bottom,0px));transform:none;right:var(--gr)}
-  .hl h1{font-size:clamp(2.8rem,13vw,4rem)}
-  .stats-float{display:none}
-  .ghost{top:34%}
-}
-/* hero reveal choreography */
-.js .hero .rv{opacity:0;transform:translateY(16px);filter:blur(8px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease),filter 1.2s var(--ease)}
-.js .hero.landed .rv{opacity:1;transform:none;filter:none}
-.js .hero .ghost{opacity:0;letter-spacing:.2em;transition:opacity 2.2s var(--ease),letter-spacing 2.6s var(--ease)}
-.js .hero.landed .ghost{opacity:1;letter-spacing:-.02em}
-.js .hero.landed .d1{transition-delay:.12s}.js .hero.landed .d2{transition-delay:.24s}.js .hero.landed .d3{transition-delay:.4s}.js .hero.landed .d4{transition-delay:.55s}
-.js .hl .rv{transform:translateY(16px)}
+.hero{padding:clamp(48px,8vw,104px) 0 clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.6rem);line-height:1.02;letter-spacing:-.04em;color:var(--cream);max-width:13ch}
+.hero h1 b{color:var(--gold);font-weight:600}
+.lede{color:var(--cream2);font-size:clamp(1.05rem,1.6vw,1.22rem);max-width:34rem;margin:22px 0 0}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-top:30px}
+@media (max-width:520px){.ctas .btn{flex:1 1 100%}}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin:26px 0 0;padding:0;list-style:none;color:var(--muted);font-size:.92rem}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust svg{width:16px;height:16px;color:var(--gold);flex:none}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero h1{max-width:15ch}}
+
+/* the adaptive moment: hero visual */
+.adapt{background:var(--paper);color:var(--ink);border-radius:20px;padding:22px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6);display:grid;gap:16px}
+.adapt h2{font-size:1.05rem;letter-spacing:-.01em;color:var(--ink)}
+.adapt .sub{margin:-8px 0 0;color:var(--dim);font-size:.92rem}
+.flow{position:relative;height:230px;border-radius:14px;background:#F5F4EF;overflow:hidden}
+.flow svg{position:absolute;inset:0;width:100%;height:100%}
+.edge{fill:none;stroke:rgba(29,29,31,.18);stroke-width:1.5}
+.edge.live{stroke:var(--jade);stroke-width:2;stroke-dasharray:5 7;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.node{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1px solid var(--line2);border-radius:11px;padding:8px 12px;font-size:.9rem;font-weight:600;white-space:nowrap;box-shadow:0 10px 22px -16px rgba(0,0,0,.45);line-height:1.25}
+.node small{display:block;font-size:.75rem;font-weight:500;color:var(--dim)}
+.node.hub{background:var(--bg);color:var(--cream);border-color:var(--bg)}.node.hub small{color:var(--muted)}
+.node.on{border:2px solid var(--jade);background:var(--jade-soft)}.node.on small{color:#245F43}
+.node.off{color:#6b6f75;border-style:dashed}
+.adapt .foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.85rem;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
+.adapt .foot b{color:var(--ink);font-weight:600}
 
 /* sections */
-.sec{padding-block:clamp(5rem,9vw,8rem)}
-.sh{max-width:40rem;margin-bottom:44px}
-.sh h2{font-family:var(--f-serif);font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:1;letter-spacing:-.02em;margin:14px 0 14px}
-.sh h2 em{color:var(--dim)}
-.sh p{color:var(--dim);margin:0;font-size:1.02rem}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
-.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:18px;align-content:start;min-width:0;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 20px 40px -30px rgba(20,30,50,.25);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
-.card:hover{transform:translateY(-3px);box-shadow:0 30px 60px -30px rgba(20,30,50,.35)}
-.card h3{font-size:1.12rem;font-weight:500;letter-spacing:-.02em}
-.card p{margin:0;color:var(--dim);font-size:.92rem;max-width:30rem}
+.sec{padding-block:clamp(4rem,8vw,7rem)}
+.sec.alt{background:var(--bg2);border-block:1px solid var(--rule)}
+.sh{max-width:44rem;margin-bottom:clamp(28px,4vw,44px)}
+.sh h2{font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.05;letter-spacing:-.035em;color:var(--cream)}
+.sh p{color:var(--cream2);margin:16px 0 0;font-size:1.05rem;max-width:38rem}
+
+/* product */
+.feats{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.feat{background:var(--paper);color:var(--ink);border-radius:18px;padding:24px;display:grid;gap:16px;align-content:start;min-width:0}
+.feat h3{font-size:1.15rem;color:var(--ink)}
+.feat p{margin:6px 0 0;color:var(--dim);font-size:.97rem}
 .c7{grid-column:span 7}.c5{grid-column:span 5}
-@media (max-width:900px){.grid>*{grid-column:1/-1!important}}
-.cap{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.04em;text-transform:uppercase;color:var(--dim2);border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;gap:10px}
-.flow{position:relative;height:220px;border-radius:14px;background:var(--mist);border:1px solid var(--line);overflow:hidden}
-.flow svg{position:absolute;inset:0;width:100%;height:100%}
-.edge{fill:none;stroke:var(--line2);stroke-width:1.3}
-.edge.live{stroke:var(--ink);stroke-dasharray:4 6;animation:dash 1.3s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-20}}
-.node{position:absolute;transform:translate(-50%,-50%);background:var(--white);border:1px solid var(--line2);border-radius:10px;padding:7px 11px;font-size:.76rem;white-space:nowrap;box-shadow:0 8px 20px -14px rgba(20,30,50,.4)}
-.node small{display:block;font-family:var(--f-mono);font-size:.58rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
-.node.hub{background:#3A7D5C;color:#fff;border-color:#3A7D5C}.node.hub small{color:#9aa2ae}
-.node.on{border-color:var(--gold-d);background:rgba(58,125,92,.06)}
-.node.off{opacity:.5;border-style:dashed}
-.rows{display:grid;gap:12px}
-.row{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 2.6rem;gap:12px;align-items:center;font-size:.82rem}
-.row .t{height:6px;border-radius:4px;background:var(--mist);overflow:hidden}
-.row .t i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#3A7D5C,#8FC1A5);width:0;transition:width 1.4s var(--ease)}
-.in .row .t i{width:var(--w)}
-.row em{font-style:normal;font-family:var(--f-mono);font-size:.72rem;color:var(--dim);text-align:right}
-.calc{height:200px;border-radius:14px;background:var(--mist);border:1px solid var(--line);position:relative;overflow:hidden}
+@media (max-width:900px){.feats>*{grid-column:1/-1}}
+.bars{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:9.5rem minmax(0,1fr) 3rem;gap:12px;align-items:center;font-size:.92rem}
+.bars .t{height:8px;border-radius:5px;background:#EEEDE7;overflow:hidden}
+.bars .t i{display:block;height:100%;border-radius:5px;background:var(--jade)}
+.bars em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink2);text-align:right;font-weight:600}
+.score{display:flex;gap:18px;flex-wrap:wrap;font-size:.92rem;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
+.score b{color:var(--ink);font-variant-numeric:tabular-nums}
+.calc{height:210px;border-radius:14px;background:#F5F4EF;position:relative;overflow:hidden}
 .calc canvas{position:absolute;inset:0;width:100%;height:100%}
-.calc .eq{position:absolute;left:10px;top:10px;display:grid;gap:4px}
-.calc .eq span{font-family:var(--f-mono);font-size:.68rem;background:var(--white);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
-.resume{display:grid;gap:8px}
-.rz{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:.84rem;background:var(--paper)}
-.rz .pb{flex:1;height:4px;background:var(--mist);border-radius:3px;overflow:hidden}
-.rz .pb i{display:block;height:100%;background:var(--ink)}
-.rz em{font-style:normal;font-family:var(--f-mono);font-size:.68rem;color:var(--dim)}
+.calc .eq{position:absolute;left:12px;top:12px;display:grid;gap:6px}
+.calc .eq span{font-size:.85rem;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
+.resume{display:grid;margin:0;padding:0;list-style:none}
+.resume li{display:grid;grid-template-columns:minmax(0,1fr) 5.5rem auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:.95rem}
+.resume li:first-child{border-top:0}
+.resume .pb{height:6px;background:#EEEDE7;border-radius:4px;overflow:hidden}
+.resume .pb i{display:block;height:100%;background:var(--bg)}
+.resume em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink2);font-weight:600;font-size:.9rem;text-align:right;min-width:4.5rem}
 
-.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--white)}
-.tl .step{padding:22px;border-right:1px solid var(--line);display:grid;gap:10px;align-content:start;position:relative}
-.tl .step:last-child{border-right:0}
-.tl .when{font-family:var(--f-mono);font-size:.7rem;color:var(--gold-d)}
-.tl h3{font-size:1rem;font-weight:500}
-.tl p{margin:0;color:var(--dim);font-size:.86rem}
-.tl .prog{position:absolute;left:0;top:0;height:2px;background:var(--ink);width:0;transition:width 1s var(--ease)}
-.in .tl .prog{width:100%}
-.in .tl .step:nth-child(2) .prog{transition-delay:.25s}.in .tl .step:nth-child(3) .prog{transition-delay:.5s}.in .tl .step:nth-child(4) .prog{transition-delay:.75s}
-@media (max-width:860px){.tl{grid-template-columns:1fr 1fr}.tl .step:nth-child(2){border-right:0}.tl .step:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-@media (max-width:520px){.tl{grid-template-columns:1fr}.tl .step{border-right:0;border-bottom:1px solid var(--line)}.tl .step:last-child{border-bottom:0}}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
-.stat{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--white)}
-.stat .v{font-family:var(--f-serif);font-size:clamp(2.4rem,4.4vw,3.6rem);letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
-.stat .k{color:var(--dim);font-size:.82rem;margin-top:8px}
-@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+/* how it works */
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.tl li{padding:22px 22px 0 0;display:grid;gap:8px;align-content:start;position:relative}
+.tl li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.tl .when{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:600;font-size:.95rem}
+.tl h3{font-size:1.12rem;color:var(--cream)}
+.tl p{margin:0;color:var(--cream2);font-size:.97rem}
+.tlnote{margin:26px 0 0;color:var(--muted);font-size:.95rem}
+@media (max-width:860px){.tl{grid-template-columns:1fr 1fr;row-gap:28px}}
+@media (max-width:520px){.tl{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--rule);margin-left:4px}.tl li{padding:0 0 6px 22px}.tl li::before{top:6px;left:-5px}}
 
-.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px}
-.faq details{border-bottom:1px solid var(--line);padding-block:18px}
-.faq details:first-child{border-top:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:500}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+@media (max-width:900px){.plans{grid-template-columns:1fr}}
+.plan{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--paper);color:var(--ink);border-radius:18px;padding:26px 24px 24px}
+.plan h3{font-size:1rem;letter-spacing:.02em;color:var(--ink2);font-weight:600}
+.plan .amt{font-size:clamp(2.1rem,3vw,2.6rem);line-height:1;letter-spacing:-.03em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan .amt small{font-size:1rem;font-weight:500;color:var(--dim);letter-spacing:0}
+.plan .per{color:var(--dim);font-size:.95rem;min-height:1.5em}
+.plan ul{list-style:none;margin:8px 0 18px;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:9px;flex:1;align-content:start;font-size:.97rem;color:var(--ink2)}
+.plan li{padding-left:26px;position:relative}
+.plan li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2px solid var(--jade);border-bottom:2px solid var(--jade);transform:rotate(-45deg)}
+.plan li.no{color:#6b6f75}.plan li.no::before{border:0;width:11px;height:2px;top:.72em;background:#9aa0a6;transform:none}
+.plan .badge{position:absolute;top:-13px;left:22px;background:var(--gold);color:var(--gold-ink);border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:700}
+.plan.gift{background:#FFF6DC;box-shadow:inset 0 0 0 2px var(--gold)}
+.plan .btn{width:100%}
+.pnote{color:var(--cream2);font-size:.97rem;margin:22px 0 0;max-width:36rem}
+.pnote a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px}
+.faq .sh{margin:0}
+.faq details{border-bottom:1px solid var(--rule);padding-block:18px}
+.faq details:first-child{border-top:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:1.05rem;color:var(--cream)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--dim);transition:transform .3s var(--ease)}
+.faq summary::after{content:"+";color:var(--gold);font-size:1.35rem;line-height:1;transition:transform .3s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{color:var(--dim);margin:10px 0 0;max-width:40rem}
-@media (max-width:860px){.faq{grid-template-columns:1fr}}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}@media (min-width:1000px){.pgrid{grid-template-columns:repeat(4,1fr)}}
-.pseg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(0,0,0,.06);margin:0 0 24px}.pseg button{border:0;background:none;font:600 .92rem inherit;font-family:inherit;color:var(--dim);padding:9px 18px;border-radius:999px;cursor:pointer}.pseg button[aria-selected=true]{background:#14201a;color:#fff}.pseg em{font-style:normal;font-size:.78rem;opacity:.85;margin-left:4px}
-.pfeat{list-style:none;margin:8px 0 16px;padding:0;flex:1;display:grid;align-content:start;gap:7px;font-size:.92rem;color:var(--dim)}.pfeat li{padding-left:22px;position:relative}.pfeat li::before{content:"\2713";position:absolute;left:0;color:#2f7a3d;font-weight:700}
-.pgift{margin:6px 0 28px}.pcard .amt{font-size:clamp(2rem,2.6vw,2.7rem);white-space:nowrap}.pcard .amt small{font-size:.9rem}
-.pcard{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--white);border:1px solid var(--line);border-radius:22px;padding:26px 24px 24px}
-.pcard.best{border:2px solid var(--gold);box-shadow:0 24px 50px -30px rgba(58,125,92,.6)}
-.pcard .tag{position:absolute;top:-11px;left:22px;background:var(--gold);color:#fff;border-radius:999px;padding:3px 10px;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase}
-.pcard h3{margin:0;font-size:1rem;font-weight:500;color:var(--ink2)}
-.pcard .amt{font-family:var(--f-serif);font-size:2.7rem;line-height:1;letter-spacing:-.02em;margin-top:8px}
-.pcard .amt small{font-family:inherit;font-size:1rem;color:var(--dim);letter-spacing:0}
-.pcard .was{color:var(--dim);font-size:.86rem;min-height:1.3em}.pcard .was b{color:#2f7a3d;font-weight:600;margin-left:8px}
-.pcard p{color:var(--dim);font-size:.92rem;margin:6px 0 16px;flex:1}
-.pcard .btn{justify-content:center}
-.pcard.gift{background:#10382c;border:1px solid #c9a24a;color:#f6efdc}
-.pcard.gift h3{color:#e8d9ae}.pcard.gift h3::before{content:"\2744\00a0";color:#c9a24a}
-.pcard.gift .amt{color:#f6efdc}.pcard.gift .amt small,.pcard.gift p,.pcard.gift .was{color:rgba(246,239,220,.78)}
-.pcard.gift .tag{background:#c9a24a;color:#10382c}
-.pcard.gift .btn{background:#c9a24a;color:#10382c;border-color:#c9a24a}
-.pnote{color:var(--dim);font-size:.88rem;margin:16px 0 0}
+.faq details p{color:var(--cream2);margin:10px 0 0;max-width:36rem}
+@media (max-width:860px){.faq{grid-template-columns:1fr;gap:24px}}
 
-.cta{position:relative;border-radius:28px;overflow:hidden;padding:clamp(48px,8vw,96px) clamp(22px,5vw,64px);background:linear-gradient(180deg,var(--sky1),var(--sky2));text-align:center}
-.cta .clouds i:nth-child(1){width:80%;height:60%;left:-20%;bottom:-30%;animation:drift 30s linear infinite}
-.cta .clouds i:nth-child(2){width:70%;height:50%;right:-20%;top:-20%;animation:drift 40s linear infinite reverse}
-.cta .inner{position:relative}
-.cta h2{font-family:var(--f-serif);font-size:clamp(2.6rem,6vw,5rem);line-height:.95;letter-spacing:-.02em;margin:14px 0 16px}
-.cta h2 em{color:#5d6675}
-.cta .by{margin:22px auto 0;font-size:.9rem;color:var(--dim)}
-.cta .by em{font-size:1.25em;color:var(--ink)}
-.cta p{color:var(--ink2);opacity:.8;margin:0 auto 26px;max-width:28rem}
-footer{padding-block:44px calc(32px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:.84rem}
-footer .owner{font-weight:500;color:var(--ink)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:26px}
+/* final call */
+.cta{border-radius:24px;padding:clamp(40px,7vw,80px) clamp(22px,5vw,64px);background:var(--bg3);border:1px solid var(--rule);text-align:center}
+.cta h2{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.02;letter-spacing:-.035em;max-width:16ch;margin:0 auto}
+.cta p{color:var(--cream2);margin:18px auto 28px;max-width:32rem;font-size:1.05rem}
+footer{padding-block:40px 36px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;border-top:1px solid var(--rule);padding-top:24px}
+footer b{color:var(--cream);font-weight:600}
+footer a{text-decoration:underline;text-underline-offset:3px}
 
-.js .sr{opacity:0;transform:translateY(20px);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
-.js .sr.in{opacity:1;transform:none;filter:none}
-.js .sr.d1{transition-delay:.1s}.js .sr.d2{transition-delay:.2s}
-@media (prefers-reduced-motion:reduce){.clouds i{animation:none!important}.js .sr,.js .hero .rv{transition-duration:.01s!important}.edge.live{animation:none}}
-
-/* SATashkent-style layout: white page, burgundy accent, big centred headline */
-h1,h2,h3{font-weight:500}em{font-style:normal}
-.sh h2,.stat .v,.pcard .amt,.cta h2{font-weight:500;letter-spacing:-.035em}
-.nav{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{height:68px}
-.logo{font-family:var(--f-sans);font-size:1.18rem;letter-spacing:-.02em;font-weight:600;color:var(--gold);gap:9px}
-.logo svg{width:28px;height:28px}
-.nav ul{margin:0 0 0 auto;gap:34px;font-size:.98rem}
-.nav .btn{padding:11px 20px;font-size:.92rem}
-@media (max-width:780px){.nav .btn{margin-left:auto}}
-.btn.k{background:var(--gold);color:#fff}
-.btn.g{background:#F3F3F4;color:#6b6b72}.btn.g:hover{background:#ebebed;transform:translateY(-2px)}
-.btn.big{padding:17px 34px;font-size:1.05rem;font-weight:500}
-.hero{height:auto;min-height:0;max-height:none;overflow:visible;background:#fff;padding:clamp(56px,9vw,120px) 0 clamp(48px,7vw,96px);text-align:center}
-.hero .tag{position:static;display:inline-block;margin-bottom:22px;color:var(--gold);background:var(--sky1);border-radius:999px;padding:7px 14px}
-.hero h1{font-weight:500;font-size:clamp(2.6rem,6.6vw,5.4rem);line-height:1.08;letter-spacing:-.045em;max-width:15em;margin:0 auto}
-.hero .lede{color:#77777e;font-size:clamp(1.05rem,1.9vw,1.45rem);line-height:1.5;max-width:36em;margin:28px auto 0;letter-spacing:-.01em}
-.hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
-.hero .proof{color:#77777e;font-size:.92rem;margin:20px 0 0}
-.hero .stats{margin-top:clamp(52px,8vw,96px);gap:8px}
-.hero .stat{border:0;background:none;padding:12px}
-.hero .stat .v{font-size:clamp(2.4rem,5vw,4rem)}
-.cta .clouds i{background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,0))}
-
-/* Crystal buttons: faceted nephrite glass with a gloss and a light sweep */
-.btn.y,.btn.k,.btn.g{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(255,255,255,.6)}
-.btn.y::before,.btn.k::before,.btn.g::before{content:"";position:absolute;inset:0 0 48% 0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.06))}
-.btn.y::after,.btn.k::after,.btn.g::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.7) 50%,transparent 62%);background-size:260% 100%;background-position:130% 0;transition:background-position .9s var(--ease)}
-.btn.y:hover::after,.btn.k:hover::after,.btn.g:hover::after{background-position:-30% 0}
-.btn.y::after{animation:crystalShine 5s ease-in-out 1.2s infinite}
-@keyframes crystalShine{0%,70%{background-position:130% 0}100%{background-position:-30% 0}}
-.btn.y,.btn.k{color:#fff;text-shadow:0 1px 2px rgba(0,45,28,.5);
-  background:
-    linear-gradient(115deg,rgba(255,255,255,.22) 0 18%,transparent 18% 44%,rgba(255,255,255,.12) 44% 66%,transparent 66% 82%,rgba(255,255,255,.16) 82%),
-    linear-gradient(135deg,#7CC7A0 0%,#3A7D5C 40%,#2A6246 64%,#5FB08B 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -12px 20px rgba(14,56,36,.38),inset 0 0 0 1px rgba(255,255,255,.14),0 14px 30px -12px rgba(58,125,92,.75),0 0 0 4px rgba(111,191,152,.12)}
-.btn.y:hover,.btn.k:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -12px 20px rgba(14,56,36,.38),inset 0 0 0 1px rgba(255,255,255,.18),0 20px 38px -12px rgba(58,125,92,.85),0 0 0 6px rgba(111,191,152,.18)}
-.btn.g{color:#2F5E48;text-shadow:0 1px 0 rgba(255,255,255,.8);
-  background:
-    linear-gradient(115deg,rgba(255,255,255,.6) 0 18%,transparent 18% 44%,rgba(255,255,255,.35) 44% 66%,transparent 66%),
-    linear-gradient(135deg,#F4FAF7 0%,#DCEDE4 45%,#F1F8F4 100%);
-  box-shadow:inset 0 1px 0 #fff,inset 0 -10px 18px rgba(58,125,92,.12),0 10px 24px -14px rgba(58,125,92,.45)}
-.btn.g:hover{background:linear-gradient(115deg,rgba(255,255,255,.6) 0 18%,transparent 18% 44%,rgba(255,255,255,.35) 44% 66%,transparent 66%),linear-gradient(135deg,#F4FAF7 0%,#D2E8DC 45%,#F1F8F4 100%)}
-@media (prefers-reduced-motion:reduce){.btn.y::after{animation:none}}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.edge.live{animation:none}.btn,.btn .ar{transition:none}}
 </style>
-
-<script>document.documentElement.classList.add('js')</script>
-
 </head>
 <body>
 <header class="nav">
   <div class="wrap">
-    <a href="#top" class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5Z"/><path d="M6.5 11.6V16c0 1.3 2.5 2.6 5.5 2.6s5.5-1.3 5.5-2.6v-4.4"/><path d="M22 9.5V15"/></svg><span>SAT Studio</span></a>
-    <ul><li><a href="#product">Product</a></li><li><a href="#how">How it works</a></li><li id="navPrice" hidden><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul>
-    <a href="/" class="btn k">Open app</a>
+    <a href="#top" class="logo" aria-label="SAT Studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5Z"/><path d="M6.5 11.6V16c0 1.3 2.5 2.6 5.5 2.6s5.5-1.3 5.5-2.6v-4.4"/><path d="M22 9.5V15"/></svg><span>SAT Studio</span></a>
+    <ul><li><a href="#product" data-t="navProduct">Imkoniyatlar</a></li><li><a href="#how" data-t="navHow">Qanday ishlaydi</a></li><li><a href="#pricing" data-t="navPrice">Narxlar</a></li><li><a href="#faq" data-t="navFaq">Savollar</a></li></ul>
+    <div class="lang" role="group" aria-label="Til / Язык / Language"><button type="button" data-lang="uz">UZ</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
+    <a href="/" class="btn pri sm" data-t="openApp">Ilovani ochish</a>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero" id="hero">
+  <section class="hero">
     <div class="wrap">
-      <span class="tag mono">Adaptive Digital SAT practice</span>
-      <h1>SAT practice, built for students chasing a top score.</h1>
-      <p class="lede">Full Math and Reading &amp; Writing tests where Module 2 is built from your Module 1 answers, just like the real exam. Instant score report, graphing calculator and an AI tutor when you get stuck.</p>
-      <div class="ctas"><a href="/" class="btn y big">Start practicing</a><a href="#how" class="btn g big">See how it works</a></div>
-      <p class="proof">Free to start. No sign-up needed for your first test.</p>
-      <div class="stats sr io">
-        <div class="stat"><div class="v count" data-to="98">98</div><div class="k">questions on the full test</div></div>
-        <div class="stat"><div class="v"><span class="count" data-to="134">134</span>m</div><div class="k">total testing time</div></div>
-        <div class="stat"><div class="v count" data-to="4">4</div><div class="k">modules, two adaptive</div></div>
-        <div class="stat"><div class="v count" data-to="1600">1600</div><div class="k">top score on the scale</div></div>
+      <div>
+        <h1 data-t="h1" data-html>Haqiqiy SAT kabi test. <b>Birinchisi bepul.</b></h1>
+        <p class="lede" data-t="lede">To‘liq Matematika va O‘qish-yozish testlari: 2-modul 1-moduldagi javoblaringizdan tuziladi, xuddi haqiqiy Digital SAT’dagidek. Tugatgan zahoti 400–1600 ball va mavzular bo‘yicha tahlil.</p>
+        <div class="ctas"><a href="/" class="btn pri"><span data-t="ctaStart">Bepul testni boshlash</span> <span class="ar" aria-hidden="true">→</span></a><a href="#pricing" class="btn ghost" data-t="ctaPrice">Narxlarni ko‘rish</a></div>
+        <ul class="trust">
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span data-t="t1">Ro‘yxatdan o‘tish shart emas</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span data-t="t2">Bluebook formatida</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span data-t="t3">O‘zbekistonda yaratilgan</span></li>
+        </ul>
       </div>
+      <figure class="adapt" style="margin:0">
+        <h2 data-t="adH">2-modul sizga moslashadi</h2>
+        <p class="sub" data-t="adP">1-moduldagi natijangiz har bir mavzu bo‘yicha tekshiriladi.</p>
+        <div class="flow" aria-hidden="true">
+          <svg viewBox="0 0 600 230" preserveAspectRatio="none"><path class="edge live" d="M120 115 C 200 115, 220 115, 300 115"/><path class="edge live" d="M300 115 C 380 115, 400 62, 480 62"/><path class="edge" d="M300 115 C 380 115, 400 168, 480 168"/></svg>
+          <div class="node" style="left:19%;top:50%"><small data-t="m1">1-modul</small><span data-t="q22">22 savol</span></div>
+          <div class="node hub" style="left:50%;top:50%"><small data-t="ev">Natija</small>19 / 22</div>
+          <div class="node on" style="left:80%;top:27%"><small data-t="m2">2-modul</small><span data-t="hard">Qiyinroq</span></div>
+          <div class="node off" style="left:80%;top:73%"><small data-t="m2">2-modul</small><span data-t="easy">Osonroq</span></div>
+        </div>
+        <figcaption class="foot"><span data-t="adF">Haqiqiy SAT bilan bir xil tuzilma</span><span><span data-t="route">Yo‘nalish:</span> <b data-t="hard">Qiyinroq</b></span></figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="sec" id="product">
+  <section class="sec alt" id="product">
     <div class="wrap">
       <div class="sh">
-        <span class="mono sr">Product</span>
-        <h2 class="sr d1">One test. Two modules. <em>No surprises.</em></h2>
-        <p class="sr d2">The Digital SAT changes as you answer. SAT Studio follows the same rules, so test day feels like something you've already done.</p>
+        <h2 data-t="pH">Test kuni sizga tanish bo‘ladi.</h2>
+        <p data-t="pP">Digital SAT javoblaringizga qarab o‘zgaradi. SAT Studio ham shu qoidalar bilan ishlaydi: vaqt, savollar soni, kalkulyator va ekran haqiqiysiga o‘xshaydi.</p>
       </div>
-      <div class="grid">
-        <article class="card c7 sr">
-          <div><h3>Adaptive Module 2</h3><p>Your Module 1 answers are checked topic by topic, then routed to the harder or easier second module.</p></div>
-          <div class="flow">
-            <svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
-              <path class="edge live" d="M120 110 C 200 110, 220 110, 300 110"/><path class="edge live" d="M300 110 C 380 110, 400 60, 480 60"/><path class="edge" d="M300 110 C 380 110, 400 160, 480 160"/>
-            </svg>
-            <div class="node" style="left:20%;top:50%"><small>Module 1</small>22 questions</div>
-            <div class="node hub" style="left:50%;top:50%"><small>Evaluate</small>19 / 22</div>
-            <div class="node on" style="left:80%;top:27%"><small>Module 2</small>Harder</div>
-            <div class="node off" style="left:80%;top:73%"><small>Module 2</small>Easier</div>
-          </div>
-          <div class="cap"><span>Same structure as the real test</span><span>Route: harder</span></div>
+      <div class="feats">
+        <article class="feat c5">
+          <div><h3 data-t="f1H">Tushunarli ball hisoboti</h3><p data-t="f1P">Test tugashi bilan 400–1600 ball va qaysi mavzu bo‘shligi ko‘rinadi.</p></div>
+          <ul class="bars">
+            <li><span data-t="b1">Algebra</span><span class="t"><i style="width:92%"></i></span><em>92%</em></li>
+            <li><span data-t="b2">Murakkab matematika</span><span class="t"><i style="width:84%"></i></span><em>84%</em></li>
+            <li><span data-t="b3">Masala yechish</span><span class="t"><i style="width:80%"></i></span><em>80%</em></li>
+            <li><span data-t="b4">Geometriya</span><span class="t"><i style="width:67%"></i></span><em>67%</em></li>
+          </ul>
+          <div class="score"><span data-t="ex">Namuna:</span><span><span data-t="math">Matematika</span> <b>760</b></span><span><span data-t="rw">O‘qish-yozish</span> <b>680</b></span></div>
         </article>
-        <article class="card c5 sr d1 io">
-          <div><h3>Scores you can read</h3><p>A full 400–1600 report the moment you finish, broken down by topic.</p></div>
-          <div class="rows">
-            <div class="row">Algebra<span class="t"><i style="--w:92%"></i></span><em>92%</em></div>
-            <div class="row">Advanced math<span class="t"><i style="--w:84%"></i></span><em>84%</em></div>
-            <div class="row">Problem solving<span class="t"><i style="--w:80%"></i></span><em>80%</em></div>
-            <div class="row">Geometry &amp; trig<span class="t"><i style="--w:67%"></i></span><em>67%</em></div>
-            <div class="row">Craft &amp; structure<span class="t"><i style="--w:74%"></i></span><em>74%</em></div>
-          </div>
-          <div class="cap"><span>Example report</span><span>Math 760 · R&amp;W 680</span></div>
+        <article class="feat c7">
+          <div><h3 data-t="f2H">Grafik kalkulyator ichida</h3><p data-t="f2P">Grafikni chizing, kesishish nuqtasini toping va keyingi savolga o‘ting.</p></div>
+          <div class="calc"><canvas id="calc" aria-label="y = 3x + 7 grafigi y = 25 chizig‘ini x = 6 nuqtada kesadi"></canvas><div class="eq"><span>y = 3x + 7</span><span>y = 25</span></div></div>
         </article>
-        <article class="card c5 sr">
-          <div><h3>Graphing calculator, built in</h3><p>Graph it, find the intersection, move on.</p></div>
-          <div class="calc"><canvas id="calc" aria-label="Graph of y = 3x + 7 crossing y = 25 at x = 6"></canvas><div class="eq"><span>y = 3x + 7</span><span>y = 25</span></div></div>
+        <article class="feat c7">
+          <div><h3 data-t="f3H">To‘xtating va aynan o‘sha joydan davom eting</h3><p data-t="f3P">Test o‘rtasida saqlab chiqing: vaqt, javoblar va savol joyida qoladi.</p></div>
+          <ul class="resume">
+            <li><span data-t="r1">Amaliy test 4</span><span class="pb"><i style="width:64%"></i></span><em>63 / 98</em></li>
+            <li><span data-t="r2">O‘qish-yozish mashqi</span><span class="pb"><i style="width:30%"></i></span><em>6 / 20</em></li>
+            <li><span data-t="r3">Amaliy test 3</span><span class="pb"><i style="width:100%"></i></span><em>1440</em></li>
+          </ul>
         </article>
-        <article class="card c7 sr d1">
-          <div><h3>Stop anytime. Resume exactly there.</h3><p>Save and exit mid-test. Every attempt keeps its place, timer and answers.</p></div>
-          <div class="resume">
-            <div class="rz"><span>Practice Test 4</span><span class="pb"><i style="width:64%"></i></span><em>Q 63 / 98</em></div>
-            <div class="rz"><span>R&amp;W Drill · Transitions</span><span class="pb"><i style="width:30%"></i></span><em>Q 6 / 20</em></div>
-            <div class="rz"><span>Practice Test 3</span><span class="pb"><i style="width:100%"></i></span><em>1440</em></div>
-          </div>
-          <div class="cap"><span>History &amp; progress</span><span>3 attempts</span></div>
+        <article class="feat c5">
+          <div><h3 data-t="f4H">Ikki bo‘lim, bitta joyda</h3><p data-t="f4P">Matematika va O‘qish-yozish, haqiqiy testdagi barcha savol turlari bilan. Savollar ingliz tilida, xuddi imtihondagidek; ilova esa o‘zbek, rus yoki ingliz tilida.</p></div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="how" style="padding-top:0">
+  <section class="sec" id="how">
     <div class="wrap">
-      <div class="sh"><span class="mono sr">How it works</span><h2 class="sr d1">A practice test, <em>start to score.</em></h2></div>
-      <div class="sr io">
-        <div class="tl">
-          <div class="step"><span class="prog"></span><span class="when">00:00</span><h3>Module 1 starts</h3><p>22 Math questions, easy to hard, on a real timer.</p></div>
-          <div class="step"><span class="prog"></span><span class="when">35:00</span><h3>Answers evaluated</h3><p>Accuracy checked per topic, not just as one total.</p></div>
-          <div class="step"><span class="prog"></span><span class="when">35:01</span><h3>Module 2 built</h3><p>Harder or easier, routed by how you did.</p></div>
-          <div class="step"><span class="prog"></span><span class="when">70:00</span><h3>Score report</h3><p>400–1600 estimate with a topic breakdown.</p></div>
-        </div>
-      </div>
+      <div class="sh"><h2 data-t="hH">Matematika testi: boshidan ballgacha.</h2></div>
+      <ol class="tl">
+        <li><span class="when">00:00</span><h3 data-t="s1H">1-modul boshlanadi</h3><p data-t="s1P">22 ta savol, osondan qiyinga, haqiqiy taymer bilan.</p></li>
+        <li><span class="when">35:00</span><h3 data-t="s2H">Javoblar tekshiriladi</h3><p data-t="s2P">Har bir mavzu alohida baholanadi, faqat umumiy son emas.</p></li>
+        <li><span class="when">35:00</span><h3 data-t="s3H">2-modul tuziladi</h3><p data-t="s3P">Natijangizga qarab qiyinroq yoki osonroq.</p></li>
+        <li><span class="when">70:00</span><h3 data-t="s4H">Ball hisoboti</h3><p data-t="s4P">400–1600 oralig‘idagi ball va mavzular bo‘yicha tahlil.</p></li>
+      </ol>
+      <p class="tlnote" data-t="tlN">To‘liq SAT: 134 daqiqa test + 10 daqiqa tanaffus (O‘qish-yozish 64 daqiqa, Matematika 70 daqiqa).</p>
     </div>
   </section>
 
-  <section class="sec" id="pricing" style="padding-top:0" hidden>
+  <section class="sec alt" id="pricing">
     <div class="wrap">
-      <div class="sh"><span class="mono">Pricing</span><h2>Start free. <em>Go Pro when you're ready.</em></h2><p>A free account never expires: two full tests in each section, a Full SAT and daily drills. Pro opens everything, with one payment and no auto-renewal.</p></div>
-      <div class="pgrid" id="pgrid"></div>
+      <div class="sh"><h2 data-t="prH">Bepul boshlang. Tayyor bo‘lganda Pro oling.</h2><p data-t="prP">Bepul tarif muddatsiz. Pro bir martalik to‘lov: avtomatik yechib olinmaydi.</p></div>
+      <div class="plans" id="plans"></div>
       <p class="pnote" id="pnote"></p>
     </div>
   </section>
 
-  <section class="sec" id="faq" style="padding-top:0">
+  <section class="sec" id="faq">
     <div class="wrap faq">
-      <div class="sh" style="margin:0"><span class="mono">FAQ</span><h2>Questions, <em>answered.</em></h2></div>
+      <div class="sh"><h2 data-t="qH">Ko‘p beriladigan savollar</h2></div>
       <div>
-        <details open><summary>Is SAT Studio free?</summary><p>Yes, and you don't need an account to start. Open the app and practice; create a free account later to save your scores.</p></details>
-        <details><summary>Does it look like Bluebook?</summary><p>The test screen follows the same layout: timer, question navigator, mark for review and a built-in graphing calculator.</p></details>
-        <details><summary>How does the adaptive part work?</summary><p>After Module 1, the app checks how you did on each topic and builds a harder or easier Module 2, the same structure the real Digital SAT uses.</p></details>
-        <details><summary>Is Reading &amp; Writing included?</summary><p>Yes, in its own tab, with every question type from the real test.</p></details>
+        <details open><summary data-t="q1">SAT Studio bepulmi?</summary><p data-t="a1">Birinchi to‘liq testingiz oxirigacha bepul, ball bilan, ro‘yxatdan o‘tmasdan. Keyin testlarning 1-modulini, tezkor mashq, kalkulyator va lug‘atni bepul ishlatasiz. Barcha testlar, mashqlar, AI va 90 kunlik kurs Pro tarifida.</p></details>
+        <details><summary data-t="q2">Bluebook’ga o‘xshaydimi?</summary><p data-t="a2">Ha. Test ekrani o‘sha tartibda: taymer, savollar navigatori, “Mark for review” va grafik kalkulyator. Test tugmalari inglizcha, xuddi Bluebook’dagidek.</p></details>
+        <details><summary data-t="q3">Qanday to‘layman?</summary><p data-t="a3">Tarifni tanlang va summani Payme, Click, Uzum yoki istalgan bank ilovasidan ko‘rsatilgan kartaga o‘tkazing. Biz to‘lovni tekshirib, Pro’ni yoqamiz, odatda o‘sha kuni.</p></details>
+        <details><summary data-t="q4">Yana pul yechiladimi?</summary><p data-t="a4">Yo‘q. Siz bir marta belgilangan kunlar uchun to‘laysiz. Muddat tugaganda bepul tarifga qaytasiz, barcha ballar va tarix saqlanadi.</p></details>
+        <details><summary data-t="q5">Yoqmasa-chi?</summary><p data-t="a5">To‘lovdan keyin 7 kun ichida bizga yozing, pulni to‘liq qaytaramiz.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="wrap" id="start" style="padding-bottom:40px">
-    <div class="cta sr">
-      <div class="clouds" aria-hidden="true"><i></i><i></i></div>
-      <div class="inner">
-        <span class="mono">Free while we grow</span>
-        <h2>Sit your first test <em>tonight.</em></h2>
-        <p>No sign-up needed. Open the app, take a full adaptive test, and get your score breakdown the moment you finish.</p>
-        <a href="/" class="btn y">Start practicing</a>
-        <p class="by">Created by <em class="s">Xurshid Jo’rayev</em></p>
-      </div>
+  <section class="wrap" style="padding-bottom:56px">
+    <div class="cta">
+      <h2 data-t="cH">Birinchi testingizni bugun yeching.</h2>
+      <p data-t="cP">Ilovani oching, to‘liq moslashuvchan testni ishlang va ballingizni darhol ko‘ring. Ro‘yxatdan o‘tish shart emas.</p>
+      <a href="/" class="btn pri"><span data-t="ctaStart">Bepul testni boshlash</span> <span class="ar" aria-hidden="true">→</span></a>
     </div>
   </section>
 </main>
-<footer><div class="wrap"><span>© 2026 SAT Studio · Created by <b class="owner">Xurshid Jo’rayev</b> · Made in Uzbekistan</span><span>Not affiliated with College Board.</span></div></footer>
-
-<script>
-(function(){
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
-  function count(el, to, dur){ const st = performance.now(); (function f(n){ const k = clamp((n - st) / dur, 0, 1), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(f); })(st); }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
-    if (!reduce) e.target.querySelectorAll('.count').forEach(c => count(c, +c.dataset.to, 1600)); }), { threshold:.15 });
-  document.querySelectorAll('.sr, .io').forEach(el => io.observe(el));
-  /* calculator */
-  const cc = document.getElementById('calc'), g = cc.getContext('2d'); let gs = null;
-  (function calc(now){
-    const r = cc.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
-    if (cc.width !== Math.round(r.width * d)){ cc.width = r.width * d; cc.height = r.height * d; }
-    g.setTransform(d,0,0,d,0,0); const w = r.width, h = r.height, X = x => (x + 2) / 12 * w, Y = y => h - (y + 4) / 40 * h;
-    if (!gs && r.top < innerHeight && r.bottom > 0) gs = now;
-    const k = gs ? (reduce ? 1 : clamp((now - gs) / 1700, 0, 1)) : 0, xe = -2 + 12 * (1 - Math.pow(1 - k, 3));
-    g.clearRect(0,0,w,h); g.strokeStyle = 'rgba(20,22,26,.06)'; g.lineWidth = 1;
-    for (let x = -2; x <= 10; x++){ g.beginPath(); g.moveTo(X(x),0); g.lineTo(X(x),h); g.stroke(); }
-    for (let y = -4; y <= 36; y += 4){ g.beginPath(); g.moveTo(0,Y(y)); g.lineTo(w,Y(y)); g.stroke(); }
-    g.strokeStyle = 'rgba(20,22,26,.3)'; g.beginPath(); g.moveTo(X(0),0); g.lineTo(X(0),h); g.moveTo(0,Y(0)); g.lineTo(w,Y(0)); g.stroke();
-    g.strokeStyle = 'rgba(20,22,26,.45)'; g.setLineDash([4,5]); g.beginPath(); g.moveTo(0,Y(25)); g.lineTo(X(xe),Y(25)); g.stroke(); g.setLineDash([]);
-    g.strokeStyle = '#3A7D5C'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(X(-2),Y(1)); g.lineTo(X(xe),Y(3*xe+7)); g.stroke();
-    if (xe >= 6){ const p = 5 + Math.sin(now / 300) * 2; g.fillStyle = 'rgba(242,211,75,.35)'; g.beginPath(); g.arc(X(6),Y(25),p + 6,0,7); g.fill();
-      g.fillStyle = '#14161a'; g.beginPath(); g.arc(X(6),Y(25),4,0,7); g.fill(); g.font = '11px "Geist Mono", monospace'; g.fillText('(6, 25)', X(6) + 10, Y(25) + 18); }
-    requestAnimationFrame(calc);
-  })(performance.now());
-})();
-</script>
+<footer><div class="wrap"><span>© 2026 SAT Studio · <span data-t="by">Muallif</span> <b>Xurshid Jo’rayev</b> · <span data-t="made">O‘zbekistonda yaratilgan</span></span><span data-t="cb">College Board bilan bog‘liq emas.</span></div></footer>
 
 <script src="/config.js"></script>
 <script src="/track.js"></script>
 <script src="/plans.js"></script>
-<script>(function(){var C=window.SAT_CONFIG||{},P=window.SAT_PLANS;if(!P)return;
-var m=function(n){return Number(n).toLocaleString("en-US").replace(/,/g," ")};
-var per="month",free='<div class="pcard"><h3>Free</h3><div class="amt">0 <small>'+P.currency+'</small></div><div class="was"></div><ul class="pfeat"><li>Your first full test with its score</li><li>Module 1 of the practice tests</li><li>One Full SAT and Quick Practice</li></ul><a href="/" class="btn t">Start free <span>→</span></a></div>';
-function card(p){var pr=P.founding?p.price:p.list,off=p.vs?Math.round(100*(1-p.price/p.vs)):(P.founding&&p.list>p.price?Math.round(100*(1-p.price/p.list)):0),was=p.vs?m(p.vs):p.list;
-return '<div class="pcard'+(p.best?" best":"")+(p.gift?" gift":"")+'">'+(p.best?'<span class="tag">Most popular</span>':p.gift?'<span class="tag">New Year gift</span>':"")+'<h3>'+p.name+'</h3><div class="amt">'+m(pr)+' <small>'+P.currency+'</small></div><div class="was">'+(off?'<s>'+(p.vs?m(p.vs):m(p.list))+'</s><b>Save '+off+'%</b>':"")+'</div>'+(p.features?'<ul class="pfeat">'+p.features.map(function(f){return"<li>"+f+"</li>"}).join("")+'</ul>':'<p>'+(p.blurb||"")+'</p>')+'<a href="/" class="btn '+(p.best?"y":"t")+'">Get '+p.name+'</a></div>'}
-var top=Math.max.apply(null,P.plans.filter(function(p){return p.vs}).map(function(p){return Math.round(100*(1-p.price/p.vs))}).concat([0]));
-var g=P.plans.filter(function(p){return p.gift})[0],grid=document.getElementById("pgrid");
-var seg=document.createElement("div");seg.className="pseg";seg.setAttribute("role","tablist");seg.innerHTML='<button role="tab" data-per="month" aria-selected="true">Monthly</button><button role="tab" data-per="year" aria-selected="false">Annual'+(top?' <em>Save up to '+top+'%</em>':"")+'</button>';
-grid.parentNode.insertBefore(seg,grid);
-var gw=document.createElement("div");gw.className="pgift";gw.innerHTML=g?card(g):"";grid.parentNode.insertBefore(gw,grid);
-function draw(){grid.innerHTML=free+P.plans.filter(function(p){return p.period===per}).map(card).join("");[].forEach.call(seg.querySelectorAll("button"),function(b){b.setAttribute("aria-selected",String(b.dataset.per===per))})}
-seg.onclick=function(e){var b=e.target.closest("button");if(!b)return;per=b.dataset.per;draw()};draw();
-document.getElementById("pnote").textContent=(C.billing?"":"Free during launch: everything is open to everyone right now. These are the prices for when Pro opens. ")+(P.founding?P.foundingNote+". ":"")+"Pay from Payme, Click, Uzum or any bank app."+(P.guaranteeDays?" "+P.guaranteeDays+"-day money-back promise.":"");
-document.getElementById("pricing").hidden=false;document.getElementById("navPrice").hidden=false})();</script>
-<script>/* Seasonal snowfall: decoration only. Off for reduced-motion, hidden during tests. */
-(function(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-var c=document.createElement("canvas");c.setAttribute("aria-hidden","true");c.style.cssText="position:fixed;inset:0;width:100%;height:100%;z-index:80;pointer-events:none";document.body.appendChild(c);
-var x=c.getContext("2d"),W,H,d=Math.min(devicePixelRatio||1,2),F=[],t=0,last=0;
-function mk(a){return{x:Math.random()*W,y:a?Math.random()*H:-10,r:.7+Math.random()*1.9,v:.35+Math.random()*.9,p:Math.random()*6.28,s:.4+Math.random()*.8}}
-function size(){W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);var n=Math.round(Math.min(120,W*H/13000));while(F.length<n)F.push(mk(1));F.length=n}
-var dark=function(){return getComputedStyle(document.body).backgroundColor.replace(/[^\d,]/g,"").split(",").slice(0,3).reduce(function(a,b){return a+ +b},0)<384};
-var col="255,255,255",inTest=false;
-setInterval(function(){inTest=!!document.querySelector(".tbar");c.style.display=inTest?"none":"block";col=dark()?"255,255,255":"120,150,190"},700);
-function tick(ts){var dt=Math.min(40,ts-last||16);last=ts;t+=dt/1e3;if(!inTest){x.clearRect(0,0,W,H);for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v*dt*.096;f.x+=Math.sin(t*f.s+f.p)*.35;if(f.y>H+6){F[i]=mk(0);continue}x.fillStyle="rgba("+col+","+(.35+f.r/4)+")";x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}}requestAnimationFrame(tick)}
-addEventListener("resize",size);size();requestAnimationFrame(tick)}catch(e){}})();
+<script>
+(function(){
+"use strict";
+var T={
+uz:{},
+ru:{navProduct:"Возможности",navHow:"Как это работает",navPrice:"Цены",navFaq:"Вопросы",openApp:"Открыть приложение",
+h1:"Тест как настоящий SAT. <b>Первый бесплатно.</b>",lede:"Полные тесты по математике и Reading & Writing: второй модуль строится по вашим ответам в первом, как на настоящем Digital SAT. Сразу после теста — балл 400–1600 и разбор по темам.",
+ctaStart:"Начать бесплатный тест",ctaPrice:"Посмотреть цены",t1:"Без регистрации",t2:"В формате Bluebook",t3:"Сделано в Узбекистане",
+adH:"Второй модуль подстраивается под вас",adP:"Результат первого модуля проверяется по каждой теме.",m1:"Модуль 1",q22:"22 вопроса",ev:"Результат",m2:"Модуль 2",hard:"Сложнее",easy:"Проще",adF:"Та же структура, что на настоящем SAT",route:"Маршрут:",
+pH:"День экзамена покажется знакомым.",pP:"Digital SAT меняется в зависимости от ваших ответов. SAT Studio работает по тем же правилам: время, число вопросов, калькулятор и экран как на настоящем тесте.",
+f1H:"Понятный отчёт о баллах",f1P:"Сразу после теста — балл 400–1600 и темы, которые стоит подтянуть.",b1:"Алгебра",b2:"Продвинутая математика",b3:"Решение задач",b4:"Геометрия",ex:"Пример:",math:"Математика",rw:"Reading & Writing",
+f2H:"Графический калькулятор внутри",f2P:"Постройте график, найдите точку пересечения и переходите к следующему вопросу.",
+f3H:"Остановитесь и продолжите с того же места",f3P:"Сохраните и выйдите посреди теста: время, ответы и вопрос останутся на месте.",r1:"Практический тест 4",r2:"Упражнение Reading & Writing",r3:"Практический тест 3",
+f4H:"Два раздела в одном месте",f4P:"Математика и Reading & Writing со всеми типами вопросов настоящего теста. Вопросы на английском, как на экзамене; приложение — на узбекском, русском или английском.",
+hH:"Тест по математике: от начала до балла.",s1H:"Начинается модуль 1",s1P:"22 вопроса от простых к сложным, с настоящим таймером.",s2H:"Ответы проверяются",s2P:"Каждая тема оценивается отдельно, а не только общий итог.",s3H:"Строится модуль 2",s3P:"Сложнее или проще — по вашему результату.",s4H:"Отчёт о баллах",s4P:"Балл 400–1600 и разбор по темам.",
+tlN:"Полный SAT: 134 минуты теста + 10 минут перерыва (Reading & Writing 64 минуты, математика 70 минут).",
+prH:"Начните бесплатно. Берите Pro, когда будете готовы.",prP:"Бесплатный тариф без срока. Pro — разовый платёж, без автосписаний.",
+qH:"Частые вопросы",q1:"SAT Studio бесплатный?",a1:"Первый полный тест бесплатно до конца, с баллом и без регистрации. Дальше бесплатно: первый модуль тестов, быстрая практика, калькулятор и словарь. Все тесты, упражнения, AI и 90-дневный курс — в Pro.",
+q2:"Похоже на Bluebook?",a2:"Да. Экран теста устроен так же: таймер, навигатор вопросов, «Mark for review» и графический калькулятор. Кнопки теста на английском, как в Bluebook.",
+q3:"Как оплатить?",a3:"Выберите тариф и переведите сумму на указанную карту через Payme, Click, Uzum или любое банковское приложение. Мы проверим перевод и включим Pro, обычно в тот же день.",
+q4:"Будут ли повторные списания?",a4:"Нет. Вы платите один раз за фиксированное число дней. Когда они закончатся, вы вернётесь на бесплатный тариф, все баллы и история сохранятся.",
+q5:"А если не понравится?",a5:"Напишите нам в течение 7 дней после оплаты, и мы вернём деньги полностью.",
+cH:"Решите свой первый тест сегодня.",cP:"Откройте приложение, пройдите полный адаптивный тест и сразу увидите свой балл. Регистрация не нужна.",
+by:"Автор",made:"Сделано в Узбекистане",cb:"Не связано с College Board."},
+en:{navProduct:"Product",navHow:"How it works",navPrice:"Pricing",navFaq:"FAQ",openApp:"Open the app",
+h1:"A test that works like the real SAT. <b>Your first one is free.</b>",lede:"Full Math and Reading & Writing tests where Module 2 is built from your Module 1 answers, just like the real Digital SAT. A 400–1600 score and a topic breakdown the moment you finish.",
+ctaStart:"Start the free test",ctaPrice:"See prices",t1:"No sign-up needed",t2:"Bluebook format",t3:"Made in Uzbekistan",
+adH:"Module 2 adapts to you",adP:"Your Module 1 result is checked topic by topic.",m1:"Module 1",q22:"22 questions",ev:"Result",m2:"Module 2",hard:"Harder",easy:"Easier",adF:"Same structure as the real SAT",route:"Route:",
+pH:"Test day will feel familiar.",pP:"The Digital SAT changes as you answer. SAT Studio follows the same rules: timing, question counts, calculator and screen all match the real thing.",
+f1H:"A score report you can read",f1P:"A 400–1600 score and your weakest topics, the moment you finish.",b1:"Algebra",b2:"Advanced math",b3:"Problem solving",b4:"Geometry",ex:"Example:",math:"Math",rw:"Reading & Writing",
+f2H:"Graphing calculator, built in",f2P:"Graph it, find the intersection, move on to the next question.",
+f3H:"Stop anytime. Resume exactly there.",f3P:"Save and exit mid-test: your timer, answers and place stay put.",r1:"Practice Test 4",r2:"Reading & Writing drill",r3:"Practice Test 3",
+f4H:"Both sections in one place",f4P:"Math and Reading & Writing, with every question type from the real test. Questions are in English, like the exam; the app speaks Uzbek, Russian or English.",
+hH:"A Math test, start to score.",s1H:"Module 1 starts",s1P:"22 questions, easy to hard, on a real timer.",s2H:"Answers checked",s2P:"Every topic is scored on its own, not just one total.",s3H:"Module 2 built",s3P:"Harder or easier, depending on how you did.",s4H:"Score report",s4P:"A 400–1600 score with a topic breakdown.",
+tlN:"Full SAT: 134 minutes of testing + a 10-minute break (Reading & Writing 64 minutes, Math 70 minutes).",
+prH:"Start free. Go Pro when you're ready.",prP:"The free plan never expires. Pro is one payment with no auto-renewal.",
+qH:"Questions",q1:"Is SAT Studio free?",a1:"Your first full test is free to the end, score included, with no sign-up. After that, Module 1 of the tests, Quick Practice, the calculator and the word bank stay free. Every test, drills, AI and the 90-Day Course are Pro.",
+q2:"Does it look like Bluebook?",a2:"Yes. The test screen has the same layout: timer, question navigator, Mark for review and a graphing calculator. Test buttons are in English, as in Bluebook.",
+q3:"How do I pay?",a3:"Choose a plan and send the amount to the card shown, from Payme, Click, Uzum or any bank app. We check the transfer and switch Pro on, usually the same day.",
+q4:"Will I be charged again?",a4:"No. You pay once for a fixed number of days. When they run out you go back to the free plan and keep all your scores and history.",
+q5:"What if it's not for me?",a5:"Message us within 7 days of paying and we return the full amount.",
+cH:"Sit your first test tonight.",cP:"Open the app, take a full adaptive test and see your score the moment you finish. No sign-up needed.",
+by:"Created by",made:"Made in Uzbekistan",cb:"Not affiliated with College Board."}};
+/* Plan text, per language. Facts come from plans.js. */
+var PT={
+uz:{free:"Bepul",freeAmt:"0",forever:"Muddatsiz",fr:["Birinchi to‘liq test, ball bilan","Keyin testlarning 1-moduli","Tezkor mashq, kalkulyator, lug‘at"],frNo:["Mashqlar, AI va 90 kunlik kurs"],startFree:"Bepul boshlash",
+days:function(d){return d+" kun Pro"},perMonth:function(m){return "oyiga "+m},get:function(n){return /paket/i.test(n)?n.replace(/i$/,"")+"ini olish":n+" tarifini olish"},gift:"Yangi yil sovg‘asi",giftName:"Sovg‘a paketi",
+f:{"All full tests and Full SATs":"Barcha to‘liq testlar va Full SAT’lar","Unlimited drills":"Cheksiz mashqlar","AI tutor: 50 answers a day":"AI repetitor: kuniga 50 ta javob"},
+giftF:["90 kun to‘liq Pro","Barcha testlar va mashqlar","O‘quvchiga Yangi yil sovg‘asi"],
+note:function(tg){return "To‘lov karta o‘tkazmasi orqali (Payme, Click, Uzum yoki istalgan bank ilovasi), odatda o‘sha kuni tasdiqlanadi. 90 kunlik kurs va ko‘proq AI bilan boshqa tariflar ilovada."+(tg?" Savollar: ":"")}},
+ru:{free:"Бесплатно",freeAmt:"0",forever:"Без срока",fr:["Первый полный тест с баллом","Затем первый модуль тестов","Быстрая практика, калькулятор, словарь"],frNo:["Упражнения, AI и 90-дневный курс"],startFree:"Начать бесплатно",
+days:function(d){return d+" дней Pro"},perMonth:function(m){return m+" в месяц"},get:function(n){return "Взять "+n.toLowerCase().replace(/^подарочный/,"подарочный")},gift:"Новогодний подарок",giftName:"Подарочный пакет",
+f:{"All full tests and Full SATs":"Все полные тесты и Full SAT","Unlimited drills":"Безлимитные упражнения","AI tutor: 50 answers a day":"AI-репетитор: 50 ответов в день"},
+giftF:["90 дней полного Pro","Все тесты и упражнения","Новогодний подарок ученику"],
+note:function(tg){return "Оплата переводом на карту (Payme, Click, Uzum или любое банковское приложение), обычно подтверждаем в тот же день. Другие тарифы — с 90-дневным курсом и большим лимитом AI — в приложении."+(tg?" Вопросы: ":"")}},
+en:{free:"Free",freeAmt:"0",forever:"No time limit",fr:["Your first full test, with its score","Then Module 1 of the tests","Quick Practice, calculator, word bank"],frNo:["Drills, AI and the 90-Day Course"],startFree:"Start free",
+days:function(d){return d+" days of Pro"},perMonth:function(m){return m+" a month"},get:function(n){return "Get "+n},gift:"New Year gift",giftName:"Gift pack",
+f:{},giftF:["90 days of full Pro","Every test and drill","A New Year gift for a student"],
+note:function(tg){return "Pay by card transfer (Payme, Click, Uzum or any bank app); we usually confirm the same day. More plans, with the 90-Day Course and more AI, are in the app."+(tg?" Questions: ":"")}}};
+
+var lang="uz";try{var s=localStorage.getItem("satstudio_lang");if(s==="ru"||s==="en"||s==="uz")lang=s}catch(e){}
+function apply(){
+  document.documentElement.lang=lang;
+  var d=T[lang];
+  [].forEach.call(document.querySelectorAll("[data-t]"),function(el){
+    if(!el.hasAttribute("data-uz"))el.setAttribute("data-uz",el.hasAttribute("data-html")?el.innerHTML:el.textContent);
+    var v=lang==="uz"?el.getAttribute("data-uz"):d[el.getAttribute("data-t")];
+    if(v==null)v=el.getAttribute("data-uz");
+    if(el.hasAttribute("data-html"))el.innerHTML=v;else el.textContent=v;
+  });
+  [].forEach.call(document.querySelectorAll("[data-lang]"),function(b){b.setAttribute("aria-pressed",String(b.dataset.lang===lang))});
+  drawPlans();
+}
+[].forEach.call(document.querySelectorAll("[data-lang]"),function(b){b.addEventListener("click",function(){lang=b.dataset.lang;try{localStorage.setItem("satstudio_lang",lang)}catch(e){}apply()})});
+
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function drawPlans(){
+  var P=window.SAT_PLANS,C=window.SAT_CONFIG||{},box=document.getElementById("plans");if(!P||!box)return;
+  var L=PT[lang],cur=lang==="ru"?"сум":P.currency;
+  var m=function(n){return Number(n).toLocaleString("en-US").replace(/,/g," ")};
+  var li=function(a,cls){return a.map(function(t){return'<li'+(cls?' class="'+cls+'"':'')+'>'+esc(t)+'</li>'}).join("")};
+  var free='<article class="plan"><h3>'+esc(L.free)+'</h3><div class="amt">0 <small>'+esc(cur)+'</small></div><div class="per">'+esc(L.forever)+'</div><ul>'+li(L.fr)+li(L.frNo,"no")+'</ul><a href="/" class="btn dark">'+esc(L.startFree)+'</a></article>';
+  var start=P.plans.filter(function(p){return p.period==="month"}).sort(function(a,b){return a.price-b.price})[0];
+  var gift=P.plans.filter(function(p){return p.gift})[0];
+  var price=function(p){return P.founding?p.price:p.list};
+  var card=function(p,isGift){
+    var pr=price(p),name=isGift?L.giftName:p.name,days=Math.round((p.months||1)*30),feats=isGift?L.giftF:(p.features||[]).map(function(f){return L.f[f]||f});
+    var per=L.days(days)+(p.months>1?" · "+L.perMonth(m(Math.round(pr/p.months/1000)*1000)+" "+cur):"");
+    return '<article class="plan'+(isGift?" gift":"")+'">'+(isGift?'<span class="badge">'+esc(L.gift)+'</span>':'')+'<h3>'+esc(name)+'</h3><div class="amt">'+m(pr)+' <small>'+esc(cur)+'</small></div><div class="per">'+esc(per)+'</div><ul>'+li(feats)+'</ul><a href="/" class="btn pri">'+esc(L.get(name))+'</a></article>';
+  };
+  box.innerHTML=free+(start?card(start,false):"")+(gift?card(gift,true):"");
+  var tg=C.pay&&C.pay.telegram,note=document.getElementById("pnote");
+  note.textContent=L.note(tg);
+  if(tg){var a=document.createElement("a");a.href="https://t.me/"+encodeURIComponent(tg);a.target="_blank";a.rel="noopener";a.textContent="Telegram @"+tg;note.appendChild(a)}
+}
+apply();
+
+/* calculator illustration: draws once when visible */
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var cc=document.getElementById("calc"),g=cc.getContext("2d"),gs=null,done=false;
+function calc(now){
+  var r=cc.getBoundingClientRect(),dp=Math.min(devicePixelRatio||1,2);
+  if(cc.width!==Math.round(r.width*dp)){cc.width=Math.round(r.width*dp);cc.height=Math.round(r.height*dp)}
+  g.setTransform(dp,0,0,dp,0,0);var w=r.width,h=r.height,X=function(x){return(x+2)/12*w},Y=function(y){return h-(y+4)/40*h};
+  if(!gs&&r.top<innerHeight&&r.bottom>0)gs=now;
+  var k=gs?(reduce?1:Math.max(0,Math.min(1,(now-gs)/1500))):0,xe=-2+12*(1-Math.pow(1-k,3));
+  g.clearRect(0,0,w,h);g.strokeStyle="rgba(29,29,31,.07)";g.lineWidth=1;
+  for(var x=-2;x<=10;x++){g.beginPath();g.moveTo(X(x),0);g.lineTo(X(x),h);g.stroke()}
+  for(var y=-4;y<=36;y+=4){g.beginPath();g.moveTo(0,Y(y));g.lineTo(w,Y(y));g.stroke()}
+  g.strokeStyle="rgba(29,29,31,.35)";g.beginPath();g.moveTo(X(0),0);g.lineTo(X(0),h);g.moveTo(0,Y(0));g.lineTo(w,Y(0));g.stroke();
+  g.strokeStyle="rgba(29,29,31,.5)";g.setLineDash([4,5]);g.beginPath();g.moveTo(0,Y(25));g.lineTo(X(xe),Y(25));g.stroke();g.setLineDash([]);
+  g.strokeStyle="#2E7A55";g.lineWidth=2.6;g.beginPath();g.moveTo(X(-2),Y(1));g.lineTo(X(xe),Y(3*xe+7));g.stroke();
+  if(xe>=6){g.fillStyle="rgba(232,197,106,.45)";g.beginPath();g.arc(X(6),Y(25),9,0,7);g.fill();g.fillStyle="#0F2A20";g.beginPath();g.arc(X(6),Y(25),4.5,0,7);g.fill();g.font='600 13px "Inter Tight", sans-serif';g.fillText("(6, 25)",X(6)+12,Y(25)+20)}
+  if(k<1)requestAnimationFrame(calc);else done=true;
+}
+requestAnimationFrame(calc);
+addEventListener("scroll",function(){if(!done&&!gs)requestAnimationFrame(calc)},{passive:true});
+addEventListener("resize",function(){done=false;gs=gs||performance.now();requestAnimationFrame(calc)});
+
+/* seasonal snow: behind content, white on green, lighter on phones, paused when hidden; off for reduced motion */
+if(!reduce){try{
+  var c=document.createElement("canvas");c.id="snow";c.setAttribute("aria-hidden","true");document.body.insertBefore(c,document.body.firstChild);
+  var x2=c.getContext("2d"),W,H,dd=Math.min(devicePixelRatio||1,2),F=[],t=0,last=0,run=true;
+  var mk=function(a){return{x:Math.random()*W,y:a?Math.random()*H:-10,r:.7+Math.random()*1.7,v:.3+Math.random()*.8,p:Math.random()*6.28,s:.4+Math.random()*.8}};
+  var size=function(){W=innerWidth;H=innerHeight;c.width=W*dd;c.height=H*dd;x2.setTransform(dd,0,0,dd,0,0);var n=Math.round(Math.min(W<700?40:90,W*H/16000));while(F.length<n)F.push(mk(1));F.length=n};
+  var tick=function(ts){if(!run){last=0;return}var dt=Math.min(40,ts-last||16);last=ts;t+=dt/1e3;x2.clearRect(0,0,W,H);for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v*dt*.09;f.x+=Math.sin(t*f.s+f.p)*.3;if(f.y>H+6){F[i]=mk(0);continue}x2.fillStyle="rgba(255,255,255,"+(.25+f.r/5)+")";x2.beginPath();x2.arc(f.x,f.y,f.r,0,6.283);x2.fill()}requestAnimationFrame(tick)};
+  addEventListener("resize",size);size();requestAnimationFrame(tick);
+  document.addEventListener("visibilitychange",function(){run=!document.hidden;if(run)requestAnimationFrame(tick)});
+}catch(e){}}
+})();
 </script>
 </body>
 </html>
