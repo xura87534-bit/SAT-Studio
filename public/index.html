@@ -277,7 +277,7 @@ p{margin:0 0 10px}
 .tmain{flex:1;width:100%}
 
 /* Sheet */
-.overlay{position:fixed;inset:0;background:rgba(3,5,12,.7);display:grid;place-items:center;padding:20px;z-index:50}
+.overlay{position:fixed;inset:0;background:rgba(3,5,12,.7);display:grid;place-items:center;padding:20px;z-index:50;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .sheet{background:var(--surface);border-radius:24px;padding:26px;max-width:460px;width:100%;border:1px solid var(--line)}
 .sheet h2{margin-bottom:6px}
 .specs{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
