@@ -137,11 +137,11 @@ function css() {
 .blsteps b{display:block}.blsteps span{color:var(--muted);font-size:.92rem}
 .blcard{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface2);border-radius:12px;padding:10px 12px;margin-top:8px}
 .blcard code{font:600 1.05rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;flex:1;min-width:0;overflow-wrap:anywhere;user-select:all}
-.blapps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.blapp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;border:0;border-radius:14px;color:#fff!important;-webkit-text-fill-color:#fff;font:700 1.02rem var(--ui);letter-spacing:.01em;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .12s}
-.blapp:active{transform:scale(.96)}.blapp small{font:500 .68rem var(--ui);opacity:.9;color:#fff}
+.blapps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.blapp{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.blapp img{width:100%;max-width:92px;aspect-ratio:1;height:auto;border-radius:22%;box-shadow:0 3px 10px rgba(0,0,0,.22);transition:transform .12s}
+.blapp:active img{transform:scale(.94)}.blapp small{font:600 .78rem var(--ui);color:var(--muted)}
 .blamt code{white-space:nowrap;flex:1 0 auto;min-width:max-content}
-.blapp.payme{background:#00B2B8}.blapp.click{background:#0081FF}.blapp.uzum{background:#7000FF}
 .blhint{font-size:.86rem;color:var(--ok,#3fb950);min-height:1.2em;margin:6px 0 0}
 .blin{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:500 16px var(--ui);margin-top:8px}
 .blmsg{min-height:1.3em;font-size:.88rem;color:var(--bad);margin:8px 0 0}
@@ -406,7 +406,7 @@ async function buy(code) {
     <li><div><b>Send ${money(pr)}</b><span>From Payme, Click, Uzum or any bank app.</span>
       <div class="blcard blamt"><code>${esc(money(pr))}</code><button class="btn sm ghost" id="blAmt">${L2("Nusxalash", "Copy")}</button></div>
       ${CARDS.map((c, i) => `<div class="blcard"><code>${esc(c.card)}</code><button class="btn sm ghost" data-copy="${i}">Copy</button></div>${c.name ? `<span>Card holder: <b style="display:inline;color:var(--ink)">${esc(c.name)}</b>. Check the name before you confirm.</span>` : ""}`).join("")}
-      ${CARDS.length ? `<div class="blapps">${APPS.map((a, i) => `<button class="blapp ${a.k}" data-app="${i}" aria-label="${esc(a.n)}">${esc(a.n)}<small>${L2("ochish", "open")}</small></button>`).join("")}</div><p class="blhint" id="blHint" role="status" aria-live="polite"></p>` : ""}
+      ${CARDS.length ? `<div class="blapps">${APPS.map((a, i) => `<button class="blapp" data-app="${i}" aria-label="${esc(a.n)}"><img src="/icons/pay-${a.k}.png" alt="${esc(a.n)}" width="120" height="120"><small>${L2("ochish", "open")}</small></button>`).join("")}</div><p class="blhint" id="blHint" role="status" aria-live="polite"></p>` : ""}
       ${PAY.link ? `<div style="margin-top:8px"><a class="btn sm" href="${esc(PAY.link)}" target="_blank" rel="noopener">Open payment page</a></div>` : ""}</div></li>
     ${PAY.telegram ? `<li><div><b>Send us the receipt</b><span>A screenshot on Telegram lets us find your transfer in minutes.</span><div style="margin-top:8px">${tgBtn("Open Telegram", "sm ghost", receipt)}</div></div></li>` : ""}
     <li><div><b>Tell us you've paid</b><span>${L2("Pulni o‘tkazgandan keyin to‘ldiring. Biz o‘tkazmani shu ma’lumotlar bo‘yicha topamiz.", "Fill this in after the transfer. We find your payment by these details.")}</span>
