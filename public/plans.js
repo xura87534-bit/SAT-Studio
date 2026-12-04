@@ -19,7 +19,7 @@ window.SAT_PLANS = {
     { code: "gift", period: "gift", months: 3, name: "Sovg'a paketi", price: 149000, list: 149000, gift: true, blurb: "90 days of full Pro, as a New Year gift for a student." },
   ],
   /* Money-back promise shown on the Billing page. Set to 0 to remove it. */
-  guaranteeDays: 7,
+  guaranteeDays: 0,
   /* What a free account gets. */
   free: {
     full: ["pt1", "pt2", "rw1", "rw2"], // full tests open to everyone (retakes allowed)
