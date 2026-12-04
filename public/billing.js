@@ -11,7 +11,7 @@ if (!P) return;
 const F = P.free, PAY = CFG.pay || {};
 /* Several cards: put them in PAY_CARD separated by "|" and the holder names in PAY_NAME in the same order. */
 const CARDS = (() => { const cs = String(PAY.card || "").split("|").map(x => x.trim()).filter(Boolean), ns = String(PAY.name || "").split("|").map(x => x.trim()); return cs.map((c, i) => ({ card: c, name: ns[i] || ns[0] || "" })); })();
-const APPS = [{ k: "payme", n: "Payme", url: "https://payme.uz/" }, { k: "click", n: "Click", url: "https://my.click.uz/" }, { k: "uzum", n: "Uzum", url: "https://uzumbank.uz/" }];
+const APPS = [{ k: "payme", n: "Payme", url: "https://payme.uz/" }, { k: "click", n: "Click", url: "https://my.click.uz/" }, { k: "uzum", n: "Uzum", url: "https://uzumbank.uz/" }, { k: "ipak", n: "Ipak Yo‘li", url: "https://ipakyulibank.uz/" }];
 const CACHE = "satstudio_plan";
 const S = { until: 0, admin: false, last: null, loaded: false, dbOk: null };
 try { const c = JSON.parse(localStorage.getItem(CACHE) || "null"); if (c) { S.until = +c.until || 0; S.admin = !!c.admin; } } catch (e) { }
@@ -137,7 +137,7 @@ function css() {
 .blsteps b{display:block}.blsteps span{color:var(--muted);font-size:.92rem}
 .blcard{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface2);border-radius:12px;padding:10px 12px;margin-top:8px}
 .blcard code{font:600 1.05rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;flex:1;min-width:0;overflow-wrap:anywhere;user-select:all}
-.blapps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.blapps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
 .blapp{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .blapp img{width:100%;max-width:92px;aspect-ratio:1;height:auto;border-radius:22%;box-shadow:0 3px 10px rgba(0,0,0,.22);transition:transform .12s}
 .blapp:active img{transform:scale(.94)}.blapp small{font:600 .78rem var(--ui);color:var(--muted)}
@@ -403,7 +403,7 @@ async function buy(code) {
   const receipt = `SAT Studio Pro: ${p.name}, ${money(pr)}.${email ? " Account: " + email : ""}`;
   sheet(`<span class="chip">${esc(p.name)} · ${daysOf(p)} days</span><h2 id="shT" style="margin-top:12px">Pay ${money(pr)}</h2>
   <ol class="blsteps">
-    <li><div><b>Send ${money(pr)}</b><span>From Payme, Click, Uzum or any bank app.</span>
+    <li><div><b>Send ${money(pr)}</b><span>${L2("Payme, Click, Uzum, Ipak Yo‘li yoki istalgan bank ilovasidan.", "From Payme, Click, Uzum, Ipak Yo‘li or any bank app.")}</span>
       <div class="blcard blamt"><code>${esc(money(pr))}</code><button class="btn sm ghost" id="blAmt">${L2("Nusxalash", "Copy")}</button></div>
       ${CARDS.map((c, i) => `<div class="blcard"><code>${esc(c.card)}</code><button class="btn sm ghost" data-copy="${i}">Copy</button></div>${c.name ? `<span>Card holder: <b style="display:inline;color:var(--ink)">${esc(c.name)}</b>. Check the name before you confirm.</span>` : ""}`).join("")}
       ${CARDS.length ? `<div class="blapps">${APPS.map((a, i) => `<button class="blapp" data-app="${i}" aria-label="${esc(a.n)}"><img src="/icons/pay-${a.k}.png" alt="${esc(a.n)}" width="120" height="120"><small>${L2("ochish", "open")}</small></button>`).join("")}</div><p class="blhint" id="blHint" role="status" aria-live="polite"></p>` : ""}
