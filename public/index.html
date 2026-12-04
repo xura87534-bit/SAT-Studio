@@ -6724,14 +6724,38 @@ function dgResult(res,fresh){
     <div class="actions" style="margin-top:12px">${window.BILL?`<button class="btn" data-dgpro>${UZ("Pro’ni ko‘rish","See Pro")}</button>`:""}${P&&P.hasBackend&&!signed?`<button class="btn ghost" data-dgsave>${UZ("Ballimni saqlash (bepul)","Save my score (free)")}</button>`:""}<button class="btn ghost" data-dgfull>${UZ("Bepul to‘liq testni topshirish","Take the free full test")}</button></div></section>
    ${S?`<section class="card"><details><summary><b>${UZ("Javoblarni ko‘rish","Review answers")}</b></summary>${S.qs.map((q,i)=>{const ok=S.ans[i]===q.a;return `<div class="dgrev"><p><b>${i+1}. ${ok?"✓":"✗"}</b> ${q.sub==="rw"?UZ("To‘g‘ri javob","Correct answer"):UZ("To‘g‘ri javob","Correct answer")}: ${"ABCD"[q.a]}${ok?"":` · ${UZ("sizniki","yours")}: ${"ABCD"[S.ans[i]]}`}</p><p class="fine">${q.sub==="rw"?rich(q.e):safeMath(q.e)}</p></div>`}).join("")}</details></section>`:""}
    <div style="text-align:center"><button class="btn link" data-dgagain>${UZ("Yana bir marta","Try again")}</button></div></div></div>`);
-  if(fresh)animateGauges();
+  if(fresh){animateGauges();setTimeout(()=>dgOffer(res),700)}
   const pr=$("[data-dgpro]");if(pr)pr.onclick=()=>go("billing");
   const sv=$("[data-dgsave]");if(sv)sv.onclick=()=>P.signIn();
   $("[data-dgfull]").onclick=()=>openSheet(LIBID.sat1?"sat1":"pt1");
   $("[data-dgagain]").onclick=dgStart;
   bindCommon();
 }
-const DG_CSS=document.createElement("style");DG_CSS.textContent=`.dg .dgpsg{background:rgba(127,127,127,.08);border-radius:12px;padding:14px 16px;margin-bottom:14px;line-height:1.6}.dg .qpq{margin:0 0 14px}.dg .qpc[aria-pressed="true"]{font-weight:600}.dg .dgrev{border-top:1px solid rgba(127,127,127,.2);padding:10px 0}.dg .duo{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.dg .duo .gauge{max-width:220px}`;document.head.appendChild(DG_CSS);
+/* At the end of the quick score: sign up and the offers in one pop-up. The X closes it and leaves the score page. */
+function dgOffer(res){
+  if(view!=="diag")return;
+  const P=window.SAT_PLATFORM,signed=!!(P&&P.signedIn),canSign=!!(P&&P.hasBackend&&!signed);
+  const plans=((window.SAT_PLANS||{}).plans||[]).filter(x=>x.period==="month");
+  const som=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" so‘m";
+  if(!canSign&&!(window.BILL&&plans.length))return;
+  closeSheet();
+  const ov=document.createElement("div");ov.className="overlay";ov.id="ov";
+  ov.innerHTML=`<div class="sheet dgpop" role="dialog" aria-modal="true" aria-labelledby="shT"><button class="dgx" data-dgx aria-label="${UZ("Yopish","Close")}">×</button>
+   <span class="chip">${UZ("Taxminiy ball","Estimated score")}: ${res.total}</span>
+   <h2 id="shT" style="margin-top:12px">${canSign?UZ("Ballingizni saqlang va oshiring","Save your score and raise it"):UZ("Ballingizni oshiring","Raise your score")}</h2>
+   ${canSign?`<p class="muted">${UZ("Bepul ro‘yxatdan o‘ting: ballingiz saqlanadi va keyingi testlarda o‘sishingizni ko‘rasiz.","Sign up free: your score is saved and you'll see your progress on every next test.")}</p><button class="btn" style="width:100%" data-dgsign>${UZ("Bepul ro‘yxatdan o‘tish","Sign up free")}</button>`:""}
+   ${window.BILL&&plans.length?`<p class="fine" style="margin:16px 0 8px">${UZ("Pro bilan barcha to‘liq testlar, mashqlar va kurs ochiladi:","Pro opens every full test, drills and the course:")}</p>
+   <div class="dgplans">${plans.map(x=>`<button class="dgplan${x.best?" best":""}" data-dgbuy="${x.code}"><b>${esc(x.name)}</b><span>${som(x.price)} / ${UZ("oy","month")}</span>${x.best?`<em>${UZ("Tavsiya","Best")}</em>`:""}</button>`).join("")}</div>`:""}
+   <button class="btn link" style="width:100%;margin-top:10px" data-dgx>${UZ("Hozir emas","Not now")}</button></div>`;
+  document.body.appendChild(ov);
+  const close=()=>{ov.remove();document.removeEventListener("keydown",onKey,true)};
+  const onKey=e=>{if(e.key==="Escape")close()};document.addEventListener("keydown",onKey,true);
+  ov.onclick=e=>{if(e.target===ov)close()};
+  ov.querySelectorAll("[data-dgx]").forEach(b=>b.onclick=close);
+  const sg=ov.querySelector("[data-dgsign]");if(sg)sg.onclick=()=>{close();P.signIn()};
+  ov.querySelectorAll("[data-dgbuy]").forEach(b=>b.onclick=()=>{close();BILL.buy(b.dataset.dgbuy)});
+}
+const DG_CSS=document.createElement("style");DG_CSS.textContent=`.dg .dgpsg{background:rgba(127,127,127,.08);border-radius:12px;padding:14px 16px;margin-bottom:14px;line-height:1.6}.dg .qpq{margin:0 0 14px}.dg .qpc[aria-pressed="true"]{font-weight:600}.dg .dgrev{border-top:1px solid rgba(127,127,127,.2);padding:10px 0}.dg .duo{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.dg .duo .gauge{max-width:220px}.dgpop{position:relative}.dgx{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(127,127,127,.15);color:inherit;font-size:1.6rem;line-height:1;cursor:pointer}.dgplans{display:grid;gap:8px}.dgplan{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}.dgplan b{flex:1}.dgplan.best{border:2px solid currentColor}.dgplan em{font-style:normal;font-size:.75rem;padding:2px 8px;border-radius:99px;background:rgba(127,127,127,.18)}`;document.head.appendChild(DG_CSS);
 
 /* What a brand-new visitor sees: one clear action instead of an empty dashboard. */
 function renderStart(){
