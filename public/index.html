@@ -6709,7 +6709,21 @@ function dgDone(){
   if(window.SAT_TRACK)SAT_TRACK("quick_done","diag "+res.total);
   dgResult(res,true);
 }
+function dgSignIn(){try{localStorage.setItem("satstudio_open_diag",String(Date.now()))}catch(e){}window.SAT_PLATFORM.signIn()}
+function dgLocked(res,fresh){
+  view="diag";
+  shell(`<div class="qp dg"><div class="stack"><section class="card" style="text-align:center;padding:34px 22px">
+   <p class="muted" style="margin:0">${UZ("Taxminiy SAT ballingiz","Your estimated SAT score")}</p>
+   <div class="qpbig" style="font-size:3.4rem;margin:6px 0;filter:blur(14px);user-select:none" aria-hidden="true">1${Math.floor(Math.random()*4)+1}${Math.floor(Math.random()*9)}0</div>
+   <h1 style="font-size:1.4rem">${UZ("Ballingiz tayyor","Your score is ready")}</h1>
+   <p class="muted" style="margin:10px auto 0;max-width:30em">${UZ("Ballingizni ko‘rish uchun bepul ro‘yxatdan o‘ting. Javoblaringiz saqlangan.","Sign up free to see your score. Your answers are saved.")}</p>
+   <div class="actions" style="margin-top:20px;justify-content:center"><button class="btn" data-dgsign2>${UZ("Ro‘yxatdan o‘tib ballni ko‘rish","Sign up and see my score")}</button></div></section></div></div>`);
+  $("[data-dgsign2]").onclick=dgSignIn;
+  if(fresh)setTimeout(()=>dgOffer(res,true),500);
+  bindCommon();
+}
 function dgResult(res,fresh){
+  if(scoreLocked())return dgLocked(res,fresh);
   view="diag";const S=DG,P=window.SAT_PLATFORM,signed=!!(P&&P.signedIn);
   const w=res.weak.filter(([k,v])=>v.ok<v.n).slice(0,2);
   shell(`<div class="qp dg"><div class="stack">
@@ -6726,13 +6740,13 @@ function dgResult(res,fresh){
    <div style="text-align:center"><button class="btn link" data-dgagain>${UZ("Yana bir marta","Try again")}</button></div></div></div>`);
   if(fresh){animateGauges();setTimeout(()=>dgOffer(res),700)}
   const pr=$("[data-dgpro]");if(pr)pr.onclick=()=>go("billing");
-  const sv=$("[data-dgsave]");if(sv)sv.onclick=()=>P.signIn();
+  const sv=$("[data-dgsave]");if(sv)sv.onclick=dgSignIn;
   $("[data-dgfull]").onclick=()=>openSheet(LIBID.sat1?"sat1":"pt1");
   $("[data-dgagain]").onclick=dgStart;
   bindCommon();
 }
 /* At the end of the quick score: sign up and the offers in one pop-up. The X closes it and leaves the score page. */
-function dgOffer(res){
+function dgOffer(res,locked){
   if(view!=="diag")return;
   const P=window.SAT_PLATFORM,signed=!!(P&&P.signedIn),canSign=!!(P&&P.hasBackend&&!signed);
   const plans=((window.SAT_PLANS||{}).plans||[]).filter(x=>x.period==="month");
@@ -6741,9 +6755,9 @@ function dgOffer(res){
   closeSheet();
   const ov=document.createElement("div");ov.className="overlay";ov.id="ov";
   ov.innerHTML=`<div class="sheet dgpop" role="dialog" aria-modal="true" aria-labelledby="shT"><button class="dgx" data-dgx aria-label="${UZ("Yopish","Close")}">×</button>
-   <span class="chip">${UZ("Taxminiy ball","Estimated score")}: ${res.total}</span>
-   <h2 id="shT" style="margin-top:12px">${canSign?UZ("Ballingizni saqlang va oshiring","Save your score and raise it"):UZ("Ballingizni oshiring","Raise your score")}</h2>
-   ${canSign?`<p class="muted">${UZ("Bepul ro‘yxatdan o‘ting: ballingiz saqlanadi va keyingi testlarda o‘sishingizni ko‘rasiz.","Sign up free: your score is saved and you'll see your progress on every next test.")}</p><button class="btn" style="width:100%" data-dgsign>${UZ("Bepul ro‘yxatdan o‘tish","Sign up free")}</button>`:""}
+   <span class="chip">${locked?UZ("Ballingiz tayyor","Your score is ready"):UZ("Taxminiy ball","Estimated score")+": "+res.total}</span>
+   <h2 id="shT" style="margin-top:12px">${locked?UZ("Ballingizni ko‘rish uchun ro‘yxatdan o‘ting","Sign up to see your score"):UZ("Ballingizni oshiring","Raise your score")}</h2>
+   ${canSign?`<p class="muted">${UZ("Bepul, 1 daqiqa. Ballingiz saqlanadi va keyingi testlarda o‘sishingizni ko‘rasiz.","Free, 1 minute. Your score is saved and you'll see your progress on every next test.")}</p><button class="btn" style="width:100%" data-dgsign>${UZ("Bepul ro‘yxatdan o‘tish","Sign up free")}</button>`:""}
    ${window.BILL&&plans.length?`<p class="fine" style="margin:16px 0 8px">${UZ("Pro bilan barcha to‘liq testlar, mashqlar va kurs ochiladi:","Pro opens every full test, drills and the course:")}</p>
    <div class="dgplans">${plans.map(x=>`<button class="dgplan${x.best?" best":""}" data-dgbuy="${x.code}"><b>${esc(x.name)}</b><span>${som(x.price)} / ${UZ("oy","month")}</span>${x.best?`<em>${UZ("Tavsiya","Best")}</em>`:""}</button>`).join("")}</div>`:""}
    <button class="btn link" style="width:100%;margin-top:10px" data-dgx>${UZ("Hozir emas","Not now")}</button></div>`;
@@ -6752,7 +6766,7 @@ function dgOffer(res){
   const onKey=e=>{if(e.key==="Escape")close()};document.addEventListener("keydown",onKey,true);
   ov.onclick=e=>{if(e.target===ov)close()};
   ov.querySelectorAll("[data-dgx]").forEach(b=>b.onclick=close);
-  const sg=ov.querySelector("[data-dgsign]");if(sg)sg.onclick=()=>{close();P.signIn()};
+  const sg=ov.querySelector("[data-dgsign]");if(sg)sg.onclick=()=>{close();dgSignIn()};
   ov.querySelectorAll("[data-dgbuy]").forEach(b=>b.onclick=()=>{close();BILL.buy(b.dataset.dgbuy)});
 }
 const DG_CSS=document.createElement("style");DG_CSS.textContent=`.dg .dgpsg{background:rgba(127,127,127,.08);border-radius:12px;padding:14px 16px;margin-bottom:14px;line-height:1.6}.dg .qpq{margin:0 0 14px}.dg .qpc[aria-pressed="true"]{font-weight:600}.dg .dgrev{border-top:1px solid rgba(127,127,127,.2);padding:10px 0}.dg .duo{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.dg .duo .gauge{max-width:220px}.dgpop{position:relative}.dgx{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(127,127,127,.15);color:inherit;font-size:1.6rem;line-height:1;cursor:pointer}.dgplans{display:grid;gap:8px}.dgplan{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}.dgplan b{flex:1}.dgplan.best{border:2px solid currentColor}.dgplan em{font-style:normal;font-size:.75rem;padding:2px 8px;border-radius:99px;background:rgba(127,127,127,.18)}`;document.head.appendChild(DG_CSS);
@@ -6764,7 +6778,7 @@ function renderStart(){
   shell(`<section class="startpg" data-notr>${langToggle()}
   <h1>${UZ("SAT’ga bugundan tayyorlaning","Start preparing for the SAT today")}</h1>
   <p class="lede">${UZ("Haqiqiy imtihondagidek savollar. Har bir javobdan keyin yechim.","Questions like the real exam. A worked solution after every answer.")}</p>
-  <button class="btn startbig" id="stDiag"><span>${UZ("SAT ballingizni 15 daqiqada biling","Get your SAT score in 15 minutes")}</span><small>${UZ("10 ta Matematika + 10 ta O‘qish va yozish · bepul, ro‘yxatdan o‘tmasdan","10 Math + 10 Reading & Writing · free, no sign-up")}</small></button>
+  <button class="btn startbig" id="stDiag"><span>${UZ("SAT ballingizni 15 daqiqada biling","Get your SAT score in 15 minutes")}</span><small>${UZ("10 ta Matematika + 10 ta O‘qish va yozish · bepul","10 Math + 10 Reading & Writing · free")}</small></button>
   <p class="ststatus">${UZ("Oxirida 400–1600 shkalada taxminiy ballingizni ko‘rasiz.","At the end you see your estimated score on the 400–1600 scale.")}</p>
   <div class="startalt"><button class="btn ghost" id="stFull"><span>${UZ("1 ta to‘liq test — bepul","1 full test — free")}</span><small>${UZ("2 soat 14 daqiqa","2 h 14 min")}</small></button><button class="btn ghost" data-open="pt1"><span>${UZ("Matematikadan to‘liq test","Full Math test")}</span><small>${UZ("70 daqiqa","70 min")}</small></button><button class="btn ghost" data-open="rw1"><span>${UZ("O‘qish va yozishdan to‘liq test","Full Reading & Writing test")}</span><small>${UZ("64 daqiqa","64 min")}</small></button></div>
   <ul class="startpts">${pt(UZ("Moslashuvchan testlar","Adaptive tests"),UZ("2-modul natijangizga qarab o‘zgaradi, xuddi haqiqiy SAT’dagidek.","Module 2 changes with how you do in Module 1, like the real SAT."))}${pt(UZ("Ball va tahlil darhol","Score and analysis at once"),UZ("Test tugashi bilan 400–1600 shkaladagi ballingiz va zaif mavzularingizni ko‘rasiz.","The moment you finish you see your 400–1600 score and your weak skills."))}<li><b>${UZ("90 kunlik kurs","90-Day Course")}</b><span>${UZ("Asoslardan boshlab, kuniga bitta dars va test.","From the basics, one lesson and quiz a day.")}</span><button class="stlink" data-go="course">${UZ("Kursni ko‘rish","See the course")} →</button></li></ul>
@@ -6797,7 +6811,7 @@ function renderHome(){
     </div>
   </section>
   ${(()=>{const mm=mistakePool("math").length,mr=mistakePool("rw").length;return mm||mr?`<section class="resume redo"><div class="info"><b>Mistakes to redo</b><div class="muted" style="font-size:.9rem">Math ${mm}, Reading &amp; Writing ${mr}. Each one leaves the list when you answer it correctly.</div></div><div class="actions">${mm?`<button class="btn sm" data-open="redo">Redo Math</button>`:""}${mr?`<button class="btn sm" data-open="rwredo">Redo R&amp;W</button>`:""}</div></section>`:""})()}
-  ${!fm.length&&!fr.length&&!dgLoad()?`<button class="btn startbig" id="reelGo" style="order:-1"><span>${UZ("SAT ballingizni 15 daqiqada biling","Get your SAT score in 15 minutes")}</span><small>${UZ("10 ta Matematika + 10 ta O‘qish va yozish · bepul","10 Math + 10 Reading & Writing · free")}</small></button>`:""}${dgLoad()&&!fm.length&&!fr.length?`<section class="resume"><div class="info"><b>${UZ("Taxminiy SAT ballingiz","Your estimated SAT score")}: ${dgLoad().total}</b><div class="muted" style="font-size:.9rem">${UZ("Aniq ball uchun to‘liq testni topshiring.","Take a full test for a precise score.")}</div></div><div class="actions"><button class="btn sm" data-dgshow>${UZ("Natijani ko‘rish","See result")}</button></div></section>`:""}
+  ${!fm.length&&!fr.length&&!dgLoad()?`<button class="btn startbig" id="reelGo" style="order:-1"><span>${UZ("SAT ballingizni 15 daqiqada biling","Get your SAT score in 15 minutes")}</span><small>${UZ("10 ta Matematika + 10 ta O‘qish va yozish · bepul","10 Math + 10 Reading & Writing · free")}</small></button>`:""}${dgLoad()&&!fm.length&&!fr.length?`<section class="resume"><div class="info"><b>${UZ("Taxminiy SAT ballingiz","Your estimated SAT score")}: ${scoreLocked()?UZ("ro‘yxatdan o‘tgach ko‘rinadi","shown after sign-up"):dgLoad().total}</b><div class="muted" style="font-size:.9rem">${UZ("Aniq ball uchun to‘liq testni topshiring.","Take a full test for a precise score.")}</div></div><div class="actions"><button class="btn sm" data-dgshow>${UZ("Natijani ko‘rish","See result")}</button></div></section>`:""}
   ${guestStrip()}
   ${window.courseHomeStrip?window.courseHomeStrip():""}
   ${window.BILL?BILL.homeStrip():""}
@@ -10253,6 +10267,7 @@ async function use(n){try{return window.claude&&window.claude.use?await window.c
   BOOTED=true;pushStudentSoon();setTimeout(()=>{if(view==="home"&&!test)checkLevelUp(500)},300);
   if(!$("#ov")&&["home","tests","english","book","plan"].includes(screen))go(screen);
   if(ME.owner)liveBar();
+  try{const t=+localStorage.getItem("satstudio_open_diag");if(t&&user){localStorage.removeItem("satstudio_open_diag");if(Date.now()-t<36e5&&dgLoad()){DG=null;dgResult(dgLoad(),true)}}}catch(e){}
   /* Back from the score gate: open the result the student signed in for. */
   try{const raw=localStorage.getItem("satstudio_open_result");if(raw&&user){localStorage.removeItem("satstudio_open_result");const w=JSON.parse(raw);
     if(w&&Date.now()-w.t<36e5){if(w.run){renderSatResults(w.run,true)}else{const r=HISTORY.find(x=>x.id===w.id);if(r){renderResults(r,true);if(AI&&(r.kind||"full")==="full")runReport(r)}}}}}catch(e){}
