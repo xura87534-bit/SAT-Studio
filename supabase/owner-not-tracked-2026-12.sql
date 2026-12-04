@@ -1,0 +1,3 @@
+-- Applied 2026-12-04 (migration exclude_owner_from_tracking): the owner is never counted.
+-- track() drops admin events, remembers the owner's browsers in owner_vids and deletes their past events;
+-- admin_live().students_total leaves out admin accounts. See the live database for the full text.

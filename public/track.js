@@ -7,6 +7,8 @@
 const CFG = window.SAT_CONFIG || {};
 const on = !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
 const KEY = "satstudio_vid", DAY = "satstudio_seen_";
+/* Open any page with ?notrack once on a browser to stop counting it (for the owner's other devices). */
+try { if (new URLSearchParams(location.search).has("notrack")) localStorage.setItem("satstudio_owner", "1"); } catch (e) { }
 function vid() {
   try {
     let v = localStorage.getItem(KEY);
@@ -49,10 +51,12 @@ function campaign() {
 const CMP = campaign();
 function track(name, extra) {
   if (!on) return;
-  try { if (localStorage.getItem("satstudio_owner") === "1") return; } catch (e) { } /* the owner's own visits are not counted */
   const v = vid(); if (!v) return;
   let token = CFG.supabaseAnonKey;
   try { const k = Object.keys(localStorage).find(x => /^sb-.*-auth-token$/.test(x)); const s = k && JSON.parse(localStorage.getItem(k)); if (s && s.access_token && s.expires_at * 1000 > Date.now()) token = s.access_token; } catch (e) { }
+  /* The owner's own visits are not counted. Signed in, the event still goes out: the server sees the owner,
+     remembers this browser and wipes anything it was counted for. Signed out, nothing is sent. */
+  try { if (localStorage.getItem("satstudio_owner") === "1" && token === CFG.supabaseAnonKey) return; } catch (e) { }
   try {
     fetch(CFG.supabaseUrl + "/rest/v1/rpc/track", {
       method: "POST", keepalive: true,
@@ -84,7 +88,7 @@ async function adminPanel(el) {
   ${src.length ? `<p class="fine" style="margin:0 0 12px">Where they came from: ${src.map(s => `<b>${esc(s.src)}</b> ${s.visitors}`).join(" · ")}</p>` : ""}
   ${cmp.length ? `<div class="tscroll" style="margin-bottom:12px"><table class="stud"><thead><tr><th>Reel / post</th><th>Visitors</th><th>Started</th><th>Finished</th><th>Saw pricing</th><th>I've paid</th></tr></thead><tbody>${cmp.map(r => `<tr><td>${esc(r.campaign)}</td><td class="n">${r.visitors}</td><td class="n">${r.started}</td><td class="n">${r.finished}</td><td class="n">${r.saw_pricing}</td><td class="n">${r.pay_requests}</td></tr>`).join("")}</tbody></table></div><p class="fine" style="margin:0 0 12px">Add <b>?utm_campaign=name</b> to a reel's link to see it here.</p>` : `<p class="fine" style="margin:0 0 12px">Per-reel numbers: add <b>?utm_campaign=name</b> to each reel's link and it will show up here.</p>`}
   ${days.length ? `<div class="tscroll"><table class="stud"><thead><tr><th>Day</th><th>Visitors</th><th>Opened app</th><th>Started</th><th>Finished</th><th>Tests done</th><th>Sign-ups</th><th>Saw pricing</th></tr></thead><tbody>${days.map(r => `<tr><td>${esc(dd(r.day))}</td><td class="n">${r.visitors}</td><td class="n">${r.opened_app}</td><td class="n">${r.started}</td><td class="n">${r.finished}</td><td class="n">${r.tests_done}</td><td class="n">${r.signups}</td><td class="n">${r.saw_pricing}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted" style="margin:0">No visits recorded yet. Numbers appear here as soon as someone opens the site.</p>`}
-  <p class="fine" style="margin-top:12px">A visitor is one browser, counted once a day. Guests are included. No names or emails are collected. Your own visits count too.</p></section>`;
+  <p class="fine" style="margin-top:12px">A visitor is one browser, counted once a day. Guests are included. No names or emails are collected. Your own visits are not counted.</p></section>`;
 }
 
 window.SAT_TRACK = track;
