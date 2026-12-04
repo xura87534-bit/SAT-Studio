@@ -2,7 +2,7 @@
 // The HTML page itself (index.html / "/") is never served from cache: a visitor must always get
 // the live page, never a stale copy from before today's changes. Only the smaller helper scripts
 // are cached as a fallback for returning visitors who go offline.
-const CACHE = "sat-studio-v13";
+const CACHE = "sat-studio-v14";
 const SHELL = ["/platform.js", "/course.js", "/plans.js", "/billing.js", "/account.js", "/track.js", "/uz.js", "/ru.js", "/config.js", "/vendor/supabase.js", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {

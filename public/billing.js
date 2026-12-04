@@ -397,28 +397,38 @@ async function buy(code) {
   sheet(`<span class="chip">${esc(p.name)} · ${daysOf(p)} days</span><h2 id="shT" style="margin-top:12px">Pay ${money(pr)}</h2>
   <ol class="blsteps">
     <li><div><b>Send ${money(pr)}</b><span>From Payme, Click, Uzum or any bank app.</span>
+      <div class="blcard"><code>${esc(String(pr))}</code><button class="btn sm ghost" id="blAmt">${L2("Summani nusxalash", "Copy amount")}</button></div>
       ${CARDS.map((c, i) => `<div class="blcard"><code>${esc(c.card)}</code><button class="btn sm ghost" data-copy="${i}">Copy</button></div>${c.name ? `<span>Card holder: <b style="display:inline;color:var(--ink)">${esc(c.name)}</b>. Check the name before you confirm.</span>` : ""}`).join("")}
       ${PAY.link ? `<div style="margin-top:8px"><a class="btn sm" href="${esc(PAY.link)}" target="_blank" rel="noopener">Open payment page</a></div>` : ""}</div></li>
     ${PAY.telegram ? `<li><div><b>Send us the receipt</b><span>A screenshot on Telegram lets us find your transfer in minutes.</span><div style="margin-top:8px">${tgBtn("Open Telegram", "sm ghost", receipt)}</div></div></li>` : ""}
-    <li><div><b>Tell us you've paid</b><span>Name on the card you paid from, so we can match it.</span>
-      <input class="blin" id="blNote" maxlength="80" placeholder="For example: Karimov Ali" autocomplete="cc-name"></div></li>
+    <li><div><b>Tell us you've paid</b><span>${L2("Pulni o‘tkazgandan keyin to‘ldiring. Biz o‘tkazmani shu ma’lumotlar bo‘yicha topamiz.", "Fill this in after the transfer. We find your payment by these details.")}</span>
+      <input class="blin" id="blNote" maxlength="60" placeholder="${L2("Karta egasining ismi, masalan: Karimov Ali", "Card holder name, e.g. Karimov Ali")}" autocomplete="cc-name">
+      <input class="blin" id="blL4" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="${L2("Siz to‘lagan kartaning oxirgi 4 raqami", "Last 4 digits of the card you paid from")}" style="margin-top:8px">
+      <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:.92rem"><input type="checkbox" id="blOk" style="margin-top:3px"> <span>${L2(`Men ${money(pr)} ni kartaga o‘tkazdim`, `I have sent ${money(pr)} to the card`)}</span></label></div></li>
   </ol>
   <p class="blmsg" id="blMsg" role="status" aria-live="polite"></p>
   <div class="actions"><button class="btn" id="blPaid">I've paid</button><button class="btn link" id="blNo">Cancel</button></div>
   <p class="fine" style="margin-top:12px">Pro switches on after we confirm the transfer, usually the same day.${P.guaranteeDays ? ` ${P.guaranteeDays}-day money-back promise.` : ""}</p>
   <div class="blpar"><span>Does a parent pay?</span><a class="btn sm ghost" id="blPar" href="${esc(parentUrl(p, email))}" target="_blank" rel="noopener">Send this to a parent</a></div>`);
   $$("[data-copy]").forEach(cp => cp.onclick = async () => { try { await navigator.clipboard.writeText(CARDS[+cp.dataset.copy].card.replace(/\s+/g, "")); cp.textContent = "Copied"; } catch (e) { cp.textContent = "Select and copy"; } });
+  $("#blAmt").onclick = async () => { const a = $("#blAmt"); try { await navigator.clipboard.writeText(String(pr)); a.textContent = L2("Nusxalandi", "Copied"); } catch (e) { a.textContent = L2("Belgilab nusxalang", "Select and copy"); } };
+  $("#blL4").oninput = e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4); };
   $("#blNo").onclick = closeSheet;
   $("#blPaid").onclick = async () => {
-    const b = $("#blPaid"), m = $("#blMsg"); b.disabled = true; m.textContent = "";
+    const b = $("#blPaid"), m = $("#blMsg");
+    const nm = $("#blNote").value.trim().replace(/\s+/g, " "), l4 = $("#blL4").value.trim();
+    if (nm.length < 3 || !/[A-Za-zА-Яа-яЎўҚқҒғҲҳʻʼ‘’']{2}/.test(nm)) { m.textContent = L2("Karta egasining ismini yozing.", "Enter the card holder's name."); $("#blNote").focus(); return; }
+    if (!/^\d{4}$/.test(l4)) { m.textContent = L2("Kartaning oxirgi 4 raqamini yozing.", "Enter the last 4 digits of your card."); $("#blL4").focus(); return; }
+    if (!$("#blOk").checked) { m.textContent = L2("Avval pulni o‘tkazing, keyin belgini qo‘ying.", "Send the money first, then tick the box."); return; }
+    b.disabled = true; m.textContent = "";
     try {
-      await PF.rpc("request_payment", { p_plan: p.code, p_amount: pr, p_note: $("#blNote").value.trim() });
+      await PF.rpc("request_payment", { p_plan: p.code, p_amount: pr, p_note: `${nm} · *${l4}` });
       S.last = { plan: p.code, amount: pr, status: "pending", created_at: new Date().toISOString() };
       try { window.SAT_TRACK && window.SAT_TRACK("pay_request", p.code); } catch (e2) { }
       closeSheet(); renderBilling(); window.scrollTo(0, 0);
     } catch (e) {
       b.disabled = false;
-      m.textContent = /Too many/.test(e && e.message || "") ? e.message : S.dbOk === false || /request_payment|PGRST202/.test((e && (e.code + e.message)) || "") ? "Payments aren't switched on yet. Message us on Telegram." : "That didn't go through. Check your connection and try again.";
+      m.textContent = /Too many/.test(e && e.message || "") ? e.message : /card holder/.test(e && e.message || "") ? L2("Karta egasining ismi va oxirgi 4 raqamini yozing.", "Enter the card holder name and last 4 digits.") : S.dbOk === false || /request_payment|PGRST202/.test((e && (e.code + e.message)) || "") ? "Payments aren't switched on yet. Message us on Telegram." : "That didn't go through. Check your connection and try again.";
     }
   };
 }
